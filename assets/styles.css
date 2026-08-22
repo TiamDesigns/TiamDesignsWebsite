@@ -1,46 +1,66 @@
 /* ==========================================================================
    Tiam Designs - Industrial Design & Hardware Engineering
-   Design System: Industrial Cyberpunk / Military Tech (Matte Earth-Tone)
-   Version: 2.1.0
+   Design System: Neo-Street Tactical & Cyber-Telemetry (ZZZ & 2XKO Aesthetic)
+   Version: 3.0.0
    ========================================================================== */
 
 /* Design Tokens & CSS Custom Properties */
 :root {
-  /* Matte Earth-Tone Color Palette */
-  --bg: #141615;                 /* Deep matte slate/carbon base */
-  --bg-subtle: #161817;          /* Sub-base background fill */
-  --surface: #1B1E1C;             /* Matte dark olive-grey surface */
-  --surface-alt: #161817;         /* Alternate deep container fill */
-  --border: #2E3330;              /* Tactile 1px structural frame lines */
-  --border-subtle: #242926;       /* Faint dividing rule */
-  --border-focus: #444C47;        /* Focused boundary frame */
+  /* High-Contrast Void & Surface Palette */
+  --bg: #090a0d;                 /* Deep matte carbon/void base */
+  --bg-subtle: #0f1218;          /* Sub-base background fill */
+  --surface: #141822;             /* Primary tactical container fill */
+  --surface-alt: #0a0d13;         /* Deep recessed container fill */
+  --surface-card: #181d28;        /* Elevated card surface */
+  --border: rgba(255, 255, 255, 0.18); /* High-contrast crisp tactical frame */
+  --border-subtle: rgba(255, 255, 255, 0.1); /* Faint dividing rule */
+  --border-focus: #b4f326;        /* Focused boundary frame (High-Voltage Neon Green) */
+  --border-bold: rgba(255, 255, 255, 0.85);
 
   /* High Legibility Typography Colors */
-  --text: #EDEAE1;                /* Warm bone white for headings/body */
-  --text-bright: #F5F3ED;         /* Ultra-high contrast display text */
-  --muted: #9E9D95;               /* Neutral warm stone grey for secondary text */
-  --muted-dark: #6E706B;          /* Darker secondary text / placeholders */
+  --text: #ffffff;                /* Pure stark white for headings/body */
+  --text-bright: #ffffff;         /* Ultra-high contrast display text */
+  --muted: #9aa3b5;               /* Neutral tactical slate grey */
+  --muted-dark: #636d80;          /* Darker telemetry micro-text */
+  --text-dark: #090a0d;           /* Jet black for high-contrast on neon */
 
-  /* Functional Accents */
-  --accent-sand: #D4C3A3;         /* Accent 1: Sand/Beige (metadata, coords, tags) */
-  --accent-olive: #8CA67A;        /* Accent 2: Muted Sage/Olive (active status, logic) */
-  --accent-ochre: #E07A48;        /* Accent 3: Tactical Ochre (primary CTA, alerts) */
+  /* High-Voltage Neon Accents (ZZZ & 2XKO Acid Lime & Safety Hazard Orange) */
+  --accent-lime: #b4f326;         /* Primary High-Voltage Neon Green */
+  --accent-orange: #ff5500;       /* Industrial Safety Hazard Orange */
+  --accent-crimson: #e62e2d;      /* Action Crimson */
+  --accent-cyan: #00f0ff;         /* Telemetry Cyan */
+  --accent-sage: var(--accent-lime);
+  --accent-ochre: var(--accent-orange);
+  --accent-sand: var(--accent-lime);
+  --accent-olive: var(--accent-lime);
 
   /* Aliases for legacy component compatibility */
-  --accent: var(--accent-ochre);
-  --accent-alt: var(--accent-sand);
-  --accent-glow: transparent;     /* Purged glow blurs */
+  --accent: var(--accent-lime);
+  --accent-alt: var(--accent-orange);
+  --accent-glow: transparent;
   --bg-surface: var(--surface);
-  --bg-card: var(--surface);
+  --bg-card: var(--surface-card);
+
+  /* Hard Solid Drop Shadows (Tactical Screenprint/Action-Game Feel) */
+  --shadow-hard: 4px 4px 0px #000000;
+  --shadow-lime: 4px 4px 0px var(--accent-lime);
+  --shadow-sage: 4px 4px 0px var(--accent-lime);
+  --shadow-orange: 4px 4px 0px var(--accent-orange);
+
+  /* Tactical Chamfer Polygons (45-degree Precision Cuts) */
+  --chamfer-sm: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  --chamfer-md: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  --chamfer-lg: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  --chamfer-card: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
 
   /* Typography Stacks */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Transitions & Motion */
-  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
-  --transition: 200ms cubic-bezier(0.2, 0, 0, 1);
-  --transition-slow: 350ms cubic-bezier(0.2, 0, 0, 1);
+  /* Transitions & Motion (Snappy Action-Game Curves) */
+  --transition-fast: 120ms cubic-bezier(0.05, 0.9, 0.2, 1);
+  --transition: 180ms cubic-bezier(0.05, 0.9, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.05, 0.9, 0.2, 1);
 
   /* Sizing */
   --container-max: 1200px;
@@ -73,18 +93,20 @@ body {
   position: relative;
 }
 
-/* Global Typography */
+/* Global Typography & Strict Anti-Orphan Formatting */
 h1, h2, h3, h4, h5, h6 {
   color: var(--text);
   font-weight: 700;
   margin-top: 0;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 p {
   color: var(--muted);
   line-height: 1.6;
   margin-top: 0;
+  text-wrap: pretty;
 }
 
 a {
@@ -136,7 +158,7 @@ code, pre, .font-mono {
   gap: 0.75rem;
 }
 
-/* Header & HUD Navigation (Continuous 1px Chamfered Frame) */
+/* Header & HUD Navigation (Tactical 8px Chamfered HUD) */
 .site-header {
   position: fixed;
   top: 1rem;
@@ -144,44 +166,27 @@ code, pre, .font-mono {
   transform: translateX(-50%);
   z-index: 50;
   background: var(--border);
-  clip-path: polygon(
-    10px 0%,
-    calc(100% - 10px) 0%,
-    100% 10px,
-    100% calc(100% - 10px),
-    calc(100% - 10px) 100%,
-    10px 100%,
-    0% calc(100% - 10px),
-    0% 10px
-  );
-  transition: background-color var(--transition);
+  clip-path: var(--chamfer-sm);
+  transition: background-color var(--transition), border-color var(--transition);
   width: calc(100% - 2rem);
-  max-width: 900px;
+  max-width: 960px;
 }
 
 .site-header::before {
   content: '';
   position: absolute;
   inset: 1px;
-  background: rgba(20, 22, 21, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  clip-path: polygon(
-    9.5px 0%,
-    calc(100% - 9.5px) 0%,
-    100% 9.5px,
-    100% calc(100% - 9.5px),
-    calc(100% - 9.5px) 100%,
-    9.5px 100%,
-    0% calc(100% - 9.5px),
-    0% 9.5px
-  );
+  background: rgba(9, 10, 13, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  clip-path: var(--chamfer-sm);
   z-index: 0;
   pointer-events: none;
 }
 
 .site-header.scrolled {
-  background: var(--accent-sand);
+  background: var(--accent-lime);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
 }
 
 .site-header > * {
@@ -198,8 +203,8 @@ code, pre, .font-mono {
 
 .logo {
   font-family: var(--font-mono);
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-decoration: none;
   color: var(--text);
   font-size: 0.95rem;
@@ -210,7 +215,7 @@ code, pre, .font-mono {
 }
 
 .logo span {
-  color: var(--accent-ochre);
+  color: var(--accent-lime);
 }
 
 .nav {
@@ -229,40 +234,69 @@ code, pre, .font-mono {
   margin: 0;
 }
 
+/* Nav Link Items - Tactical Chamfer & Neon Hover */
 .nav-links a {
   position: relative;
   text-decoration: none;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   padding: 0.35rem 0.75rem;
-  transition: color var(--transition), background-color var(--transition);
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  background: transparent;
+  border: none;
+  isolation: isolate;
+  clip-path: var(--chamfer-sm);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-links a::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  background: transparent;
+  clip-path: var(--chamfer-sm);
+  z-index: -1;
+  pointer-events: none;
+  transition: background-color var(--transition);
 }
 
 .nav-links a:hover {
-  color: var(--text);
-  background-color: rgba(212, 195, 163, 0.08);
+  color: var(--text-dark);
+  background-color: var(--accent-lime);
+}
+
+.nav-links a:hover::before {
+  background-color: var(--accent-lime);
 }
 
 .nav-links a.active {
-  color: var(--text);
-  background-color: rgba(140, 166, 122, 0.12);
-  border: 1px solid rgba(140, 166, 122, 0.3);
+  color: var(--text-dark);
+  background-color: var(--accent-lime);
+  font-weight: 800;
+}
+
+.nav-links a.active::before {
+  background-color: var(--accent-lime);
 }
 
 .nav-links a.active::after {
-  content: "";
+  content: "■";
   display: inline-block;
-  width: 5px;
-  height: 5px;
-  background-color: var(--accent-olive);
+  font-size: 0.55rem;
+  color: var(--text-dark);
+  position: relative;
+  z-index: 1;
+}
+
+.nav-links a > * {
+  position: relative;
+  z-index: 1;
 }
 
 .nav-toggle {
@@ -275,25 +309,28 @@ code, pre, .font-mono {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  clip-path: var(--chamfer-sm);
 }
 
 .nav-toggle span {
   display: block;
   width: 18px;
   height: 2px;
-  background: var(--text);
+  background: var(--accent-lime);
   margin: 0;
 }
 
-/* Hero Section */
+/* ==========================================================================
+   Hero Section - Cyber-Telemetry & Action-Game Split
+   ========================================================================== */
 .hero {
   position: relative;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
-  align-items: center;
-  padding: 110px 0 4rem 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 120px 0 0 0;
   background: transparent;
   overflow: hidden;
   max-width: 100vw;
@@ -316,9 +353,9 @@ code, pre, .font-mono {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   width: 100%;
   max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  gap: 3rem;
+  margin: auto auto;
+  padding: 1.5rem 2rem;
+  gap: 3.5rem;
   align-items: center;
   position: relative;
   z-index: 2;
@@ -332,37 +369,58 @@ code, pre, .font-mono {
 
 .hero-kicker {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.84rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--accent-sand);
+  letter-spacing: 0.12em;
+  color: var(--accent-orange);
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-wrap: balance;
+}
+
+.hero-kicker::before {
+  content: '////';
+  color: var(--accent-lime);
+  letter-spacing: -0.05em;
 }
 
 .hero-sans {
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
   color: var(--text);
   margin: 0;
+  text-wrap: balance;
 }
 
 .hero-display {
   font-family: var(--font-mono);
   font-size: clamp(1.2rem, 2.2vw, 1.75rem);
-  font-weight: 600;
-  color: var(--muted);
+  font-weight: 700;
+  color: var(--accent-lime);
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-wrap: balance;
+}
+
+.hero-display span {
+  color: var(--text);
 }
 
 .hero-subtitle {
-  font-size: 1rem;
+  font-size: 1.02rem;
   color: var(--muted);
   line-height: 1.6;
   margin: 0;
   max-width: 520px;
+  text-wrap: pretty;
 }
 
 .hero-actions {
@@ -385,87 +443,60 @@ code, pre, .font-mono {
   max-width: 480px;
   height: auto;
   display: block;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.7));
 }
 
-/* 3D Visual Container in Hero (Continuous 1px Chamfered Frame) */
-.hero-3d-visual {
-  position: relative;
+/* ==========================================================================
+   Tactical Hazard Ribbon Banner (Docked in Viewport Frame)
+   ========================================================================== */
+.hazard-ribbon {
   width: 100%;
-  height: 480px;
-  min-height: 400px;
+  position: relative;
+  background: var(--accent-lime);
+  color: var(--text-dark);
   overflow: hidden;
-  z-index: 2;
-  background: var(--border);
-  clip-path: polygon(
-    10px 0%,
-    calc(100% - 10px) 0%,
-    100% 10px,
-    100% calc(100% - 10px),
-    calc(100% - 10px) 100%,
-    10px 100%,
-    0% calc(100% - 10px),
-    0% 10px
-  );
-}
-
-.hero-3d-visual::before {
-  content: '';
-  position: absolute;
-  inset: 1px;
-  background: var(--surface-alt);
-  clip-path: polygon(
-    9.5px 0%,
-    calc(100% - 9.5px) 0%,
-    100% 9.5px,
-    100% calc(100% - 9.5px),
-    calc(100% - 9.5px) 100%,
-    9.5px 100%,
-    0% calc(100% - 9.5px),
-    0% 9.5px
-  );
-  z-index: 0;
-  pointer-events: none;
-}
-
-#3d-container,
-#3d-container canvas {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  z-index: 1;
-  touch-action: pan-y;
-}
-
-#3d-container {
-  pointer-events: auto;
-}
-
-.hero-3d-visual .model-loader-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--text);
+  padding: 0.6rem 0;
   font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 -2px 0px rgba(0, 0, 0, 0.4), 0 4px 0px #000000;
   z-index: 10;
-  pointer-events: none;
-  background: rgba(20, 22, 21, 0.85);
-  backdrop-filter: blur(4px);
-  transition: opacity 0.5s ease-out;
+  margin-top: auto;
+  flex-shrink: 0;
 }
 
-/* Tactical Chamfered Buttons */
+.hazard-ribbon-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  animation: hazardScroll 28s linear infinite;
+}
+
+@keyframes hazardScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.hazard-ribbon .sep {
+  color: var(--accent-orange);
+  font-weight: 900;
+}
+
+/* ==========================================================================
+   Tactical Chamfered Action Buttons (2XKO & ZZZ Tactile Hard Shadow)
+   ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.65rem 1.35rem;
+  padding: 0.75rem 1.6rem;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   appearance: none;
   cursor: pointer;
@@ -473,74 +504,52 @@ code, pre, .font-mono {
   position: relative;
   overflow: hidden;
   z-index: 1;
-  transition: background-color var(--transition), color var(--transition), transform 100ms ease;
-  clip-path: polygon(
-    6px 0%,
-    calc(100% - 6px) 0%,
-    100% 6px,
-    100% calc(100% - 6px),
-    calc(100% - 6px) 100%,
-    6px 100%,
-    0% calc(100% - 6px),
-    0% 6px
-  );
+  clip-path: var(--chamfer-sm);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .btn .btn-text {
   position: relative;
   z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .btn .btn-bg {
   display: none;
 }
 
-/* Primary CTA Button (Tactical Ochre) */
+/* Primary CTA Button (High-Voltage Acid Lime + Hard Shadow) */
 .btn.primary {
-  background-color: var(--accent-ochre);
-  color: #141615;
+  background-color: var(--accent-lime);
+  color: var(--text-dark);
   border: none;
+  box-shadow: var(--shadow-hard);
 }
 
 .btn.primary .btn-text {
-  color: #141615;
+  color: var(--text-dark);
 }
 
 .btn.primary:hover {
-  background-color: #f08957;
-  transform: translateY(-1px);
+  background-color: #c7ff38;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000000;
 }
 
 .btn.primary:active {
-  transform: translateY(1px);
-  background-color: #cc6b3c;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000000;
+  background-color: #a0dd1d;
 }
 
-/* Secondary / Ghost Button (Continuous 1px Chamfered Frame) */
+/* Secondary / Ghost Button (Tactical Border + Orange Inversion) */
 .btn.ghost {
-  background-color: var(--border);
-  border: none;
-  color: var(--text);
-}
-
-.btn.ghost::before {
-  content: '';
-  position: absolute;
-  inset: 1px;
   background-color: var(--surface);
-  clip-path: polygon(
-    5.5px 0%,
-    calc(100% - 5.5px) 0%,
-    100% 5.5px,
-    100% calc(100% - 5.5px),
-    calc(100% - 5.5px) 100%,
-    5.5px 100%,
-    0% calc(100% - 5.5px),
-    0% 5.5px
-  );
-  z-index: 1;
-  pointer-events: none;
-  transition: background-color var(--transition);
+  border: 1px solid var(--border-bold);
+  color: var(--text);
+  box-shadow: var(--shadow-hard);
 }
 
 .btn.ghost .btn-text {
@@ -548,18 +557,20 @@ code, pre, .font-mono {
 }
 
 .btn.ghost:hover {
-  background-color: var(--accent-sand);
-  color: var(--accent-sand);
-  transform: translateY(-1px);
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #ffffff;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000000;
 }
 
-.btn.ghost:hover::before {
-  background-color: #252a27;
+.btn.ghost:hover .btn-text {
+  color: #ffffff;
 }
 
 .btn.ghost:active {
-  transform: translateY(1px);
-  background-color: var(--surface-alt);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000000;
 }
 
 .btn.full-width {
@@ -587,8 +598,9 @@ code, pre, .font-mono {
   cursor: pointer;
   white-space: nowrap;
   border: none;
+  isolation: isolate;
   transition: background-color var(--transition), color var(--transition);
-  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
 }
 
 .toggle-3d-btn::before {
@@ -596,8 +608,8 @@ code, pre, .font-mono {
   position: absolute;
   inset: 1px;
   background: var(--surface);
-  clip-path: polygon(4.5px 0, calc(100% - 4.5px) 0, 100% 4.5px, 100% calc(100% - 4.5px), calc(100% - 4.5px) 100%, 4.5px 100%, 0 calc(100% - 4.5px), 0 4.5px);
-  z-index: 0;
+  clip-path: polygon(5.4px 0, calc(100% - 5.4px) 0, 100% 5.4px, 100% calc(100% - 5.4px), calc(100% - 5.4px) 100%, 5.4px 100%, 0 calc(100% - 5.4px), 0 5.4px);
+  z-index: -1;
   pointer-events: none;
 }
 
@@ -638,8 +650,9 @@ code, pre, .font-mono {
   background: var(--border);
   border: none;
   cursor: pointer;
+  isolation: isolate;
   transition: background-color var(--transition);
-  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
 }
 
 .reset-camera-btn::before {
@@ -647,8 +660,8 @@ code, pre, .font-mono {
   position: absolute;
   inset: 1px;
   background: var(--surface);
-  clip-path: polygon(3.5px 0, calc(100% - 3.5px) 0, 100% 3.5px, 100% calc(100% - 3.5px), calc(100% - 3.5px) 100%, 3.5px 100%, 0 calc(100% - 3.5px), 0 3.5px);
-  z-index: 0;
+  clip-path: polygon(4.4px 0, calc(100% - 4.4px) 0, 100% 4.4px, 100% calc(100% - 4.4px), calc(100% - 4.4px) 100%, 4.4px 100%, 0 calc(100% - 4.4px), 0 4.4px);
+  z-index: -1;
   pointer-events: none;
 }
 
@@ -699,7 +712,7 @@ code, pre, .font-mono {
 }
 
 /* ==========================================================================
-   Continuous Angled Chamfered Containers (Full 1px Perimeter Frame)
+   Continuous Angled Chamfered Containers (ZZZ Tactical HUD Panels)
    ========================================================================== */
 .highlight-card,
 .skill-group,
@@ -713,18 +726,10 @@ code, pre, .font-mono {
   position: relative;
   background: var(--border);
   border: none;
-  padding: 1.5rem;
-  clip-path: polygon(
-    8px 0%,
-    calc(100% - 8px) 0%,
-    100% 8px,
-    100% calc(100% - 8px),
-    calc(100% - 8px) 100%,
-    8px 100%,
-    0% calc(100% - 8px),
-    0% 8px
-  );
-  transition: background-color var(--transition), transform var(--transition);
+  padding: 1.75rem;
+  clip-path: var(--chamfer-lg);
+  box-shadow: var(--shadow-hard);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .highlight-card::before,
@@ -738,18 +743,9 @@ code, pre, .font-mono {
 .hero-card-inner::before {
   content: '';
   position: absolute;
-  inset: 1px;
+  inset: 1.5px;
   background: var(--surface);
-  clip-path: polygon(
-    7.5px 0%,
-    calc(100% - 7.5px) 0%,
-    100% 7.5px,
-    100% calc(100% - 7.5px),
-    calc(100% - 7.5px) 100%,
-    7.5px 100%,
-    0% calc(100% - 7.5px),
-    0% 7.5px
-  );
+  clip-path: var(--chamfer-lg);
   z-index: 0;
   pointer-events: none;
   transition: background-color var(--transition);
@@ -763,8 +759,9 @@ code, pre, .font-mono {
 .firmware-card:hover,
 .pm-card:hover,
 .download-card:hover {
-  background: var(--accent-sand);
-  transform: translateY(-2px);
+  background: var(--accent-lime);
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0px #000000;
 }
 
 .highlight-card:hover::before,
@@ -775,43 +772,7 @@ code, pre, .font-mono {
 .firmware-card:hover::before,
 .pm-card:hover::before,
 .download-card:hover::before {
-  background: #1e2220;
-}
-
-/* Technical Corner Markings (+ Crosshairs) */
-.highlight-card::after,
-.skill-group::after,
-.spec-card::after,
-.engineering-card::after,
-.arch-card::after,
-.firmware-card::after,
-.pm-card::after,
-.download-card::after {
-  content: '+';
-  position: absolute;
-  top: 5px;
-  right: 7px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--muted);
-  opacity: 0.35;
-  pointer-events: none;
-  z-index: 2;
-  transition: color var(--transition), opacity var(--transition);
-}
-
-.highlight-card:hover::after,
-.skill-group:hover::after,
-.spec-card:hover::after,
-.engineering-card:hover::after,
-.arch-card:hover::after,
-.firmware-card:hover::after,
-.pm-card:hover::after,
-.download-card:hover::after {
-  color: var(--accent-sand);
-  opacity: 1;
+  background: #181e2b;
 }
 
 .highlight-card > *,
@@ -839,10 +800,10 @@ code, pre, .font-mono {
 .firmware-card h3,
 .pm-card h3 {
   font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--text);
   margin: 0;
 }
@@ -852,13 +813,13 @@ code, pre, .font-mono {
 .firmware-badge,
 .eng-card-badge {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  color: var(--accent-sand);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-lime);
   text-transform: uppercase;
   display: block;
   margin-bottom: 0.35rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 /* Tech List & Focus List */
@@ -886,15 +847,15 @@ code, pre, .font-mono {
 
 .tech-title {
   font-family: var(--font-mono);
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--accent-sand);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
 }
 
 .tech-desc {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--muted);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .focus-list {
@@ -913,27 +874,28 @@ code, pre, .font-mono {
 }
 
 .status-indicator {
-  width: 6px;
-  height: 6px;
-  background: var(--accent-olive);
+  width: 8px;
+  height: 8px;
+  background: var(--accent-lime);
   margin-top: 0.45rem;
   flex-shrink: 0;
   clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  box-shadow: 0 0 8px var(--accent-lime);
 }
 
 .focus-title {
   font-family: var(--font-mono);
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-size: 0.9rem;
+  font-weight: 800;
   color: var(--text);
   display: block;
   margin-bottom: 0.15rem;
 }
 
 .focus-desc {
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   color: var(--muted);
-  line-height: 1.4;
+  line-height: 1.45;
   margin: 0;
 }
 
@@ -943,7 +905,7 @@ code, pre, .font-mono {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.25rem;
   flex-wrap: wrap;
 }
 
@@ -955,137 +917,82 @@ code, pre, .font-mono {
 
 .filter-btn {
   position: relative;
-  padding: 0.35rem 0.85rem;
-  background: var(--border);
+  padding: 0.4rem 0.95rem;
+  background: var(--surface);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
+  font-weight: 700;
   cursor: pointer;
-  border: none;
-  transition: background-color var(--transition), color var(--transition);
-  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
-}
-
-.filter-btn::before {
-  content: '';
-  position: absolute;
-  inset: 1px;
-  background: var(--surface);
-  clip-path: polygon(3.5px 0, calc(100% - 3.5px) 0, 100% 3.5px, 100% calc(100% - 3.5px), calc(100% - 3.5px) 100%, 3.5px 100%, 0 calc(100% - 3.5px), 0 3.5px);
-  z-index: 0;
-  pointer-events: none;
-  transition: background-color var(--transition);
-}
-
-.filter-btn > * {
-  position: relative;
-  z-index: 1;
+  border: 1px solid var(--border);
+  clip-path: var(--chamfer-sm);
+  transition: all var(--transition-fast);
 }
 
 .filter-btn:hover {
-  color: var(--text);
-  background: var(--accent-sand);
-}
-
-.filter-btn:hover::before {
-  background: #252a27;
+  color: var(--text-dark);
+  background: var(--accent-lime);
+  border-color: var(--accent-lime);
 }
 
 .filter-btn.active {
-  background: var(--accent-ochre);
-  color: #141615;
-  font-weight: 700;
-}
-
-.filter-btn.active::before {
-  background: var(--accent-ochre);
+  background: var(--accent-lime);
+  border-color: var(--accent-lime);
+  color: var(--text-dark);
+  font-weight: 800;
+  box-shadow: var(--shadow-hard);
 }
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 2rem;
 }
 
-/* Project Card - 100% Contiguous Chamfered Frame */
+/* ==========================================================================
+   Tactical Collectible Project Card (ZZZ & 2XKO Cassette Frame)
+   ========================================================================== */
 .project-card {
   position: relative;
   background: var(--border);
   border: none;
-  padding: 1.35rem;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
   width: 100%;
-  clip-path: polygon(
-    8px 0%,
-    calc(100% - 8px) 0%,
-    100% 8px,
-    100% calc(100% - 8px),
-    calc(100% - 8px) 100%,
-    8px 100%,
-    0% calc(100% - 8px),
-    0% 8px
-  );
-  transition: background-color var(--transition), transform var(--transition);
+  clip-path: var(--chamfer-card);
+  box-shadow: var(--shadow-hard);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .project-card::before {
   content: '';
   position: absolute;
-  inset: 1px;
-  background: var(--surface);
-  clip-path: polygon(
-    7.5px 0%,
-    calc(100% - 7.5px) 0%,
-    100% 7.5px,
-    100% calc(100% - 7.5px),
-    calc(100% - 7.5px) 100%,
-    7.5px 100%,
-    0% calc(100% - 7.5px),
-    0% 7.5px
-  );
+  inset: 1.5px;
+  background: var(--surface-card);
+  clip-path: var(--chamfer-card);
   z-index: 0;
   pointer-events: none;
   transition: background-color var(--transition);
 }
 
 .project-card:hover {
-  background: var(--accent-ochre);
-  transform: translateY(-2px);
+  background: var(--accent-lime);
+  transform: translate(-4px, -4px);
+  box-shadow: 6px 6px 0px var(--accent-lime);
   cursor: pointer;
 }
 
 .project-card:hover::before {
-  background: #1e2220;
+  background: #1c2230;
 }
 
 .project-card:active {
-  transform: translateY(0);
-}
-
-/* Corner Technical Markings (+) on Project Cards */
-.project-card::after {
-  content: '+';
-  position: absolute;
-  top: 5px;
-  right: 7px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--muted);
-  opacity: 0.35;
-  pointer-events: none;
-  z-index: 2;
-  transition: color var(--transition), opacity var(--transition);
-}
-
-.project-card:hover::after {
-  color: var(--accent-ochre);
-  opacity: 1;
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0px #000000;
 }
 
 .card-link-wrapper {
@@ -1093,7 +1000,7 @@ code, pre, .font-mono {
   color: inherit;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
   flex: 1;
   width: 100%;
   position: relative;
@@ -1105,19 +1012,9 @@ code, pre, .font-mono {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--border);
-  border: none;
-  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
-}
-
-.project-hero::before {
-  content: '';
-  position: absolute;
-  inset: 1px;
-  background: var(--surface-alt);
-  clip-path: polygon(5.5px 0, calc(100% - 5.5px) 0, 100% 5.5px, 100% calc(100% - 5.5px), calc(100% - 5.5px) 100%, 5.5px 100%, 0 calc(100% - 5.5px), 0 5.5px);
-  z-index: 0;
-  pointer-events: none;
+  background: #000000;
+  border: 1px solid var(--border);
+  clip-path: var(--chamfer-sm);
 }
 
 .project-hero picture,
@@ -1128,56 +1025,66 @@ code, pre, .font-mono {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  clip-path: polygon(5.5px 0, calc(100% - 5.5px) 0, 100% 5.5px, 100% calc(100% - 5.5px), calc(100% - 5.5px) 100%, 5.5px 100%, 0 calc(100% - 5.5px), 0 5.5px);
+  transition: transform 0.4s cubic-bezier(0.05, 0.9, 0.2, 1);
 }
 
+.project-card:hover .project-hero img {
+  transform: scale(1.04);
+}
+
+/* High-Contrast Visible Monospace Project Tags (Die-Cut Sticker Style) */
 .project-tag {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-  color: var(--accent-sand);
-  background: var(--border);
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  color: var(--text-dark);
+  background: var(--accent-lime);
   border: none;
-  padding: 0.22rem 0.65rem;
+  padding: 0.3rem 0.75rem;
   width: fit-content;
-  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  z-index: 2;
+  box-shadow: 2px 2px 0px #000000;
+  clip-path: var(--chamfer-sm);
+  transition: background-color var(--transition), transform var(--transition);
 }
 
-.project-tag::before {
-  content: '';
-  position: absolute;
-  inset: 1px;
-  background: var(--surface-alt);
-  clip-path: polygon(3.5px 0, calc(100% - 3.5px) 0, 100% 3.5px, 100% calc(100% - 3.5px), calc(100% - 3.5px) 100%, 3.5px 100%, 0 calc(100% - 3.5px), 0 3.5px);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.project-tag > * {
+.project-tag > *,
+.project-tag .tag-text {
   position: relative;
   z-index: 1;
+  color: var(--text-dark);
+}
+
+.project-card:hover .project-tag {
+  background: var(--accent-orange);
+  color: #ffffff;
+}
+
+.project-card:hover .project-tag .tag-text {
+  color: #ffffff;
 }
 
 .project-card h3 {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--text);
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .project-card p {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--muted);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .project-meta {
@@ -1231,7 +1138,7 @@ code, pre, .font-mono {
   cursor: pointer;
   z-index: 3;
   transition: all var(--transition);
-  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
 }
 
 .skill-toggle:hover {
@@ -1373,7 +1280,7 @@ code, pre, .font-mono {
   margin-right: 0.35rem;
 }
 
-/* Contact Section & Form (Continuous 1px Chamfered Frame) */
+/* Contact Section & Form (Tactical Transmission Terminal) */
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
@@ -1382,29 +1289,30 @@ code, pre, .font-mono {
 }
 
 .contact-subtext {
-  font-size: 0.98rem;
-  line-height: 1.6;
+  font-size: 1.02rem;
+  line-height: 1.65;
   color: var(--muted);
   margin-top: 0.75rem;
   margin-bottom: 1.75rem;
-  max-width: 460px;
+  max-width: 480px;
 }
 
 .contact-meta {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.45rem 0.85rem;
+  padding: 0.5rem 1rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  font-size: 0.8rem;
-  color: var(--accent-sand);
+  font-size: 0.82rem;
+  color: var(--accent-lime);
   font-family: var(--font-mono);
-  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  font-weight: 700;
+  clip-path: var(--chamfer-sm);
 }
 
 .contact-meta .meta-icon {
-  color: var(--accent-ochre);
+  color: var(--accent-orange);
   flex-shrink: 0;
 }
 
@@ -1412,44 +1320,27 @@ code, pre, .font-mono {
   position: relative;
   background: var(--border);
   border: none;
-  padding: 1.8rem;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
-  clip-path: polygon(
-    8px 0%,
-    calc(100% - 8px) 0%,
-    100% 8px,
-    100% calc(100% - 8px),
-    calc(100% - 8px) 100%,
-    8px 100%,
-    0% calc(100% - 8px),
-    0% 8px
-  );
+  gap: 1.25rem;
+  clip-path: var(--chamfer-lg);
+  box-shadow: var(--shadow-hard);
   transition: background-color var(--transition);
 }
 
 .contact-form::before {
   content: '';
   position: absolute;
-  inset: 1px;
-  background: var(--surface);
-  clip-path: polygon(
-    7.5px 0%,
-    calc(100% - 7.5px) 0%,
-    100% 7.5px,
-    100% calc(100% - 7.5px),
-    calc(100% - 7.5px) 100%,
-    7.5px 100%,
-    0% calc(100% - 7.5px),
-    0% 7.5px
-  );
+  inset: 1.5px;
+  background: var(--surface-card);
+  clip-path: var(--chamfer-lg);
   z-index: 0;
   pointer-events: none;
 }
 
 .contact-form:focus-within {
-  background: var(--accent-ochre);
+  background: var(--accent-lime);
 }
 
 .contact-form > * {
@@ -1460,12 +1351,12 @@ code, pre, .font-mono {
 .contact-form label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent-sand);
-  margin-bottom: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  margin-bottom: 0.25rem;
 }
 
 .contact-form .optional-tag {
@@ -1480,80 +1371,63 @@ code, pre, .font-mono {
   width: 100%;
   margin-top: 0.35rem;
   margin-bottom: 0.1rem;
-  padding: 0.65rem 0.85rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--border);
   background: var(--surface-alt);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   border-radius: 0;
-  transition: border-color var(--transition);
-  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  clip-path: var(--chamfer-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
-  color: #5c635f;
+  color: #4a5468;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
   outline: none;
-  border-color: var(--accent-sand);
+  border-color: var(--accent-lime);
+  box-shadow: 0 0 0 1px var(--accent-lime);
 }
 
 .form-note {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--muted);
   margin-top: 1rem;
   text-align: center;
 }
 
 .form-note a {
-  color: var(--accent-ochre);
+  color: var(--accent-lime);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .form-note a:hover {
   text-decoration: underline;
 }
 
-/* Schematic & Manifest Tables (BOM / Analysis) - Continuous 1px Frame */
+/* Schematic & Manifest Tables (BOM / Analysis) - Continuous 14px Frame */
 .table-container {
   overflow-x: auto;
   position: relative;
   border: none;
   background: var(--border);
   margin-top: 1.5rem;
-  clip-path: polygon(
-    8px 0%,
-    calc(100% - 8px) 0%,
-    100% 8px,
-    100% calc(100% - 8px),
-    calc(100% - 8px) 100%,
-    8px 100%,
-    0% calc(100% - 8px),
-    0% 8px
-  );
+  clip-path: var(--chamfer-lg);
 }
 
 .table-container::before {
   content: '';
   position: absolute;
-  inset: 1px;
+  inset: 1.5px;
   background: var(--surface);
-  clip-path: polygon(
-    7.5px 0%,
-    calc(100% - 7.5px) 0%,
-    100% 7.5px,
-    100% calc(100% - 7.5px),
-    calc(100% - 7.5px) 100%,
-    7.5px 100%,
-    0% calc(100% - 7.5px),
-    0% 7.5px
-  );
+  clip-path: var(--chamfer-lg);
   z-index: 0;
   pointer-events: none;
 }
@@ -1628,7 +1502,7 @@ code, pre, .font-mono {
   font-weight: 700;
 }
 
-/* Gallery & Media (Continuous 1px Chamfered Frame) */
+/* Gallery & Media (Continuous 10px Chamfered Frame) */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1644,7 +1518,7 @@ code, pre, .font-mono {
   background: var(--border);
   border: none;
   cursor: zoom-in;
-  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
   transition: background-color var(--transition);
 }
 
@@ -1653,7 +1527,7 @@ code, pre, .font-mono {
   position: absolute;
   inset: 1px;
   background: var(--surface);
-  clip-path: polygon(5.5px 0, calc(100% - 5.5px) 0, 100% 5.5px, 100% calc(100% - 5.5px), calc(100% - 5.5px) 100%, 5.5px 100%, 0 calc(100% - 5.5px), 0 5.5px);
+  clip-path: polygon(9.4px 0, calc(100% - 9.4px) 0, 100% 9.4px, 100% calc(100% - 9.4px), calc(100% - 9.4px) 100%, 9.4px 100%, 0 calc(100% - 9.4px), 0 9.4px);
   z-index: 0;
   pointer-events: none;
 }
@@ -1676,7 +1550,7 @@ code, pre, .font-mono {
   border: none;
   display: block;
   cursor: pointer;
-  clip-path: polygon(5.5px 0, calc(100% - 5.5px) 0, 100% 5.5px, 100% calc(100% - 5.5px), calc(100% - 5.5px) 100%, 5.5px 100%, 0 calc(100% - 5.5px), 0 5.5px);
+  clip-path: polygon(9.4px 0, calc(100% - 9.4px) 0, 100% 9.4px, 100% calc(100% - 9.4px), calc(100% - 9.4px) 100%, 9.4px 100%, 0 calc(100% - 9.4px), 0 9.4px);
 }
 
 figure {
@@ -1748,7 +1622,7 @@ figcaption,
   border: none;
   background: var(--border);
   display: block;
-  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
 }
 
 .pdf-slideshow::before {
@@ -1756,7 +1630,7 @@ figcaption,
   position: absolute;
   inset: 1px;
   background: var(--surface);
-  clip-path: polygon(7.5px 0, calc(100% - 7.5px) 0, 100% 7.5px, 100% calc(100% - 7.5px), calc(100% - 7.5px) 100%, 7.5px 100%, 0 calc(100% - 7.5px), 0 7.5px);
+  clip-path: polygon(13.4px 0, calc(100% - 13.4px) 0, 100% 13.4px, 100% calc(100% - 13.4px), calc(100% - 13.4px) 100%, 13.4px 100%, 0 calc(100% - 13.4px), 0 13.4px);
   z-index: 0;
   pointer-events: none;
 }
@@ -1821,7 +1695,7 @@ figcaption,
   padding: 0.5rem;
   line-height: 1;
   flex-shrink: 0;
-  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
 }
 
 .download-card .meta {
@@ -1891,7 +1765,7 @@ figcaption,
   object-fit: contain;
   border: 1px solid var(--border);
   background: var(--surface);
-  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
 }
 
 .lightbox-caption,
@@ -1920,7 +1794,7 @@ figcaption,
   align-items: center;
   justify-content: center;
   transition: background-color var(--transition), color var(--transition);
-  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
 }
 
 .lightbox-close:hover,
@@ -2021,7 +1895,7 @@ figcaption,
     padding: 1rem;
     gap: 0.5rem;
     margin-top: 0.5rem;
-    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
   }
 
   .nav-links.active {
