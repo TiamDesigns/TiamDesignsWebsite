@@ -27,16 +27,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload"
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
     as="style">
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
     media="print" onload="this.media='all'">
   <noscript>
     <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.0.0">
+  <link rel="stylesheet" href="assets/styles.css?v=3.1.0">
 </head>
 
 <body id="top">
@@ -70,7 +70,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content hero-text">
-          <p class="hero-kicker">HARDWARE + SOFTWARE · AI EXPERIMENT · IN DEVELOPMENT</p>
+          <p class="hero-kicker">PHYSICAL IXD · AI EXPERIMENT · IN DEVELOPMENT</p>
           <h1>Dachshund70 &ndash; Testing AI on Real Hardware Development</h1>
           <p class="hero-subtitle">A wireless keyboard I'm designing from scratch to find out how much of a hardware product an AI can build: PCBs, a switch plate, a machined case, firmware, a configuration protocol, a driver and a desktop app. Claude Code does most of the drafting, routing, coding and CAD. I set the direction, make the calls and review every result, and I keep a record of where my judgement changed the design.</p>
           <div class="hero-team-credits">
@@ -115,22 +115,22 @@
             <span class="eyebrow"><span class="eyebrow-num">01</span> <span class="eyebrow-slash">//</span> 09</span>
             <h2>The experiment</h2>
           </div>
-          <p style="margin-bottom: 1.25rem;">
+          <p>
             AI tools are starting to do work that engineers have always done. I wanted first-hand evidence of how far that
             goes in hardware, where a mistake costs a board order or a machined part. So I picked a product big enough to
             test it properly: a tri-mode keyboard with its own electronics, firmware, software and enclosure.
           </p>
-          <p style="margin-bottom: 1.25rem;">
+          <p>
             I set up the project so the results would be honest. <strong>Claude Code does the legwork, and I make every
             decision that has more than one reasonable answer.</strong> Each change goes through a pull request with CI, the
             repository logs which calls were mine, and I review the CAD and PCBs myself in Fusion 360 and KiCad before
             anything is kept. Where I can, I check the design physically with printed test parts.
           </p>
-          <p style="margin-bottom: 1.5rem;">
+          <p>
             The project was called the Dachshund60F until November 2026, when I renamed it the Dachshund70.
           </p>
 
-          <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; margin-bottom: 0.75rem;">// THE BOARD</h3>
+          <h3 class="subhead-mono">// THE BOARD</h3>
           <ul class="feature-list">
             <li><strong>Layout:</strong> 60% with an F-row, hot-swap switches and screw-in stabilisers</li>
             <li><strong>Input:</strong> a Bourns PEC12R encoder on its own module, used as a roller that turns like a mouse wheel</li>
@@ -149,7 +149,7 @@
             </picture>
             <figcaption>Case rev 3 in profile at 4&deg;, rendered from the Fusion 360 model.</figcaption>
           </figure>
-          <figure class="tech-figure contain-figure" style="margin-top: 1.5rem;">
+          <figure class="tech-figure contain-figure tech-figure--spaced">
             <picture>
               <source srcset="assets/Dachshund70/keyboard-layout.webp" type="image/webp">
               <img width="884" height="357" src="assets/Dachshund70/keyboard-layout.jpg" alt="Dachshund70 key layout" class="feature-image" loading="lazy">
@@ -167,12 +167,12 @@
           <span class="eyebrow"><span class="eyebrow-num">02</span> <span class="eyebrow-slash">//</span> 09</span>
           <h2>Who did what</h2>
         </div>
-        <p style="margin-bottom: 2rem; color: var(--muted);">
+        <p class="section-lead">
           Claude Code produced most of the files. I made the decisions, reviewed the results and sent work back when it was wrong.
         </p>
         <div class="two-col-grid">
           <div class="highlight-card">
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; margin-bottom: 0.75rem;">What the AI Did</h3>
+            <h3 class="subhead-mono">What the AI Did</h3>
             <ul class="tech-list">
               <li>
                 <strong class="tech-title">PCB Work</strong>
@@ -193,7 +193,7 @@
             </ul>
           </div>
           <div class="highlight-card">
-            <h3 style="color: var(--accent-orange); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; margin-bottom: 0.75rem;">What I Did</h3>
+            <h3 class="subhead-mono subhead-mono--accent">What I Did</h3>
             <ul class="tech-list">
               <li>
                 <strong class="tech-title">Scope &amp; Architecture</strong>
@@ -224,7 +224,7 @@
           <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 09</span>
           <h2>Decisions I made</h2>
         </div>
-        <p style="margin-bottom: 1.5rem; color: var(--muted);">
+        <p class="section-lead">
           A selection from the decision log in the repository. Each one had more than one reasonable answer.
         </p>
         <div class="table-frame" style="margin: 0.5rem 0 1rem 0;">
@@ -302,21 +302,21 @@
           <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 09</span>
           <h2>Issues I caught</h2>
         </div>
-        <p style="margin-bottom: 2rem; color: var(--muted);">
+        <p class="section-lead">
           The AI's work passed its own checks: DRC was clean and the tests were green. The serious problems were physical
           ones, about how a part moves under a finger, how a gasket seats or how a case gets made. I found them by
           reviewing the design as an object someone will use, which is what my industrial design training taught me to do.
         </p>
         <div class="two-col-grid">
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Catch 01: Wrong Encoder Orientation</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
+            <h3 class="subhead-mono">Catch 01: Wrong Encoder Orientation</h3>
+            <p>
               The roller needs an encoder whose shaft runs <strong>parallel</strong> to the board, so it turns like a mouse wheel.
               The AI put the <strong>PEC12R-4220F</strong> in the BOM: Bourns' axial part, whose shaft points straight up like a
               volume knob. Its own cross-check had the two part families backwards, and the footprint was right, so nothing
               automated flagged it. I caught the mismatch and moved it to the radial PEC12R-22xxF family.
             </p>
-            <figure class="tech-figure" style="margin-top: 1.5rem;">
+            <figure class="tech-figure tech-figure--spaced">
               <picture>
                 <source srcset="assets/Dachshund70/16-section-encoder-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/16-section-encoder.webp" type="image/webp">
@@ -326,14 +326,14 @@
             </figure>
           </div>
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Catch 02: A Button You Couldn't Press</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
+            <h3 class="subhead-mono">Catch 02: A Button You Couldn't Press</h3>
+            <p>
               The AI treated the encoder's click as a press <strong>down</strong> on the wheel. On this part the switch is
               pressed <strong>along the shaft</strong> (0.5 mm of travel), and the end of the wheel was buried inside the case
               wall. The model looked fine, and nobody could have used the button. I had the wheel brought out through the end
               wall so a finger can push its end in.
             </p>
-            <figure class="tech-figure" style="margin-top: 1.5rem;">
+            <figure class="tech-figure tech-figure--spaced">
               <picture>
                 <source srcset="assets/Dachshund70/19-roller-end-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/19-roller-end.webp" type="image/webp">
@@ -345,14 +345,14 @@
         </div>
         <div class="two-col-grid" style="margin-top: 2rem;">
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Catch 03: Gaskets Facing the Wrong Way</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
+            <h3 class="subhead-mono">Catch 03: Gaskets Facing the Wrong Way</h3>
+            <p>
               The AI misread my description of the plate's gasket tabs, then modelled the gaskets pointing out toward the case wall,
               where they couldn't seat under the bezel. I had the tabs redrawn as branched nubs with the silicone socks lying
               along the plate edge. In rev 3 the retainers screw up into the top shell, so the shell, plate, socks and
               retainers come out as one sub-assembly.
             </p>
-            <figure class="tech-figure" style="margin-top: 1.5rem;">
+            <figure class="tech-figure tech-figure--spaced">
               <picture>
                 <source srcset="assets/Dachshund70/rev3-gasket-retainers-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/rev3-gasket-retainers.webp" type="image/webp">
@@ -362,13 +362,13 @@
             </figure>
           </div>
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Catch 04: A Case You Couldn't Machine</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
+            <h3 class="subhead-mono">Catch 04: A Case You Couldn't Machine</h3>
+            <p>
               After many rounds of edits, the AI's top shell was full of leftovers: stray holes, thin slivers, patched faces and
               cylinder stubs that read as holes from outside. None of it failed a check, and all of it would cost money on a
               CNC quote. I had shell A rebuilt as one clean outer skin with a single underside pocket and consistent corner radii.
             </p>
-            <figure class="tech-figure" style="margin-top: 1.5rem;">
+            <figure class="tech-figure tech-figure--spaced">
               <picture>
                 <source srcset="assets/Dachshund70/rev3-top-a-shell-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/rev3-top-a-shell.webp" type="image/webp">
@@ -380,7 +380,7 @@
         </div>
 
         <div class="highlight-card" style="margin-top: 2rem;">
-          <h3 style="color: var(--accent-orange); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; margin-bottom: 0.75rem;">More Catches</h3>
+          <h3 class="subhead-mono subhead-mono--accent">More Catches</h3>
           <ul class="tech-list">
             <li>
               <strong class="tech-title">Screw Heads Standing Proud</strong>
@@ -414,7 +414,7 @@
           <span class="eyebrow"><span class="eyebrow-num">05</span> <span class="eyebrow-slash">//</span> 09</span>
           <h2>How the design changed</h2>
         </div>
-        <p style="margin-bottom: 2rem; color: var(--muted);">
+        <p class="section-lead">
           The AI's first case was a parametric CadQuery script at a 7&deg; typing angle. I moved the case into Fusion 360,
           where I can review and edit the model directly, and directed three revisions from there. Rev 3 came from a
           14-point list I wrote after reviewing rev 2.
@@ -439,13 +439,13 @@
         </div>
         <div class="two-col-grid" style="margin-top: 2rem; align-items: start;">
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Two Top Shells, One Choice</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
+            <h3 class="subhead-mono">Two Top Shells, One Choice</h3>
+            <p>
               I asked for a second top shell to compare against the sloped one: shell B, with flat sides and a front thumb
               slope. Both use the same bottom shell, plate and boards. I chose shell A for production. It also needs less aluminium
               (131 cm&sup3; against 166 cm&sup3;), which matters on a CNC quote.
             </p>
-            <ul style="color: var(--muted); font-size: 0.88rem; padding-left: 1.25rem; line-height: 1.6;">
+            <ul class="feature-list">
               <li>Plate, PCB and keycaps 2 mm lower, on a 1.2 mm floor with room for 3 mm of foam</li>
               <li>A thinner 7 mm battery, turned and moved to the back</li>
               <li>Eight hidden M3 countersunk screws into heat-set inserts</li>
@@ -471,12 +471,12 @@
           <span class="eyebrow"><span class="eyebrow-num">06</span> <span class="eyebrow-slash">//</span> 09</span>
           <h2>Status &amp; schedule</h2>
         </div>
-        <p style="margin-bottom: 2rem; color: var(--muted);">
+        <p class="section-lead">
           The electronics and firmware are done on paper and on a PC, and I'm finishing the case and the screen now. I'm
           also designing a wired version alongside it, with an RP2350 and a USB hub on the back. The next steps, in order:
         </p>
         <div class="highlight-card">
-          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <div class="stack-list">
             <div class="lifecycle-step step-deploy">
               <span class="step-num">01</span>
               <div class="step-text"><strong class="step-label">Order PCBs:</strong> the mainboard, USB-C daughterboard, encoder module, screen board, dongle and FR4 plate, with assembly at JLCPCB. The roller encoders have a 16-week lead time, so they get ordered first.</div>
@@ -507,13 +507,13 @@
         </div>
         <div class="two-col-grid">
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Firmware, Protocol &amp; Driver</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
+            <h3 class="subhead-mono">Firmware, Protocol &amp; Driver</h3>
+            <p>
               The firmware is written from scratch on Zephyr / nRF Connect SDK. The keymap logic is plain C with no hardware
               dependencies, so it runs as unit tests on a PC. One YAML file defines the configuration protocol, and the C and
               TypeScript code for both ends is generated from it.
             </p>
-            <ul style="color: var(--muted); font-size: 0.88rem; padding-left: 1.25rem; line-height: 1.6;">
+            <ul class="feature-list">
               <li><strong>USB:</strong> NKRO with boot-protocol fallback, media keys, suspend and remote wakeup.</li>
               <li><strong>Advanced keys:</strong> tap-hold, combos, tap dance, macros, Caps Word, Auto Shift, Leader, mouse keys.</li>
               <li><strong>Wireless:</strong> BLE HID with multiple hosts, and a 1 kHz 2.4 GHz link through the dongle.</li>
@@ -522,13 +522,13 @@
             </ul>
           </div>
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Doghouse Configurator</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
+            <h3 class="subhead-mono">Doghouse Configurator</h3>
+            <p>
               Doghouse edits keymaps, advanced keys, macros and settings, and installs firmware updates. It runs in Chrome or
               Edge over WebHID, or as a desktop app for Windows, macOS and Linux that updates itself. The boards are named
               after dogs, which is where the name comes from.
             </p>
-            <figure class="tech-figure contain-figure" style="margin-top: 1.5rem;">
+            <figure class="tech-figure contain-figure tech-figure--spaced">
               <picture>
                 <source srcset="assets/Dachshund70/doghouse-configurator-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/doghouse-configurator.webp" type="image/webp">
@@ -568,7 +568,7 @@
             </li>
           </ul>
         </div>
-        <p style="margin-bottom: 1rem; color: var(--muted);">
+        <p class="section-lead">
           A keyboard looks simple, but doing one properly covers USB device design, Bluetooth LE, a proprietary radio link,
           SPI and I2C displays, addressable LEDs, flash storage and power management. I needed to understand each well enough
           to judge whether the AI's work was right. I'm taking <strong>Computer Architecture II (CEG3136)</strong> at uOttawa
@@ -578,27 +578,27 @@
         <div class="skills-grid" style="margin-top: 1.5rem;">
           <div class="skill-group">
             <h3>USB</h3>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.5rem;">Descriptors, interfaces and report IDs; boot protocol vs NKRO for BIOS and KVM support; the 1 kHz polling ceiling of full-speed USB; USB-C sink design with CC pull-downs, ESD clamping and a PTC fuse.</p>
+            <p>Descriptors, interfaces and report IDs; boot protocol vs NKRO for BIOS and KVM support; the 1 kHz polling ceiling of full-speed USB; USB-C sink design with CC pull-downs, ESD clamping and a PTC fuse.</p>
           </div>
           <div class="skill-group">
             <h3>Radio &amp; Wireless</h3>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.5rem;">Antenna keep-outs on a module design, Bluetooth LE HID with bonding and multiple hosts, and Nordic's ESB protocol for a dongle link with a latency budget of about 1 ms.</p>
+            <p>Antenna keep-outs on a module design, Bluetooth LE HID with bonding and multiple hosts, and Nordic's ESB protocol for a dongle link with a latency budget of about 1 ms.</p>
           </div>
           <div class="skill-group">
             <h3>Power</h3>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.5rem;">Load sharing between the charger and the system, keeping charge current inside a 500 mA USB budget, logic-level margins for SK6812 LEDs, and LiPo charging and safety.</p>
+            <p>Load sharing between the charger and the system, keeping charge current inside a 500 mA USB budget, logic-level margins for SK6812 LEDs, and LiPo charging and safety.</p>
           </div>
           <div class="skill-group">
             <h3>PCB Design</h3>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.5rem;">KiCad 10 end to end with custom design rules, matched USB differential pairs, ground pours, single-sided assembly, and where an autorouter falls short.</p>
+            <p>KiCad 10 end to end with custom design rules, matched USB differential pairs, ground pours, single-sided assembly, and where an autorouter falls short.</p>
           </div>
           <div class="skill-group">
             <h3>Mechanical</h3>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.5rem;">Gasket mounts, heat-set inserts, countersink sizing, tolerances for printed and machined parts, and designing a shell for 3-axis CNC.</p>
+            <p>Gasket mounts, heat-set inserts, countersink sizing, tolerances for printed and machined parts, and designing a shell for 3-axis CNC.</p>
           </div>
           <div class="skill-group">
             <h3>Firmware &amp; Protocols</h3>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.5rem;">Zephyr and devicetree, debounce algorithms, wear-levelled settings storage, protocol versioning and code generation, and fuzzing a parser.</p>
+            <p>Zephyr and devicetree, debounce algorithms, wear-levelled settings storage, protocol versioning and code generation, and fuzzing a parser.</p>
           </div>
         </div>
       </div>
@@ -611,7 +611,7 @@
           <span class="eyebrow"><span class="eyebrow-num">09</span> <span class="eyebrow-slash">//</span> 09</span>
           <h2>Renders &amp; project files</h2>
         </div>
-        <p style="color: var(--muted); margin-bottom: 0;">Rev 3 renders from the Fusion 360 model. Nothing has been machined yet.</p>
+        <p class="section-lead">Rev 3 renders from the Fusion 360 model. Nothing has been machined yet.</p>
         <div class="gallery-grid" style="margin-top: 2rem;">
           <figure class="tech-figure">
             <picture>
@@ -632,8 +632,8 @@
         </div>
 
         <div class="highlight-card" style="margin-top: 2rem;">
-          <h3 style="color: var(--accent-orange); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; margin-bottom: 0.75rem;">Dig Into the Files</h3>
-          <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem;">Everything is public and open source. Critique is welcome.</p>
+          <h3 class="subhead-mono subhead-mono--accent">Dig Into the Files</h3>
+          <p>Everything is public and open source. Critique is welcome.</p>
           <ul class="tech-list">
             <li>
               <strong class="tech-title"><a href="https://github.com/TiamDesigns/Dachshund70/tree/main/hardware" target="_blank" rel="noopener noreferrer">PCBs &amp; STEP models</a></strong>
