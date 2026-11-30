@@ -122,6 +122,7 @@ function init3dViewer() {
       container.style.pointerEvents = isInteracting ? 'auto' : 'none';
       container.classList.toggle('interactive', isInteracting);
       toggleBtn.classList.toggle('active', isInteracting);
+      toggleBtn.setAttribute('aria-pressed', isInteracting ? 'true' : 'false');
       controls.enabled = isInteracting;
       if (btnText) {
         btnText.textContent = isInteracting ? 'Lock Model (Enable Page Scroll)' : 'Tap to Interact with 3D Model';
@@ -135,20 +136,64 @@ function init3dViewer() {
     renderer.setSize(width, height);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
   };
 
   window.addEventListener('resize', onResize);
   setTimeout(onResize, 100);
   setTimeout(onResize, 500);
 
+  let rafId = null;
+  let isInView = true;
+
+  const stopLoop = () => {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  };
+
   const animate = () => {
-    requestAnimationFrame(animate);
+    rafId = null;
+    if (!isInView || document.hidden) return;
     // Always update so damping and auto-rotation run even while the model is locked
     controls.update();
     renderer.render(scene, camera);
+    rafId = requestAnimationFrame(animate);
   };
 
-  animate();
+  const startLoop = () => {
+    if (rafId === null && isInView && !document.hidden) {
+      rafId = requestAnimationFrame(animate);
+    }
+  };
+
+  if ('IntersectionObserver' in window) {
+    const viewObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (!isInView) {
+            isInView = true;
+            startLoop();
+          }
+        } else {
+          isInView = false;
+          stopLoop();
+        }
+      });
+    }, { threshold: 0 });
+    viewObserver.observe(container);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopLoop();
+    } else if (isInView) {
+      startLoop();
+    }
+  });
+
+  startLoop();
 }
 
 if (document.readyState === 'loading') {

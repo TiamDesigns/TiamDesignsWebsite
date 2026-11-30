@@ -1,0 +1,33 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Tiam Designs",
+    "identifier": "tiamdesigns.com",
+    "documentationUrl": "https://tiamdesigns.com/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:tiamdesigns.com:site:llms-txt",
+      "displayName": "Tiam Designs LLM Site Summary",
+      "type": "text/markdown",
+      "url": "https://tiamdesigns.com/llms.txt",
+      "description": "Structured Markdown overview of Tiam Bennett's industrial design, UX/HCI, and electrical engineering portfolio, case studies, and resumes.",
+      "representativeQueries": [
+        "summarize Tiam Bennett's hardware and UX portfolio",
+        "find Tiam Designs case studies and resumes",
+        "what engineering projects has Tiam Bennett built"
+      ]
+    },
+    {
+      "identifier": "urn:air:tiamdesigns.com:site:sitemap",
+      "displayName": "Tiam Designs XML Sitemap",
+      "type": "application/xml",
+      "url": "https://tiamdesigns.com/sitemap.xml",
+      "description": "Complete list of public portfolio pages and engineering case studies on tiamdesigns.com.",
+      "representativeQueries": [
+        "list all pages on tiamdesigns.com",
+        "find project URLs on Tiam Designs"
+      ]
+    }
+  ]
+}

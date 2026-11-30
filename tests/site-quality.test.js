@@ -8,6 +8,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const pages = fs.readdirSync(root).filter(f => f.endsWith('.html'));
 const stylesCss = fs.readFileSync(path.join(root, 'assets', 'styles.css'), 'utf8');
+const headersFile = fs.readFileSync(path.join(root, '_headers'), 'utf8');
 
 describe('Site quality guards', () => {
   describe.each(pages)('%s', (page) => {
@@ -23,6 +24,40 @@ describe('Site quality guards', () => {
       });
     });
 
+    it('encodes spaces in local href and src URLs', () => {
+      document.documentElement.innerHTML = html;
+      document.querySelectorAll('[href], [src]').forEach(el => {
+        const val = el.getAttribute('href') || el.getAttribute('src') || '';
+        if (val && !val.startsWith('http') && !val.startsWith('#') && !val.startsWith('mailto:') && !val.startsWith('tel:')) {
+          expect(val).not.toMatch(/\s/);
+        }
+      });
+    });
+
+    it('has a skip link and main landmark id', () => {
+      document.documentElement.innerHTML = html;
+      const skip = document.querySelector('a.skip-link[href="#main"]');
+      const main = document.querySelector('main#main');
+      expect(skip).not.toBeNull();
+      expect(main).not.toBeNull();
+    });
+
+    it('does not use inline onload handlers or mismatched aria-label overrides', () => {
+      expect(html).not.toMatch(/\bonload=/i);
+      document.documentElement.innerHTML = html;
+      document.querySelectorAll('.card-link-wrapper, #toggle-3d-controls').forEach(el => {
+        expect(el.hasAttribute('aria-label')).toBe(false);
+      });
+    });
+
+    it('uses Subresource Integrity on all jsDelivr Three.js scripts', () => {
+      document.documentElement.innerHTML = html;
+      document.querySelectorAll('script[src*="cdn.jsdelivr.net"]').forEach(el => {
+        expect(el.getAttribute('integrity')).toMatch(/^sha384-/);
+        expect(el.getAttribute('crossorigin')).toBe('anonymous');
+      });
+    });
+
     it('has a social preview image and description', () => {
       expect(html).toMatch(/<meta property="og:image" content="https:\/\/[^"]+"/);
       expect(html).toMatch(/<meta name="description"\s+content="[^"]+"/);
@@ -35,5 +70,33 @@ describe('Site quality guards', () => {
 
   it('honours prefers-reduced-motion in CSS', () => {
     expect(stylesCss).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
+  });
+
+  it('defines @keyframes spin and scroll-margin-top in CSS', () => {
+    expect(stylesCss).toMatch(/@keyframes spin\b/);
+    expect(stylesCss).toMatch(/scroll-margin-top:/);
+  });
+
+  it('configures standard HTTP security headers in _headers', () => {
+    expect(headersFile).toContain('Strict-Transport-Security:');
+    expect(headersFile).toContain('X-Frame-Options:');
+    expect(headersFile).toContain('X-Content-Type-Options:');
+    expect(headersFile).toContain('Permissions-Policy:');
+    expect(headersFile).toContain('Content-Security-Policy:');
+  });
+
+  it('fills project card images without white letterbox bars', () => {
+    expect(stylesCss).toMatch(/\.project-hero img\s*\{[^}]*object-fit:\s*cover;/);
+    expect(stylesCss).not.toMatch(/\.project-hero img\s*\{[^}]*object-fit:\s*contain;/);
+  });
+
+  it('builds hero work card chamfer frames with ::after and .hero-work-body', () => {
+    expect(stylesCss).toContain('.hero-work-item::after');
+    expect(stylesCss).toContain('.hero-work-body');
+  });
+
+  it('does not define circular scrollbar or overlay CSS variables in light mode', () => {
+    expect(stylesCss).not.toMatch(/--scrollbar:\s*var\(--scrollbar\)/);
+    expect(stylesCss).not.toMatch(/--overlay:\s*var\(--overlay\)/);
   });
 });
