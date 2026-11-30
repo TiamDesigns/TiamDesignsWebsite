@@ -10,13 +10,14 @@
     /* Apply a saved theme choice before first paint */
     try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
   </script>
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Augmented Dance Education &mdash; UX, HCI &amp; ID Thesis | Tiam Designs</title>
   <meta name="description" content="Industrial design and UX/HCI thesis: wearable haptic sensors, smart pressure-sensing floor, and mobile dashboard to reduce dancer overuse injuries." />
   <link rel="canonical" href="https://tiamdesigns.com/thesis-project.html" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="ard" href="/.well-known/ard.json" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Tiam Designs" />
   <meta property="og:title" content="Augmented Dance Education: UX, HCI &amp; ID Thesis | Tiam Bennett" />
@@ -24,32 +25,56 @@
   <meta property="og:url" content="https://tiamdesigns.com/thesis-project.html" />
   <meta property="og:image" content="https://tiamdesigns.com/assets/og/thesis.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Augmented Dance Education",
+      "description": "Industrial design and UX/HCI thesis: wearable haptic sensors, smart pressure-sensing floor, and mobile dashboard to reduce dancer overuse injuries.",
+      "url": "https://tiamdesigns.com/thesis-project.html",
+      "image": "https://tiamdesigns.com/assets/og/thesis.jpg",
+      "author": { "@type": "Person", "name": "Tiam Bennett", "url": "https://tiamdesigns.com/" }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiamdesigns.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://tiamdesigns.com/#projects" },
+        { "@type": "ListItem", "position": 3, "name": "Augmented Dance Education", "item": "https://tiamdesigns.com/thesis-project.html" }
+      ]
+    }
+  ]
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload"
+  <link id="td-fonts" rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
-    as="style">
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
-    media="print" onload="this.media='all'">
+    media="print">
+  <script>
+    var f = document.getElementById('td-fonts');
+    if (f) { if (f.sheet) f.media = 'all'; else f.addEventListener('load', function () { this.media = 'all'; }); }
+  </script>
   <noscript>
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.1.0">
+  <link rel="stylesheet" href="assets/styles.css?v=3.3.0">
 </head>
 
 <body id="top">
+  <a href="#main" class="skip-link">Skip to main content</a>
 
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="logo" aria-label="Tiam Designs, home">
         <span class="td-wordmark" aria-hidden="true"><svg class="td-wordmark__mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="td-mark-bg" d="M18 4H78L92 18V78Q92 92 78 92H18L4 78V18Q4 4 18 4Z"/><path class="td-mark-t" d="M18 26H46V36H37V70H27V36H18Z"/><path class="td-mark-slash" d="M48 70H56L66 26H58Z M60 70H68L78 26H70Z"/></svg><span class="td-wordmark__tiam">TIAM</span><span class="td-wordmark__slash">//</span><span class="td-wordmark__designs">DESIGNS</span></span>
       </a>
-      <nav class="nav">
+      <nav class="nav" aria-label="Primary">
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
         <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -66,7 +91,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
@@ -81,12 +106,15 @@
         </div>
         <div class="hero-visual hero-visual-stack">
           <div class="project-hero-media">
-            <img src="assets/Thesis%20Project/Full%20Concept%20Drawing%20with%20platform%20base%20and%20leggings.webp" style="object-position: center 62%;" alt="Concept drawing of the smart floor platform with sensor leggings" width="1600" height="971" fetchpriority="high">
+            <picture>
+              <source srcset="assets/Thesis%20Project/Full%20Concept%20Drawing%20with%20platform%20base%20and%20leggings-mobile.webp" media="(max-width: 768px)" type="image/webp">
+              <img src="assets/Thesis%20Project/Full%20Concept%20Drawing%20with%20platform%20base%20and%20leggings.webp" style="object-position: center 62%;" alt="Concept drawing of the smart floor platform with sensor leggings" width="1600" height="971" fetchpriority="high">
+            </picture>
           </div>
           <div class="highlight-card">
             <div class="card-header">
               <span class="card-tag">PROJECT SPECIFICATIONS</span>
-              <h3>Thesis Meta</h3>
+              <h2>Thesis Meta</h2>
             </div>
             <ul class="tech-list">
               <li>
@@ -140,8 +168,8 @@
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/Thesis%20Project/images/page_78_X418.webp" type="image/webp">
-              <img src="assets/Thesis Project/images/page_78_X418.png" style="object-position: center 15%;" alt="Wearable garment and electronics pocket render"
-                class="feature-image" fetchpriority="high">
+              <img src="assets/Thesis%20Project/images/page_78_X418.png" style="object-position: center 15%;" alt="Wearable garment and electronics pocket render"
+                class="feature-image" width="1448" height="2048" loading="lazy" decoding="async">
             </picture>
             <figcaption>Wearable compression leggings with detachable hip electronics module.</figcaption>
           </figure>
@@ -192,8 +220,8 @@
           <figure class="tech-figure diagram-figure">
             <picture>
               <source srcset="assets/Thesis%20Project/UserExperienceGraph.webp" type="image/webp">
-              <img src="assets/Thesis Project/UserExperienceGraph.png" alt="User Experience Graph"
-                class="feature-image" loading="lazy">
+              <img src="assets/Thesis%20Project/UserExperienceGraph.png" alt="User Experience Graph"
+                class="feature-image" width="1600" height="800" loading="lazy" decoding="async">
             </picture>
             <figcaption>Journey map across a studio practice session, highlighting unsupervised breakdown points.</figcaption>
           </figure>
@@ -214,8 +242,8 @@
         <figure class="tech-figure diagram-figure">
           <picture>
             <source srcset="assets/Thesis%20Project/AffinityMap.webp" type="image/webp">
-            <img src="assets/Thesis Project/AffinityMap.jpg" alt="Affinity Map"
-              class="feature-image" loading="lazy">
+            <img src="assets/Thesis%20Project/AffinityMap.jpg" alt="Affinity Map"
+              class="feature-image" width="512" height="312" loading="lazy" decoding="async">
           </picture>
           <figcaption>Affinity map grouping interview insights into wearable, floor, and UI requirements.</figcaption>
         </figure>
@@ -237,8 +265,8 @@
           <picture>
             <source srcset="assets/Thesis%20Project/Full%20Concept%20Drawing%20with%20platform%20base%20and%20leggings.webp"
               type="image/webp">
-            <img src="assets/Thesis Project/Full Concept Drawing with platform base and leggings.png"
-              alt="Full System Concept" class="feature-image" loading="lazy">
+            <img src="assets/Thesis%20Project/Full%20Concept%20Drawing%20with%20platform%20base%20and%20leggings.png"
+              alt="Full System Concept" class="feature-image" width="1600" height="971" loading="lazy" decoding="async">
           </picture>
           <figcaption>System overview linking the modular floor platform, ankle strap, and smart leggings.</figcaption>
         </figure>
@@ -247,28 +275,28 @@
           <figure class="tech-figure doc-figure">
             <picture>
               <source srcset="assets/Thesis%20Project/images/cropped/Ideation_Page_47.webp" type="image/webp">
-              <img src="assets/Thesis Project/images/cropped/Ideation_Page_47.png" alt="Ideation Sketches 1" loading="lazy">
+              <img src="assets/Thesis%20Project/images/cropped/Ideation_Page_47.png" alt="Ideation Sketches 1" width="1400" height="1377" loading="lazy" decoding="async">
             </picture>
             <figcaption>Thumbnail sketches exploring form and ankle ergonomics.</figcaption>
           </figure>
           <figure class="tech-figure doc-figure">
             <picture>
               <source srcset="assets/Thesis%20Project/images/cropped/Ideation_Page_48.webp" type="image/webp">
-              <img src="assets/Thesis Project/images/cropped/Ideation_Page_48.png" alt="Ideation Sketches 2" loading="lazy">
+              <img src="assets/Thesis%20Project/images/cropped/Ideation_Page_48.png" alt="Ideation Sketches 2" width="1400" height="1377" loading="lazy" decoding="async">
             </picture>
             <figcaption>Legging sensor routing across knee and hip joints.</figcaption>
           </figure>
           <figure class="tech-figure doc-figure">
             <picture>
               <source srcset="assets/Thesis%20Project/images/cropped/Ideation_Page_49.webp" type="image/webp">
-              <img src="assets/Thesis Project/images/cropped/Ideation_Page_49.png" alt="Ideation Sketches 3" loading="lazy">
+              <img src="assets/Thesis%20Project/images/cropped/Ideation_Page_49.png" alt="Ideation Sketches 3" width="1400" height="1377" loading="lazy" decoding="async">
             </picture>
             <figcaption>Modular floor tile interlocks and load-cell placement.</figcaption>
           </figure>
           <figure class="tech-figure doc-figure">
             <picture>
               <source srcset="assets/Thesis%20Project/images/cropped/Ideation_Page_50.webp" type="image/webp">
-              <img src="assets/Thesis Project/images/cropped/Ideation_Page_50.png" alt="Ideation Sketches 4" loading="lazy">
+              <img src="assets/Thesis%20Project/images/cropped/Ideation_Page_50.png" alt="Ideation Sketches 4" width="1400" height="1377" loading="lazy" decoding="async">
             </picture>
             <figcaption>Material exploration and enclosure styling studies.</figcaption>
           </figure>
@@ -290,7 +318,7 @@
             <figure class="tech-figure">
               <picture>
                 <source srcset="assets/Thesis%20Project/CloseUpElectronicConnection.webp" type="image/webp">
-                <img src="assets/Thesis Project/CloseUpElectronicConnection.png" alt="Wearable Feedback Detail" class="feature-image" loading="lazy">
+                <img src="assets/Thesis%20Project/CloseUpElectronicConnection.png" alt="Wearable Feedback Detail" class="feature-image" width="1131" height="1600" loading="lazy" decoding="async">
               </picture>
               <figcaption>Magnetic pogo-pin snap interface separating electronics for washing.</figcaption>
             </figure>
@@ -302,7 +330,7 @@
             <figure class="tech-figure">
               <picture>
                 <source srcset="assets/Thesis%20Project/images/page_74_X408.webp" type="image/webp">
-                <img src="assets/Thesis Project/images/page_74_X408.png" alt="Smart Environment Floor Panel" class="feature-image" loading="lazy">
+                <img src="assets/Thesis%20Project/images/page_74_X408.png" alt="Smart Environment Floor Panel" class="feature-image" width="1400" height="1400" loading="lazy" decoding="async">
               </picture>
               <figcaption>Modular floor panel showing tongue-and-groove edge and bus connector.</figcaption>
             </figure>
@@ -315,14 +343,14 @@
             <figure class="tech-figure mobile-ui-figure">
               <picture>
                 <source srcset="assets/Thesis%20Project/UIPrototype1.webp" type="image/webp">
-                <img src="assets/Thesis Project/UIPrototype1.png" alt="UI Dashboard" class="feature-image" loading="lazy">
+                <img src="assets/Thesis%20Project/UIPrototype1.png" alt="UI Dashboard" class="feature-image" width="739" height="1600" loading="lazy" decoding="async">
               </picture>
               <figcaption>Live posture warning and session scrubber.</figcaption>
             </figure>
             <figure class="tech-figure mobile-ui-figure">
               <picture>
                 <source srcset="assets/Thesis%20Project/UIPrototype2.webp" type="image/webp">
-                <img src="assets/Thesis Project/UIPrototype2.png" alt="UI Analytics" class="feature-image" loading="lazy">
+                <img src="assets/Thesis%20Project/UIPrototype2.png" alt="UI Analytics" class="feature-image" width="739" height="1600" loading="lazy" decoding="async">
               </picture>
               <figcaption>Floor pressure-grid heatmap view.</figcaption>
             </figure>
@@ -342,7 +370,7 @@
           <figure class="tech-figure diagram-figure">
             <picture>
               <source srcset="assets/Thesis%20Project/ProjectTimeline.webp" type="image/webp">
-              <img src="assets/Thesis Project/ProjectTimeline.png" alt="Project Timeline" class="feature-image" loading="lazy">
+              <img src="assets/Thesis%20Project/ProjectTimeline.png" alt="Project Timeline" class="feature-image" width="907" height="1153" loading="lazy" decoding="async">
             </picture>
             <figcaption>12-week research, interaction design, and prototyping schedule.</figcaption>
           </figure>
@@ -357,7 +385,7 @@
             <figure class="tech-figure tech-figure--spaced">
               <picture>
                 <source srcset="assets/Thesis%20Project/RenderMockup.webp" type="image/webp">
-                <img src="assets/Thesis Project/RenderMockup.png" alt="Simulation Render" class="feature-image" loading="lazy">
+                <img src="assets/Thesis%20Project/RenderMockup.png" alt="Simulation Render" class="feature-image" width="512" height="512" loading="lazy" decoding="async">
               </picture>
               <figcaption>CLO3D garment fit and hip-module placement study.</figcaption>
             </figure>
@@ -372,14 +400,14 @@
               <figure class="tech-figure">
                 <picture>
                   <source srcset="assets/Thesis%20Project/Paper%20and%20Foamcore%20Prototype.webp" type="image/webp">
-                  <img src="assets/Thesis Project/Paper and Foamcore Prototype.jpg" alt="Paper Prototype" loading="lazy">
+                  <img src="assets/Thesis%20Project/Paper%20and%20Foamcore%20Prototype.jpg" alt="Paper Prototype" width="1200" height="1600" loading="lazy" decoding="async">
                 </picture>
                 <figcaption>Foamcore tile volume study.</figcaption>
               </figure>
               <figure class="tech-figure">
                 <picture>
                   <source srcset="assets/Thesis%20Project/Physical%20Layout%20Test.webp" type="image/webp">
-                  <img src="assets/Thesis Project/Physical Layout Test.jpg" alt="Layout Test" loading="lazy">
+                  <img src="assets/Thesis%20Project/Physical%20Layout%20Test.jpg" alt="Layout Test" width="1205" height="1600" loading="lazy" decoding="async">
                 </picture>
                 <figcaption>Full-scale foot placement test.</figcaption>
               </figure>
@@ -400,18 +428,37 @@
           <figure class="tech-figure diagram-figure">
             <picture>
               <source srcset="assets/Thesis%20Project/CuttersMust.webp" type="image/webp">
-              <img src="assets/Thesis Project/CuttersMust.png" alt="Wearable garment construction callout" class="feature-image" loading="lazy">
+              <img src="assets/Thesis%20Project/CuttersMust.png" alt="Wearable garment construction callout" class="feature-image" width="1430" height="670" loading="lazy" decoding="async">
             </picture>
             <figcaption>Pattern flat and panel callout for sensor-integrated compression leggings.</figcaption>
           </figure>
           <figure class="tech-figure diagram-figure">
             <picture>
               <source srcset="assets/Thesis%20Project/High%20Quality%20Platform%20Base%20Render.webp" type="image/webp">
-              <img src="assets/Thesis Project/High Quality Platform Base Render.png" alt="Platform Base Render" class="feature-image" loading="lazy">
+              <img src="assets/Thesis%20Project/High%20Quality%20Platform%20Base%20Render.png" alt="Platform Base Render" class="feature-image" width="1600" height="1600" loading="lazy" decoding="async">
             </picture>
             <figcaption>Exploded render of the interlocking floor platform and edge ramp.</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="section project-pager-section">
+      <div class="container">
+        <nav class="project-pager" aria-label="Case study navigation">
+          <a href="Titan65.html" class="project-pager-card">
+            <span class="project-pager-eyebrow">&larr; Previous Project</span>
+            <span class="project-pager-title">Titan65 Custom Keyboard</span>
+          </a>
+          <a href="index.html#projects" class="project-pager-card project-pager-card--center">
+            <span class="project-pager-eyebrow">Index</span>
+            <span class="project-pager-title">All Selected Projects</span>
+          </a>
+          <a href="dachshund70.html" class="project-pager-card project-pager-card--next">
+            <span class="project-pager-eyebrow">Next Project &rarr;</span>
+            <span class="project-pager-title">Dachshund70 &ndash; Testing AI on Hardware Development</span>
+          </a>
+        </nav>
       </div>
     </section>
   </main>
@@ -424,7 +471,7 @@
       <div class="footer-socials">
         <a href="mailto:tiambennett@gmail.com">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
           </svg>
@@ -432,7 +479,7 @@
         </a>
         <a href="https://github.com/TiamDesigns" target="_blank" rel="noopener noreferrer">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path
               d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
             </path>
@@ -441,7 +488,7 @@
         </a>
         <a href="https://www.linkedin.com/in/tiam-morrow-rogers-40aa9212b" target="_blank" rel="noopener noreferrer">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
             <rect x="2" y="9" width="4" height="12"></rect>
             <circle cx="4" cy="4" r="2"></circle>
@@ -453,8 +500,7 @@
     </div>
   </footer>
 
-  <script src="assets/anime.min.js?v=1.0.1" defer></script>
-  <script src="assets/main.js?v=3.0.0" defer></script>
+  <script src="assets/main.js?v=3.2.0" defer></script>
 </body>
 
 </html>

@@ -16,13 +16,40 @@ describe('Deploy build', () => {
   });
 
   it('publishes every page and the deploy config files', () => {
-    ['index.html', 'sample-subway.html', 'Titan65.html', 'thesis-project.html', '_headers', 'robots.txt', 'sitemap.xml']
+    ['index.html', 'sample-subway.html', 'Titan65.html', 'thesis-project.html', 'dachshund70.html', '404.html', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', 'manifest.webmanifest', '.well-known/ard.json']
       .forEach(file => expect(fs.existsSync(path.join(outDir, file))).toBe(true));
   });
 
-  it('keeps project files downloadable, including CAD and spreadsheets', () => {
-    ['SampleSubwayCAD.step', 'GNG1103 - Project.xlsx', 'Final Design.pdf']
+  it('publishes valid llms.txt and ARD manifest files', () => {
+    const llms = fs.readFileSync(path.join(outDir, 'llms.txt'), 'utf8');
+    expect(llms.startsWith('# ')).toBe(true);
+
+    const ard = JSON.parse(fs.readFileSync(path.join(outDir, '.well-known', 'ard.json'), 'utf8'));
+    expect(ard.specVersion).toBeDefined();
+    expect(ard.host && ard.host.identifier).toBe('tiamdesigns.com');
+    expect(Array.isArray(ard.entries)).toBe(true);
+    expect(ard.entries.length).toBeGreaterThan(0);
+    ard.entries.forEach((entry) => {
+      expect(entry.identifier).toMatch(/^urn:air:tiamdesigns\.com:/);
+      expect(Boolean(entry.url) !== Boolean(entry.data)).toBe(true);
+    });
+  });
+
+  it('keeps project files downloadable, including CAD, spreadsheets, and 3D models', () => {
+    ['SampleSubwayCAD.step', 'GNG1103 - Project.xlsx', 'Final Design.pdf', 'SampleSubwayExtremeCompress.glb', 'SampleSubway.glb']
       .forEach(file => expect(fs.existsSync(path.join(outDir, 'assets', 'SampleSubway', file))).toBe(true));
+  });
+
+  it('prunes unreferenced assets from the deploy output', () => {
+    function countFiles(dir) {
+      let total = 0;
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.isDirectory()) total += countFiles(path.join(dir, entry.name));
+        else total += 1;
+      }
+      return total;
+    }
+    expect(countFiles(outDir)).toBeLessThan(220);
   });
 
   it('leaves tooling and tests out of the deploy', () => {

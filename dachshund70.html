@@ -10,13 +10,14 @@
     /* Apply a saved theme choice before first paint */
     try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
   </script>
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Dachshund70 &mdash; Testing AI on Hardware Development | Tiam Designs</title>
   <meta name="description" content="A tri-mode keyboard I'm designing from scratch to test AI on real hardware development: PCBs, case, firmware and app, with a record of the decisions I made and the issues I caught." />
   <link rel="canonical" href="https://tiamdesigns.com/dachshund70.html" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="ard" href="/.well-known/ard.json" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Tiam Designs" />
   <meta property="og:title" content="Dachshund70: Testing AI on Hardware Development | Tiam Bennett" />
@@ -24,32 +25,56 @@
   <meta property="og:url" content="https://tiamdesigns.com/dachshund70.html" />
   <meta property="og:image" content="https://tiamdesigns.com/assets/og/dachshund70.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Dachshund70 – Testing AI on Hardware Development",
+      "description": "A tri-mode keyboard designed from scratch to test AI on real hardware development, with a record of Tiam's decisions and the issues Tiam caught.",
+      "url": "https://tiamdesigns.com/dachshund70.html",
+      "image": "https://tiamdesigns.com/assets/og/dachshund70.jpg",
+      "author": { "@type": "Person", "name": "Tiam Bennett", "url": "https://tiamdesigns.com/" }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiamdesigns.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://tiamdesigns.com/#projects" },
+        { "@type": "ListItem", "position": 3, "name": "Dachshund70", "item": "https://tiamdesigns.com/dachshund70.html" }
+      ]
+    }
+  ]
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload"
+  <link id="td-fonts" rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
-    as="style">
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
-    media="print" onload="this.media='all'">
+    media="print">
+  <script>
+    var f = document.getElementById('td-fonts');
+    if (f) { if (f.sheet) f.media = 'all'; else f.addEventListener('load', function () { this.media = 'all'; }); }
+  </script>
   <noscript>
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.1.0">
+  <link rel="stylesheet" href="assets/styles.css?v=3.3.0">
 </head>
 
 <body id="top">
-  
+  <a href="#main" class="skip-link">Skip to main content</a>
+
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="logo" aria-label="Tiam Designs, home">
         <span class="td-wordmark" aria-hidden="true"><svg class="td-wordmark__mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="td-mark-bg" d="M18 4H78L92 18V78Q92 92 78 92H18L4 78V18Q4 4 18 4Z"/><path class="td-mark-t" d="M18 26H46V36H37V70H27V36H18Z"/><path class="td-mark-slash" d="M48 70H56L66 26H58Z M60 70H68L78 26H70Z"/></svg><span class="td-wordmark__tiam">TIAM</span><span class="td-wordmark__slash">//</span><span class="td-wordmark__designs">DESIGNS</span></span>
       </a>
-      <nav class="nav">
+      <nav class="nav" aria-label="Primary">
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
         <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -66,7 +91,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content hero-text">
@@ -145,14 +170,14 @@
             <picture>
               <source srcset="assets/Dachshund70/rev3-side-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund70/rev3-side.webp" type="image/webp">
-              <img width="1800" height="600" src="assets/Dachshund70/rev3-side.jpg" alt="Side profile of case rev 3 at its 4 degree typing angle with the amber accent ring" class="feature-image" loading="lazy">
+              <img width="1800" height="600" src="assets/Dachshund70/rev3-side.jpg" alt="Side profile of case rev 3 at its 4 degree typing angle with the amber accent ring" class="feature-image" loading="lazy" decoding="async">
             </picture>
             <figcaption>Case rev 3 in profile at 4&deg;, rendered from the Fusion 360 model.</figcaption>
           </figure>
           <figure class="tech-figure contain-figure tech-figure--spaced">
             <picture>
               <source srcset="assets/Dachshund70/keyboard-layout.webp" type="image/webp">
-              <img width="884" height="357" src="assets/Dachshund70/keyboard-layout.jpg" alt="Dachshund70 key layout" class="feature-image" loading="lazy">
+              <img width="884" height="357" src="assets/Dachshund70/keyboard-layout.jpg" alt="Dachshund70 key layout" class="feature-image" loading="lazy" decoding="async">
             </picture>
             <figcaption>The layout I defined in Keyboard Layout Editor, the starting point for every board file.</figcaption>
           </figure>
@@ -320,7 +345,7 @@
               <picture>
                 <source srcset="assets/Dachshund70/16-section-encoder-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/16-section-encoder.webp" type="image/webp">
-                <img width="1760" height="1100" src="assets/Dachshund70/16-section-encoder.jpg" alt="Section through the roller encoder along its shaft" class="feature-image" loading="lazy">
+                <img width="1760" height="1100" src="assets/Dachshund70/16-section-encoder.jpg" alt="Section through the roller encoder along its shaft" class="feature-image" loading="lazy" decoding="async">
               </picture>
               <figcaption>Section along the corrected encoder in the first case: shaft parallel to the board.</figcaption>
             </figure>
@@ -337,7 +362,7 @@
               <picture>
                 <source srcset="assets/Dachshund70/19-roller-end-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/19-roller-end.webp" type="image/webp">
-                <img width="1800" height="1100" src="assets/Dachshund70/19-roller-end.jpg" alt="Close-up of the roller wheel end with its push cap" class="feature-image" loading="lazy">
+                <img width="1800" height="1100" src="assets/Dachshund70/19-roller-end.jpg" alt="Close-up of the roller wheel end with its push cap" class="feature-image" loading="lazy" decoding="async">
               </picture>
               <figcaption>The reworked wheel end in the first case, exposed so the push switch can be pressed.</figcaption>
             </figure>
@@ -356,7 +381,7 @@
               <picture>
                 <source srcset="assets/Dachshund70/rev3-gasket-retainers-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/rev3-gasket-retainers.webp" type="image/webp">
-                <img width="1800" height="1100" src="assets/Dachshund70/rev3-gasket-retainers.jpg" alt="Plate sitting in the rev 3 bottom shell with silicone gasket socks on the plate edge" class="feature-image" loading="lazy">
+                <img width="1800" height="1100" src="assets/Dachshund70/rev3-gasket-retainers.jpg" alt="Plate sitting in the rev 3 bottom shell with silicone gasket socks on the plate edge" class="feature-image" loading="lazy" decoding="async">
               </picture>
               <figcaption>Rev 3: the plate in the case, with the gasket socks lying along its edge.</figcaption>
             </figure>
@@ -372,7 +397,7 @@
               <picture>
                 <source srcset="assets/Dachshund70/rev3-top-a-shell-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/rev3-top-a-shell.webp" type="image/webp">
-                <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-a-shell.jpg" alt="Rev 3 top shell A without the plate or keycaps, showing clean pockets" class="feature-image" loading="lazy">
+                <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-a-shell.jpg" alt="Rev 3 top shell A without the plate or keycaps, showing clean pockets" class="feature-image" loading="lazy" decoding="async">
               </picture>
               <figcaption>Top shell A after the rebuild: clean pockets for the gaskets, screen and roller.</figcaption>
             </figure>
@@ -424,7 +449,7 @@
             <picture>
               <source srcset="assets/Dachshund70/01-front-left-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund70/01-front-left.webp" type="image/webp">
-              <img width="1603" height="1001" src="assets/Dachshund70/01-front-left.jpg" alt="The AI's first case design, generated from a CadQuery script" class="feature-image" loading="lazy">
+              <img width="1603" height="1001" src="assets/Dachshund70/01-front-left.jpg" alt="The AI's first case design, generated from a CadQuery script" class="feature-image" loading="lazy" decoding="async">
             </picture>
             <figcaption>Where it started: the AI's first case, generated from a script at 7&deg;.</figcaption>
           </figure>
@@ -432,7 +457,7 @@
             <picture>
               <source srcset="assets/Dachshund70/rev3-top-a-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund70/rev3-top-a.webp" type="image/webp">
-              <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-a.jpg" alt="Case rev 3 with top shell A" class="feature-image" loading="lazy">
+              <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-a.jpg" alt="Case rev 3 with top shell A" class="feature-image" loading="lazy" decoding="async">
             </picture>
             <figcaption>Rev 3: 4&deg;, lower, a laser-cut accent ring at the seam, and the roller and screen in one column.</figcaption>
           </figure>
@@ -456,7 +481,7 @@
             <picture>
               <source srcset="assets/Dachshund70/rev3-top-b-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund70/rev3-top-b.webp" type="image/webp">
-              <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-b.jpg" alt="Case rev 3 with the alternative top shell B, flat sides and a thumb slope" class="feature-image" loading="lazy">
+              <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-b.jpg" alt="Case rev 3 with the alternative top shell B, flat sides and a thumb slope" class="feature-image" loading="lazy" decoding="async">
             </picture>
             <figcaption>Shell B, the alternative I compared against: flat sides with a front thumb slope.</figcaption>
           </figure>
@@ -532,7 +557,7 @@
               <picture>
                 <source srcset="assets/Dachshund70/doghouse-configurator-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/doghouse-configurator.webp" type="image/webp">
-                <img width="1800" height="1125" src="assets/Dachshund70/doghouse-configurator.jpg" alt="Doghouse configurator showing the keymap editor" class="feature-image" loading="lazy">
+                <img width="1800" height="1125" src="assets/Dachshund70/doghouse-configurator.jpg" alt="Doghouse configurator showing the keymap editor" class="feature-image" loading="lazy" decoding="async">
               </picture>
               <figcaption>Doghouse in demo mode, editing the base layer of a simulated board.</figcaption>
             </figure>
@@ -617,7 +642,7 @@
             <picture>
               <source srcset="assets/Dachshund70/rev3-plate-in-case-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund70/rev3-plate-in-case.webp" type="image/webp">
-              <img width="1800" height="1012" src="assets/Dachshund70/rev3-plate-in-case.jpg" alt="Rev 3 bottom shell with the plate, gasket retainers, roller and screen in place" loading="lazy">
+              <img width="1800" height="1012" src="assets/Dachshund70/rev3-plate-in-case.jpg" alt="Rev 3 bottom shell with the plate, gasket retainers, roller and screen in place" loading="lazy" decoding="async">
             </picture>
             <figcaption>Inside rev 3: the plate on its gaskets, the roller module and the screen tray.</figcaption>
           </figure>
@@ -625,7 +650,7 @@
             <picture>
               <source srcset="assets/Dachshund70/rev3-bottom-shell-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund70/rev3-bottom-shell.webp" type="image/webp">
-              <img width="1800" height="1000" src="assets/Dachshund70/rev3-bottom-shell.jpg" alt="Rev 3 bottom shell with the retainer bars and battery bay" loading="lazy">
+              <img width="1800" height="1000" src="assets/Dachshund70/rev3-bottom-shell.jpg" alt="Rev 3 bottom shell with the retainer bars and battery bay" loading="lazy" decoding="async">
             </picture>
             <figcaption>The rebuilt bottom shell: one plain cavity, retainer bars and the battery bay.</figcaption>
           </figure>
@@ -659,6 +684,24 @@
         </div>
       </div>
     </section>
+    <section class="section project-pager-section">
+      <div class="container">
+        <nav class="project-pager" aria-label="Case study navigation">
+          <a href="thesis-project.html" class="project-pager-card">
+            <span class="project-pager-eyebrow">&larr; Previous Project</span>
+            <span class="project-pager-title">Augmented Dance Education</span>
+          </a>
+          <a href="index.html#projects" class="project-pager-card project-pager-card--center">
+            <span class="project-pager-eyebrow">Index</span>
+            <span class="project-pager-title">All Selected Projects</span>
+          </a>
+          <a href="sample-subway.html" class="project-pager-card project-pager-card--next">
+            <span class="project-pager-eyebrow">Next Project &rarr;</span>
+            <span class="project-pager-title">Sample Subway &ndash; Nuclear Tube Sampler</span>
+          </a>
+        </nav>
+      </div>
+    </section>
   </main>
 
 
@@ -670,7 +713,7 @@
       <div class="footer-socials">
         <a href="mailto:tiambennett@gmail.com">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
           </svg>
@@ -678,7 +721,7 @@
         </a>
         <a href="https://github.com/TiamDesigns" target="_blank" rel="noopener noreferrer">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path
               d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
             </path>
@@ -687,7 +730,7 @@
         </a>
         <a href="https://www.linkedin.com/in/tiam-morrow-rogers-40aa9212b" target="_blank" rel="noopener noreferrer">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
             <rect x="2" y="9" width="4" height="12"></rect>
             <circle cx="4" cy="4" r="2"></circle>
@@ -698,8 +741,7 @@
       <a href="#top" class="back-to-top">Back to top ↑</a>
     </div>
   </footer>
-  <script src="assets/anime.min.js?v=1.0.1" defer></script>
-  <script src="assets/main.js?v=3.0.0" defer></script>
+  <script src="assets/main.js?v=3.2.0" defer></script>
 </body>
 
 </html>

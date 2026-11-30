@@ -7,6 +7,9 @@ function init3dViewer() {
     return;
   }
 
+  const reduceMotion = typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // Setup Scene, Camera, Renderer
   const scene = new THREE.Scene();
 
@@ -186,6 +189,7 @@ function init3dViewer() {
       e.stopPropagation();
       isInteracting = !isInteracting;
       const btnText = toggleBtn.querySelector('.btn-text');
+      toggleBtn.setAttribute('aria-pressed', isInteracting ? 'true' : 'false');
 
       if (isInteracting) {
         container.style.pointerEvents = 'auto';
@@ -214,17 +218,29 @@ function init3dViewer() {
     if (controls && controls.handleResize) {
       controls.handleResize();
     }
+    renderer.render(scene, camera);
   };
 
   window.addEventListener('resize', onResize);
   setTimeout(onResize, 100);
   setTimeout(onResize, 500);
 
-  // Animation Loop (Slow Auto-Rotation pauses during active drag)
-  const animate = () => {
-    requestAnimationFrame(animate);
+  // Animation Loop (pauses off-screen or when tab is hidden to save GPU/CPU)
+  let rafId = null;
+  let isInView = true;
 
-    if (activeModel && !isDragging) {
+  const stopLoop = () => {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  };
+
+  const animate = () => {
+    rafId = null;
+    if (!isInView || document.hidden) return;
+
+    if (activeModel && !isDragging && !reduceMotion) {
       activeModel.rotation.y += 0.004; // Slow auto-rotation
     }
 
@@ -232,9 +248,41 @@ function init3dViewer() {
       controls.update();
     }
     renderer.render(scene, camera);
+    rafId = requestAnimationFrame(animate);
   };
 
-  animate();
+  const startLoop = () => {
+    if (rafId === null && isInView && !document.hidden) {
+      rafId = requestAnimationFrame(animate);
+    }
+  };
+
+  if ('IntersectionObserver' in window) {
+    const viewObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (!isInView) {
+            isInView = true;
+            startLoop();
+          }
+        } else {
+          isInView = false;
+          stopLoop();
+        }
+      });
+    }, { threshold: 0 });
+    viewObserver.observe(container);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopLoop();
+    } else if (isInView) {
+      startLoop();
+    }
+  });
+
+  startLoop();
 }
 
 if (document.readyState === 'loading') {
