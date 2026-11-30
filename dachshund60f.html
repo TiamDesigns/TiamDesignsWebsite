@@ -10,13 +10,14 @@
     /* Apply a saved theme choice before first paint */
     try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
   </script>
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Dachshund60F &mdash; AI-Assisted Tri-Mode Keyboard | Tiam Designs</title>
   <meta name="description" content="A tri-mode 60% keyboard designed from scratch with AI doing the legwork: PCBs, firmware, driver, WebHID configurator, and CNC case, reviewed for physical ergonomics and engineering." />
   <link rel="canonical" href="https://tiamdesigns.com/dachshund60f.html" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="ard" href="/.well-known/ard.json" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Tiam Designs" />
   <meta property="og:title" content="Dachshund60F: Testing AI on a Full Keyboard Build | Tiam Bennett" />
@@ -24,32 +25,57 @@
   <meta property="og:url" content="https://tiamdesigns.com/dachshund60f.html" />
   <meta property="og:image" content="https://tiamdesigns.com/assets/og/dachshund60f.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Dachshund60F – AI-Assisted Keyboard",
+      "description": "A tri-mode 60% keyboard designed from scratch with AI doing the legwork: PCBs, firmware, driver, WebHID configurator, and CNC case.",
+      "url": "https://tiamdesigns.com/dachshund60f.html",
+      "image": "https://tiamdesigns.com/assets/og/dachshund60f.jpg",
+      "author": { "@type": "Person", "name": "Tiam Bennett", "url": "https://tiamdesigns.com/" }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiamdesigns.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://tiamdesigns.com/#projects" },
+        { "@type": "ListItem", "position": 3, "name": "Dachshund60F", "item": "https://tiamdesigns.com/dachshund60f.html" }
+      ]
+    }
+  ]
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload"
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link id="td-fonts" rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
-    as="style">
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
-    media="print" onload="this.media='all'">
+    media="print">
+  <script>
+    var f = document.getElementById('td-fonts');
+    if (f) { if (f.sheet) f.media = 'all'; else f.addEventListener('load', function () { this.media = 'all'; }); }
+  </script>
   <noscript>
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.1.0">
+  <link rel="stylesheet" href="assets/styles.css?v=3.3.0">
 </head>
 
 <body id="top">
+  <a href="#main" class="skip-link">Skip to main content</a>
 
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="logo" aria-label="Tiam Designs, home">
         <span class="td-wordmark" aria-hidden="true"><svg class="td-wordmark__mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="td-mark-bg" d="M18 4H78L92 18V78Q92 92 78 92H18L4 78V18Q4 4 18 4Z"/><path class="td-mark-t" d="M18 26H46V36H37V70H27V36H18Z"/><path class="td-mark-slash" d="M48 70H56L66 26H58Z M60 70H68L78 26H70Z"/></svg><span class="td-wordmark__tiam">TIAM</span><span class="td-wordmark__slash">//</span><span class="td-wordmark__designs">DESIGNS</span></span>
       </a>
-      <nav class="nav">
+      <nav class="nav" aria-label="Primary">
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
         <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -66,7 +92,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content hero-text">
@@ -88,13 +114,13 @@
           <div id="model-loader" class="model-loader-overlay model-loader-poster" style="background-image: url('assets/Dachshund60F/01-front-left-mobile.webp');">
             <svg style="width: 36px; height: 36px; margin-bottom: 0.75rem; animation: spin 1s linear infinite;"
               xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
             </svg>
             <p style="font-size: 0.8rem; letter-spacing: 0.08em; opacity: 0.85; font-family: var(--font-mono);">ASSEMBLING KEYBOARD...</p>
           </div>
-          <button id="toggle-3d-controls" class="toggle-3d-btn" type="button" aria-label="Toggle 3D Model Interaction">
-            <svg class="touch-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button id="toggle-3d-controls" class="toggle-3d-btn" type="button" aria-pressed="false">
+            <svg class="touch-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
               <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v6"></path>
               <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
@@ -145,7 +171,7 @@
           <figure class="tech-figure contain-figure tech-figure--spaced">
             <picture>
               <source srcset="assets/Dachshund60F/keyboard-layout.webp" type="image/webp">
-              <img width="884" height="357" src="assets/Dachshund60F/keyboard-layout.jpg" alt="Dachshund60F key layout" class="feature-image" loading="lazy">
+              <img width="884" height="357" src="assets/Dachshund60F/keyboard-layout.jpg" alt="Dachshund60F key layout" class="feature-image" loading="lazy" decoding="async">
             </picture>
             <figcaption>80-switch KLE layout driving every PCB footprint and plate cutout.</figcaption>
           </figure>
@@ -293,7 +319,7 @@
               <picture>
                 <source srcset="assets/Dachshund60F/16-section-encoder-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund60F/16-section-encoder.webp" type="image/webp">
-                <img width="1760" height="1100" src="assets/Dachshund60F/16-section-encoder.jpg" alt="Section through the roller encoder along its shaft" class="feature-image" loading="lazy">
+                <img width="1760" height="1100" src="assets/Dachshund60F/16-section-encoder.jpg" alt="Section through the roller encoder along its shaft" class="feature-image" loading="lazy" decoding="async">
               </picture>
               <figcaption>Section along the corrected radial encoder and exposed wheel.</figcaption>
             </figure>
@@ -307,7 +333,7 @@
               <picture>
                 <source srcset="assets/Dachshund60F/19-roller-end-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund60F/19-roller-end.webp" type="image/webp">
-                <img width="1800" height="1100" src="assets/Dachshund60F/19-roller-end.jpg" alt="Close-up of the roller wheel end with its amber push cap" class="feature-image" loading="lazy">
+                <img width="1800" height="1100" src="assets/Dachshund60F/19-roller-end.jpg" alt="Close-up of the roller wheel end with its amber push cap" class="feature-image" loading="lazy" decoding="async">
               </picture>
               <figcaption>Notched end wall exposing the axial push cap to the user's thumb.</figcaption>
             </figure>
@@ -323,7 +349,7 @@
               <picture>
                 <source srcset="assets/Dachshund60F/12-sidebar-top-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund60F/12-sidebar-top.webp" type="image/webp">
-                <img width="1122" height="1100" src="assets/Dachshund60F/12-sidebar-top.jpg" alt="Top view of the sidebar and arrow-key corner of the revised case" class="feature-image" loading="lazy">
+                <img width="1122" height="1100" src="assets/Dachshund60F/12-sidebar-top.jpg" alt="Top view of the sidebar and arrow-key corner of the revised case" class="feature-image" loading="lazy" decoding="async">
               </picture>
               <figcaption>Revised top case framing the status screen and closing the arrow-cluster gap.</figcaption>
             </figure>
@@ -337,7 +363,7 @@
               <picture>
                 <source srcset="assets/Dachshund60F/07-section-gasket-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund60F/07-section-gasket.webp" type="image/webp">
-                <img width="1194" height="746" src="assets/Dachshund60F/07-section-gasket.jpg" alt="Section through the case at the gasket mounts" class="feature-image" loading="lazy">
+                <img width="1194" height="746" src="assets/Dachshund60F/07-section-gasket.jpg" alt="Section through the case at the gasket mounts" class="feature-image" loading="lazy" decoding="async">
               </picture>
               <figcaption>Section through the gasket sock pocket between top and bottom halves.</figcaption>
             </figure>
@@ -408,7 +434,7 @@
               <picture>
                 <source srcset="assets/Dachshund60F/doghouse-configurator-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund60F/doghouse-configurator.webp" type="image/webp">
-                <img width="1800" height="1125" src="assets/Dachshund60F/doghouse-configurator.jpg" alt="Doghouse configurator showing the Dachshund60F keymap editor" class="feature-image" loading="lazy">
+                <img width="1800" height="1125" src="assets/Dachshund60F/doghouse-configurator.jpg" alt="Doghouse configurator showing the Dachshund60F keymap editor" class="feature-image" loading="lazy" decoding="async">
               </picture>
               <figcaption>Doghouse WebHID configurator editing layers on a simulated board.</figcaption>
             </figure>
@@ -488,7 +514,7 @@
             <picture>
               <source srcset="assets/Dachshund60F/11-exploded-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund60F/11-exploded.webp" type="image/webp">
-              <img width="1325" height="828" src="assets/Dachshund60F/11-exploded.jpg" alt="Exploded view of the Dachshund60F case, plate and PCB" loading="lazy">
+              <img width="1325" height="828" src="assets/Dachshund60F/11-exploded.jpg" alt="Exploded view of the Dachshund60F case, plate and PCB" loading="lazy" decoding="async">
             </picture>
             <figcaption>Exploded stack: top case, FR4 plate, mainboard, and bottom housing.</figcaption>
           </figure>
@@ -496,7 +522,7 @@
             <picture>
               <source srcset="assets/Dachshund60F/05-sidebar-and-roller-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund60F/05-sidebar-and-roller.webp" type="image/webp">
-              <img width="1800" height="1100" src="assets/Dachshund60F/05-sidebar-and-roller.jpg" alt="Sidebar with the e-paper screen, indicator LEDs and roller wheel" loading="lazy">
+              <img width="1800" height="1100" src="assets/Dachshund60F/05-sidebar-and-roller.jpg" alt="Sidebar with the e-paper screen, indicator LEDs and roller wheel" loading="lazy" decoding="async">
             </picture>
             <figcaption>Sidebar: e-paper display, status LEDs, and knurled roller wheel.</figcaption>
           </figure>
@@ -504,7 +530,7 @@
             <picture>
               <source srcset="assets/Dachshund60F/02-back-right-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund60F/02-back-right.webp" type="image/webp">
-              <img width="1624" height="1015" src="assets/Dachshund60F/02-back-right.jpg" alt="Rear view of the Dachshund60F with the centred USB-C port" loading="lazy">
+              <img width="1624" height="1015" src="assets/Dachshund60F/02-back-right.jpg" alt="Rear view of the Dachshund60F with the centred USB-C port" loading="lazy" decoding="async">
             </picture>
             <figcaption>Rear view with centred USB-C daughterboard cutout.</figcaption>
           </figure>
@@ -512,7 +538,7 @@
             <picture>
               <source srcset="assets/Dachshund60F/03-side-profile-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund60F/03-side-profile.webp" type="image/webp">
-              <img width="1194" height="746" src="assets/Dachshund60F/03-side-profile.jpg" alt="Side profile of the case at its 7 degree typing angle" loading="lazy">
+              <img width="1194" height="746" src="assets/Dachshund60F/03-side-profile.jpg" alt="Side profile of the case at its 7 degree typing angle" loading="lazy" decoding="async">
             </picture>
             <figcaption>Side profile at 7° typing angle.</figcaption>
           </figure>
@@ -520,7 +546,7 @@
             <picture>
               <source srcset="assets/Dachshund60F/20-right-side-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund60F/20-right-side.webp" type="image/webp">
-              <img width="1102" height="688" src="assets/Dachshund60F/20-right-side.jpg" alt="Right end of the case with the roller wheel and polycarbonate panel" loading="lazy">
+              <img width="1102" height="688" src="assets/Dachshund60F/20-right-side.jpg" alt="Right end of the case with the roller wheel and polycarbonate panel" loading="lazy" decoding="async">
             </picture>
             <figcaption>Right end: axial push cap and RF window panel.</figcaption>
           </figure>
@@ -528,7 +554,7 @@
             <picture>
               <source srcset="assets/Dachshund60F/21-thumb-scoop-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund60F/21-thumb-scoop.webp" type="image/webp">
-              <img width="1800" height="1100" src="assets/Dachshund60F/21-thumb-scoop.jpg" alt="Front edge of the case with the thumb scoop" loading="lazy">
+              <img width="1800" height="1100" src="assets/Dachshund60F/21-thumb-scoop.jpg" alt="Front edge of the case with the thumb scoop" loading="lazy" decoding="async">
             </picture>
             <figcaption>Thumb scoop along the front bezel.</figcaption>
           </figure>
@@ -536,7 +562,7 @@
             <picture>
               <source srcset="assets/Dachshund60F/15-section-leds-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund60F/15-section-leds.webp" type="image/webp">
-              <img width="1800" height="1100" src="assets/Dachshund60F/15-section-leds.jpg" alt="Section through the sealed indicator LED channels" loading="lazy">
+              <img width="1800" height="1100" src="assets/Dachshund60F/15-section-leds.jpg" alt="Section through the sealed indicator LED channels" loading="lazy" decoding="async">
             </picture>
             <figcaption>Section through sealed LED light-pipe channels.</figcaption>
           </figure>
@@ -544,11 +570,30 @@
             <picture>
               <source srcset="assets/Dachshund60F/10-inside-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund60F/10-inside.webp" type="image/webp">
-              <img width="1760" height="1100" src="assets/Dachshund60F/10-inside.jpg" alt="Inside of the bottom case with the battery tray and stepped floor" loading="lazy">
+              <img width="1760" height="1100" src="assets/Dachshund60F/10-inside.jpg" alt="Inside of the bottom case with the battery tray and stepped floor" loading="lazy" decoding="async">
             </picture>
             <figcaption>Bottom interior: stepped floor, battery tray, and daughterboard.</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="section project-pager-section">
+      <div class="container">
+        <nav class="project-pager" aria-label="Case study navigation">
+          <a href="thesis-project.html" class="project-pager-card">
+            <span class="project-pager-eyebrow">&larr; Previous Project</span>
+            <span class="project-pager-title">Augmented Dance Education</span>
+          </a>
+          <a href="index.html#projects" class="project-pager-card project-pager-card--center">
+            <span class="project-pager-eyebrow">Index</span>
+            <span class="project-pager-title">All Selected Projects</span>
+          </a>
+          <a href="sample-subway.html" class="project-pager-card project-pager-card--next">
+            <span class="project-pager-eyebrow">Next Project &rarr;</span>
+            <span class="project-pager-title">Sample Subway &ndash; Nuclear Tube Sampler</span>
+          </a>
+        </nav>
       </div>
     </section>
   </main>
@@ -561,7 +606,7 @@
       <div class="footer-socials">
         <a href="mailto:tiambennett@gmail.com">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
           </svg>
@@ -569,7 +614,7 @@
         </a>
         <a href="https://github.com/TiamDesigns" target="_blank" rel="noopener noreferrer">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path
               d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
             </path>
@@ -578,7 +623,7 @@
         </a>
         <a href="https://www.linkedin.com/in/tiam-morrow-rogers-40aa9212b" target="_blank" rel="noopener noreferrer">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
             <rect x="2" y="9" width="4" height="12"></rect>
             <circle cx="4" cy="4" r="2"></circle>
@@ -589,13 +634,12 @@
       <a href="#top" class="back-to-top">Back to top ↑</a>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.136.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.136.0/examples/js/controls/OrbitControls.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.136.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.136.0/examples/js/loaders/DRACOLoader.js"></script>
-  <script src="assets/dachshund-3d.js?v=1.1.0"></script>
-  <script src="assets/anime.min.js?v=1.0.1" defer></script>
-  <script src="assets/main.js?v=3.0.0" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.136.0/build/three.min.js" integrity="sha384-yvR45tmPowQ1FLQQUBSEJBbAviprmwd4G79SKwLkHjuBWWxbdxplUpRpwDM6rMIz" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.136.0/examples/js/controls/OrbitControls.js" integrity="sha384-agDUL1zphbxZzcozmoJHZxjXk9CemsDjK/8FSI+6CJm3C9NoU8vJic8jiGz7qW8y" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.136.0/examples/js/loaders/GLTFLoader.js" integrity="sha384-DdLnmMy/IJvPrIlHkXH7uGYnovAHzw63jBapi7pHMnKxK2x1+4by3HhE8oXg5gae" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.136.0/examples/js/loaders/DRACOLoader.js" integrity="sha384-TNRcLasZnnfIJJskDY5XlrfmsKTjBSy98MtyLuX+3rQWRbpSQvtFIdikNpcOh3SN" crossorigin="anonymous" defer></script>
+  <script src="assets/dachshund-3d.js?v=1.2.0" defer></script>
+  <script src="assets/main.js?v=3.2.0" defer></script>
 </body>
 
 </html>
