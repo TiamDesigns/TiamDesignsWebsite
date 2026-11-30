@@ -1,0 +1,20 @@
+{
+  "name": "Tiam Designs — Industrial Design, UX/HCI & Electrical Engineering",
+  "short_name": "Tiam Designs",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#ebedf0",
+  "background_color": "#ebedf0",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "180x180"
+    }
+  ]
+}

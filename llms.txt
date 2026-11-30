@@ -1,0 +1,24 @@
+# Tiam Designs
+
+> Tiam Bennett is an Industrial Design graduate (Humber College) and Electrical Engineering student (University of Ottawa) in Ottawa, ON, designing interactive hardware, user interfaces, PCBs, enclosures, and embedded firmware end to end.
+
+## Portfolio & Case Studies
+
+- [Home](https://tiamdesigns.com/): Portfolio overview, selected hardware and UX/HCI projects, education, experience, skills, and contact form.
+- [Titan65 Custom Mechanical Keyboard](https://tiamdesigns.com/Titan65.html): Gasket-mounted 65% CNC aluminum mechanical keyboard with brass weight and overseas manufacturing (450+ units shipped worldwide).
+- [Augmented Dance Education (Thesis)](https://tiamdesigns.com/thesis-project.html): Humber College Industrial Design thesis combining wearable haptic compression leggings, modular pressure-sensing floor tiles, and a mobile biofeedback UI.
+- [Dachshund60F AI-Assisted Keyboard](https://tiamdesigns.com/dachshund60f.html): Tri-mode (USB, BLE, 2.4 GHz) 60% mechanical keyboard featuring KiCad PCBs, Zephyr firmware, WebHID configurator, CNC case, and interactive 3D viewer.
+- [Sample Subway Nuclear Tube Sampler](https://tiamdesigns.com/sample-subway.html): ESP32-controlled electromechanical pressure-tube sampling tool built for Canadian Nuclear Laboratories (CAD $96.19 BOM) with interactive 3D viewer and project deliverables.
+
+## Resumes
+
+- [Hardware & Embedded Engineering Resume (PDF)](https://tiamdesigns.com/assets/TiamBennett_Resume_Hardware_Embedded.pdf): Tailored for electrical engineering, PCB layout, embedded C/C++, and lab bring-up roles.
+- [Industrial Design & Product Engineering Resume (PDF)](https://tiamdesigns.com/assets/TiamBennett_Resume_Industrial_Design.pdf): Tailored for 3D CAD, DFM/DFA, CNC manufacturing, ergonomics, and physical prototyping roles.
+- [UX, Interaction Design & HCI Resume (PDF)](https://tiamdesigns.com/assets/TiamBennett_Resume_UX_HCI.pdf): Tailored for user research, usability testing, Figma prototyping, and physical-digital systems roles.
+
+## Links
+
+- [GitHub](https://github.com/TiamDesigns)
+- [LinkedIn](https://www.linkedin.com/in/tiam-morrow-rogers-40aa9212b)
+- [Sitemap](https://tiamdesigns.com/sitemap.xml)
+- [ARD Manifest](https://tiamdesigns.com/.well-known/ard.json)

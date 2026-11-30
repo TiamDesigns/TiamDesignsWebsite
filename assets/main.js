@@ -45,7 +45,10 @@ if (navToggle && navLinks) {
         
         // Immediately set active link
         document.querySelectorAll('.nav-links a').forEach(l => {
-          l.classList.toggle('active', l.getAttribute('href') === href);
+          const isMatch = l.getAttribute('href') === href;
+          l.classList.toggle('active', isMatch);
+          if (isMatch) l.setAttribute('aria-current', 'location');
+          else l.removeAttribute('aria-current');
         });
 
         // Set manual scrolling lock
@@ -66,39 +69,42 @@ if (navToggle && navLinks) {
   });
 }
 
-// Header scroll effect & active section indicator
-const header = document.querySelector('.site-header');
+// Active section indicator (scroll throttled with requestAnimationFrame)
 const navLinkElements = document.querySelectorAll('.nav-links a');
+let scrollTicking = false;
+
+const setActiveNav = (activeHref) => {
+  navLinkElements.forEach((link) => {
+    const isMatch = activeHref !== null && link.getAttribute('href') === activeHref;
+    link.classList.toggle('active', isMatch);
+    if (isMatch) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+};
 
 const handleScrollEffect = () => {
-  if (window.scrollY > 50) {
-    header?.classList.add('scrolled');
-  } else {
-    header?.classList.remove('scrolled');
-  }
-
+  scrollTicking = false;
   if (isManualScrolling) return;
 
   // Top of page / Hero section check (< 150px)
   if (window.scrollY < 150) {
-    navLinkElements.forEach((link) => link.classList.remove('active'));
+    setActiveNav(null);
     return;
   }
 
   // Contact Section Fallback Calculation
   const isAtBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50;
   if (isAtBottom && navLinkElements.length > 0) {
-    navLinkElements.forEach((link) => {
-      if (link.getAttribute('href') === '#contact') {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
-    });
+    setActiveNav('#contact');
   }
 };
 
-window.addEventListener('scroll', handleScrollEffect, { passive: true });
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    scrollTicking = true;
+    window.requestAnimationFrame(handleScrollEffect);
+  }
+}, { passive: true });
 handleScrollEffect();
 
 // Active section observer
@@ -115,7 +121,7 @@ if ('IntersectionObserver' in window && navLinkElements.length > 0) {
     if (isManualScrolling) return;
 
     if (window.scrollY < 150) {
-      navLinkElements.forEach((link) => link.classList.remove('active'));
+      setActiveNav(null);
       return;
     }
 
@@ -135,14 +141,7 @@ if ('IntersectionObserver' in window && navLinkElements.length > 0) {
 
       if (mostVisible && mostVisible.target) {
         const id = mostVisible.target.getAttribute('id');
-        navLinkElements.forEach((link) => {
-          const href = link.getAttribute('href');
-          if (href === `#${id}`) {
-            link.classList.add('active');
-          } else {
-            link.classList.remove('active');
-          }
-        });
+        setActiveNav(`#${id}`);
       }
     }
   }, observerOptions);
@@ -152,171 +151,75 @@ if ('IntersectionObserver' in window && navLinkElements.length > 0) {
   });
 }
 
-
-// Skill toggle on cards
-document.querySelectorAll('.skill-toggle').forEach((button) => {
-  button.addEventListener('click', () => {
-    const card = button.closest('.project-card');
-    if (!card) return;
-    const expanded = card.dataset.expanded === 'true';
-    card.dataset.expanded = expanded ? 'false' : 'true';
-    button.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-    button.textContent = expanded ? 'Show all skills' : 'Hide skills';
-  });
-});
-
 // Dynamic year in footer
 const yearSpan = document.getElementById('year');
 if (yearSpan) {
   yearSpan.textContent = new Date().getFullYear();
 }
 
-// Prevent browser/extension editing overlays (Grammarly etc.)
+// Prevent extension editing overlays (Grammarly) without disabling native browser spellcheck
 (() => {
   try {
-    // Disable spellcheck globally
-    document.documentElement.setAttribute('spellcheck', 'false');
-
-    // Mark fields and content to opt-out where possible
     document.querySelectorAll('textarea, [contenteditable]').forEach((el) => {
-      el.setAttribute('spellcheck', 'false');
       el.setAttribute('data-gramm', 'false');
       el.setAttribute('data-gramm_editor', 'false');
     });
 
-    // Add data-gramm attributes to body as extra hint
     document.body.setAttribute('data-gramm', 'false');
     document.body.setAttribute('data-gramm_editor', 'false');
   } catch (e) {
-    // Fail silently — extensions may ignore these attributes
-    console.warn('Could not set editing opt-out attributes', e);
+    // Ignore if document is unavailable
   }
 })();
-// Animations
-// Design system motion: one curve, cubic-bezier(0.05, 0.9, 0.2, 1)
-const SNAP_EASING = 'cubicBezier(0.05, 0.9, 0.2, 1)';
 
+// Animations (native CSS + IntersectionObserver; above-the-fold content stays visible for fast LCP)
 function prefersReducedMotion() {
   return typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function initAnimations() {
-  const heroElements = document.querySelectorAll('.hero h1, .hero-kicker, .hero-lead, .hero-status, .hero-subtitle, .hero-team-credits, .hero-actions .btn, .hero-work-item');
-  const projectCards = document.querySelectorAll('.project-card');
-  const sectionHeaders = document.querySelectorAll('.section h2');
-
-  // Check if anime is loaded
-  if (typeof anime === 'undefined') {
-    console.warn('Anime.js not loaded. Skipping animations.');
-    return;
-  }
-
-  // Respect the OS "reduce motion" setting: leave content static
-  if (prefersReducedMotion()) return;
-
-  // Initial Hero Animation (short so content is readable almost immediately)
-  anime({
-    targets: heroElements,
-    opacity: [0, 1],
-    translateY: [12, 0],
-    delay: anime.stagger(40),
-    easing: SNAP_EASING,
-    duration: 300
-  });
+  // Above-the-fold hero elements stay immediately visible so LCP is never delayed.
 }
 
-// --- NEW: Expanded Project Page Animations ---
 function initScrollAnimations() {
-  if (typeof anime === 'undefined' || prefersReducedMotion()) return;
+  if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
 
-  const projectCards = document.querySelectorAll('.project-card');
-  const sectionHeaders = document.querySelectorAll('.section h2');
-
-  const scrollTargets = [
-    '.feature-item',          // Icon grids
-    '.gallery-grid img',      // Gallery images
-    '.process-step',          // Design process steps
-    '.project-intro-text',    // Intro text
-    '.two-col-grid > div',    // Split content columns
-    '.research-gallery h3',   // Research headers
-    '.analysis-table-img',    // Analysis images
-    '.carousel-container'     // Carousels
+  const scrollSelectors = [
+    '.project-card',
+    '.section h2',
+    '.feature-item',
+    '.gallery-grid img',
+    '.process-step',
+    '.project-intro-text',
+    '.two-col-grid > div',
+    '.research-gallery h3',
+    '.analysis-table-img',
+    '.carousel-container'
   ];
 
-  scrollTargets.forEach(selector => {
-    document.querySelectorAll(selector).forEach(el => {
-      el.classList.add('has-animation');
-      // Set initial opacity via JS to avoid CSS issues if JS fails,
-      // though CSS class is better. For now, Anime helper:
-      el.style.opacity = '0';
-    });
+  const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+  const targets = [];
+
+  document.querySelectorAll(scrollSelectors.join(', ')).forEach((el) => {
+    const rect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    if (rect && rect.top <= viewportHeight) return;
+    el.classList.add('reveal-ready');
+    targets.push(el);
   });
 
-  // Scroll Animations
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.15
-  };
+  if (!targets.length) return;
 
   const animateOnScroll = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        // Animate the element
-        anime({
-          targets: entry.target,
-          opacity: [0, 1],
-          translateY: [16, 0],
-          easing: SNAP_EASING,
-          duration: 300,
-          delay: entry.target.dataset.delay || 0
-        });
-
-        // Stop observing once animated
+        entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
-        entry.target.classList.remove('has-animation');
       }
     });
-  }, observerOptions);
+  }, { root: null, rootMargin: '0px', threshold: 0.1 });
 
-  // Observe Project Cards (Existing)
-  projectCards.forEach((el, index) => {
-    el.dataset.delay = index % 3 * 100;
-    animateOnScroll.observe(el);
-  });
-
-  // Observe Section Headers (Existing)
-  sectionHeaders.forEach(el => {
-    animateOnScroll.observe(el);
-  });
-
-  // Observe NEW Targets with Stagger Logic
-  document.querySelectorAll('.gallery-grid img').forEach((el, index) => {
-    el.dataset.delay = (index % 3) * 150; // Stagger gallery images
-    animateOnScroll.observe(el);
-  });
-
-  document.querySelectorAll('.feature-item').forEach((el, index) => {
-    el.dataset.delay = (index % 4) * 100; // Stagger feature icons
-    animateOnScroll.observe(el);
-  });
-
-  document.querySelectorAll('.process-step').forEach((el, index) => {
-    el.dataset.delay = index * 200; // Sequential process steps
-    animateOnScroll.observe(el);
-  });
-
-  // Observe remaining generic targets without specific stagger logic
-  document.querySelectorAll('.project-intro-text, .two-col-grid > div, .research-gallery h3, .analysis-table-img, .carousel-container').forEach(el => {
-    animateOnScroll.observe(el);
-  });
-}
-
-
-// --- Elastic Overscroll (Disabled to preserve native scrolling performance) ---
-function initElasticOverscroll() {
-  // Native CSS `overscroll-behavior-y: contain` handles overscroll bounds safely without JS locking.
+  targets.forEach((el) => animateOnScroll.observe(el));
 }
 
 // --- Lightbox Gallery Implementation ---
@@ -456,15 +359,39 @@ function initLightbox() {
   let currentZoom = 1;
   let isDragging = false;
   let startX = 0, startY = 0, translateX = 0, translateY = 0;
+  let lastLightboxTrigger = null;
+
+  function resolveLightboxSrc(sourceImg) {
+    const picture = sourceImg.closest && sourceImg.closest('picture');
+    if (picture) {
+      const sources = Array.from(picture.querySelectorAll('source[type="image/webp"]'));
+      const desktopSource = sources.find((s) => !s.getAttribute('media'));
+      if (desktopSource) {
+        const srcset = desktopSource.getAttribute('srcset') || '';
+        const candidates = srcset.split(',').map((c) => c.trim().split(/\s+/)[0]).filter(Boolean);
+        if (candidates.length) return candidates[candidates.length - 1];
+      }
+    }
+    return sourceImg.currentSrc || sourceImg.src || sourceImg.getAttribute('src') || '';
+  }
 
   // 2. Select Images
   const images = document.querySelectorAll('.gallery-grid figure img, .two-col-grid figure img, .feature-image, .analysis-table-img, .tech-figure img, figure img');
 
   images.forEach(imageEl => {
+    if (imageEl.closest('a')) return;
     imageEl.style.cursor = 'zoom-in';
-    imageEl.addEventListener('click', (e) => {
-      if (imageEl.closest('a')) return;
+    imageEl.setAttribute('tabindex', '0');
+    imageEl.setAttribute('role', 'button');
+    imageEl.setAttribute('aria-label', `Zoom image: ${imageEl.getAttribute('alt') || 'view larger'}`);
+    imageEl.addEventListener('click', () => {
       openLightbox(imageEl);
+    });
+    imageEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(imageEl);
+      }
     });
   });
 
@@ -475,12 +402,13 @@ function initLightbox() {
 
   // 3. Open Lightbox
   function openLightbox(sourceImg) {
+    lastLightboxTrigger = document.activeElement;
     currentZoom = 1;
     translateX = 0;
     translateY = 0;
     updateTransform();
 
-    img.src = sourceImg.src || sourceImg.getAttribute('src') || '';
+    img.src = resolveLightboxSrc(sourceImg);
     img.alt = sourceImg.alt || sourceImg.getAttribute('alt') || 'Zoomed Image';
 
     // Try to find caption
@@ -514,6 +442,8 @@ function initLightbox() {
       lightbox.style.display = 'flex';
       lightbox.style.opacity = '1';
     }
+
+    closeBtnElement.focus();
   }
 
   // 4. Close Lightbox
@@ -524,25 +454,28 @@ function initLightbox() {
     translateY = 0;
     updateTransform();
 
+    const finishClose = () => {
+      lightbox.style.display = 'none';
+      lightbox.classList.remove('active');
+      lightbox.style.pointerEvents = 'none';
+      img.removeAttribute('src');
+      if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+        lastLightboxTrigger.focus();
+      }
+      lastLightboxTrigger = null;
+    };
+
     if (typeof anime !== 'undefined') {
       anime({
         targets: lightbox,
         opacity: 0,
         duration: 250,
         easing: 'easeOutQuad',
-        complete: () => {
-          lightbox.style.display = 'none';
-          lightbox.classList.remove('active');
-          lightbox.style.pointerEvents = 'none';
-          img.src = '';
-        }
+        complete: finishClose
       });
     } else {
-      lightbox.style.display = 'none';
       lightbox.style.opacity = '0';
-      lightbox.classList.remove('active');
-      lightbox.style.pointerEvents = 'none';
-      img.src = '';
+      finishClose();
     }
   }
 
@@ -584,10 +517,23 @@ function initLightbox() {
     e.stopPropagation();
   });
 
-  // Escape key listener
+  // Escape & Tab focus trap inside lightbox
+  const lightboxFocusables = [zoomOutBtnElement, zoomInBtnElement, closeBtnElement];
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && (lightbox.classList.contains('active') || lightbox.style.display === 'flex')) {
+    const isOpen = lightbox.classList.contains('active') || lightbox.style.display === 'flex';
+    if (!isOpen) return;
+    if (e.key === 'Escape') {
       closeLightbox();
+    } else if (e.key === 'Tab') {
+      const first = lightboxFocusables[0];
+      const last = lightboxFocusables[lightboxFocusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -695,16 +641,19 @@ function resizeGridItem(item) {
   resizeAllGridItems();
 }
 
-// Recalculate on window resize
-window.addEventListener("resize", resizeAllGridItems);
-
-// Initial calculation and lazy-load handling
+// Initial calculation and lazy-load handling (runs only when a masonry grid uses grid-auto-rows)
 function initMasonryGrid() {
-  // Initial call
+  const grids = Array.from(document.querySelectorAll('.gallery-grid'));
+  const hasMasonry = grids.some((grid) => {
+    const rowHeight = parseInt(window.getComputedStyle(grid).getPropertyValue('grid-auto-rows')) || 0;
+    return rowHeight > 0;
+  });
+  if (!hasMasonry) return;
+
+  window.addEventListener('resize', resizeAllGridItems);
   resizeAllGridItems();
 
-  // Add load event listener to each image to recalculate when lazy-loaded
-  const allImages = document.querySelectorAll(".gallery-grid figure img");
+  const allImages = document.querySelectorAll('.gallery-grid figure img');
   allImages.forEach(img => {
     if (img.complete) {
       resizeGridItem(img.closest('figure'));
@@ -716,13 +665,105 @@ function initMasonryGrid() {
   });
 }
 
+// --- Resume Picker Modal ---
+function initResumeModal() {
+  const modal = document.getElementById('resume-modal');
+  if (!modal) return;
+
+  const dialog = modal.querySelector('.resume-modal-dialog');
+  const triggers = document.querySelectorAll('[data-resume-modal]');
+  const closeTargets = modal.querySelectorAll('[data-resume-close]');
+  const closeBtn = modal.querySelector('.resume-modal-close');
+  const bgLandmarks = Array.from(document.querySelectorAll('header.site-header, main, footer.site-footer'));
+  let lastTrigger = null;
+
+  function setBackgroundInert(isInert) {
+    bgLandmarks.forEach((el) => {
+      if ('inert' in el) el.inert = isInert;
+    });
+  }
+
+  function openModal(trigger) {
+    lastTrigger = trigger || document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setBackgroundInert(true);
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    setBackgroundInert(false);
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  }
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(trigger);
+    });
+  });
+
+  closeTargets.forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') {
+      closeModal();
+    } else if (e.key === 'Tab' && dialog) {
+      const focusable = Array.from(
+        dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+}
+
+// --- Contact Form Pending Feedback ---
+function initContactForm() {
+  const form = document.querySelector('.contact-form');
+  if (!form) return;
+  const submitBtn = form.querySelector('button[type="submit"]');
+  if (!submitBtn) return;
+  const labelEl = submitBtn.querySelector('.btn-text') || submitBtn;
+  const defaultLabel = labelEl.textContent;
+
+  form.addEventListener('submit', () => {
+    submitBtn.disabled = true;
+    submitBtn.setAttribute('aria-busy', 'true');
+    labelEl.textContent = 'Sending...';
+  });
+
+  window.addEventListener('pageshow', () => {
+    submitBtn.disabled = false;
+    submitBtn.removeAttribute('aria-busy');
+    labelEl.textContent = defaultLabel;
+  });
+}
+
 // --- Initialize All Features ---
 document.addEventListener('DOMContentLoaded', () => {
   initAnimations();
   initScrollAnimations();
-  initElasticOverscroll();
   initLightbox();
   initMasonryGrid();
+  initResumeModal();
+  initContactForm();
 });
 
 
