@@ -36,4 +36,19 @@ describe('Site quality guards', () => {
   it('honours prefers-reduced-motion in CSS', () => {
     expect(stylesCss).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
   });
+
+  it('fills project card images without white letterbox bars', () => {
+    expect(stylesCss).toMatch(/\.project-hero img\s*\{[^}]*object-fit:\s*cover;/);
+    expect(stylesCss).not.toMatch(/\.project-hero img\s*\{[^}]*object-fit:\s*contain;/);
+  });
+
+  it('builds hero work card chamfer frames with ::after and .hero-work-body', () => {
+    expect(stylesCss).toContain('.hero-work-item::after');
+    expect(stylesCss).toContain('.hero-work-body');
+  });
+
+  it('does not define circular scrollbar or overlay CSS variables in light mode', () => {
+    expect(stylesCss).not.toMatch(/--scrollbar:\s*var\(--scrollbar\)/);
+    expect(stylesCss).not.toMatch(/--overlay:\s*var\(--overlay\)/);
+  });
 });
