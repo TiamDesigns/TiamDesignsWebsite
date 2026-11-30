@@ -716,6 +716,50 @@ function initMasonryGrid() {
   });
 }
 
+// --- Resume Picker Modal ---
+function initResumeModal() {
+  const modal = document.getElementById('resume-modal');
+  if (!modal) return;
+
+  const triggers = document.querySelectorAll('[data-resume-modal]');
+  const closeTargets = modal.querySelectorAll('[data-resume-close]');
+  const closeBtn = modal.querySelector('.resume-modal-close');
+  let lastTrigger = null;
+
+  function openModal(trigger) {
+    lastTrigger = trigger || document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  }
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(trigger);
+    });
+  });
+
+  closeTargets.forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) {
+      closeModal();
+    }
+  });
+}
+
 // --- Initialize All Features ---
 document.addEventListener('DOMContentLoaded', () => {
   initAnimations();
@@ -723,6 +767,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initElasticOverscroll();
   initLightbox();
   initMasonryGrid();
+  initResumeModal();
 });
 
 
