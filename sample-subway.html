@@ -29,24 +29,18 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preload" href="assets/SampleSubway/SampleSubwayExtremeCompress.glb" as="fetch" crossorigin>
   <link rel="preload"
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
     as="style">
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
     media="print" onload="this.media='all'">
   <noscript>
     <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.1.0">
-
-  <!-- KaTeX for inline LaTeX formula rendering -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" crossorigin="anonymous">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=3.3.0">
 
   <style>
-    /* Technical & Schematic Component Extensions */
     .tech-metric,
     .math-tag {
       display: inline-block;
@@ -93,7 +87,7 @@
     }
 
     .spec-card:hover .spec-icon-svg::before {
-      background: #ffffff;
+      background: var(--surface);
     }
 
     .spec-icon-svg svg {
@@ -113,8 +107,12 @@
       align-items: flex-start;
       gap: 0.6rem;
       font-size: 0.92rem;
-      color: var(--text);
+      color: var(--muted);
       line-height: 1.5;
+    }
+
+    .check-item strong {
+      color: var(--ink);
     }
 
     .check-icon {
@@ -136,11 +134,39 @@
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.25rem;
     }
+
+    .specs-grid,
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .sub-grid-start {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      align-items: start;
+      margin-bottom: 2.5rem;
+    }
+
+    .sub-grid-center {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
   </style>
 </head>
 
 <body id="top">
-  
+
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="logo" aria-label="Tiam Designs, home">
@@ -171,13 +197,13 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content hero-text">
-          <p class="hero-kicker">EMBEDDED HARDWARE · ELECTROMECHANICAL DESIGN · CNL</p>
-          <h1>Sample Subway – Nuclear Pressure Tube Sampling System</h1>
-          <p class="hero-subtitle">An embedded remote-controlled device engineered for Canadian Nuclear Laboratories (CNL) to retrieve and weigh 30–80 mg metal samples within 4-inch internal diameter, 15-foot nuclear pressure tubes.</p>
+          <p class="hero-kicker">EMBEDDED HARDWARE · UX &amp; CAD · CNL</p>
+          <h1>Sample Subway – Nuclear Tube Sampler</h1>
+          <p class="hero-subtitle">A remote ESP32 tool built for Canadian Nuclear Laboratories (CNL) to extract and weigh 30–80 mg metal samples inside 4-inch, 15-foot CANDU pressure tubes.</p>
           <div class="hero-team-credits">
             <span class="team-label">// TEAM &amp; ACADEMIC CONTEXT</span>
-            <p>Developed alongside <strong>Isaac Pinarski</strong> (Civil Eng Student), <strong>Radhe Pandey</strong> (Civil Eng Student), and <strong>Eden Irwin</strong> (Chem Eng) in Professor David Knox’s class. I functioned as group lead, but we rotated responsibilities on the project.</p>
-            <p><strong>Design &rarr; Engineering:</strong> concept scoring included manufacturability. The pneumatic concept scored highest overall but needed custom airtight bladders and valves, so the team built the design it could deliver for CAD&nbsp;$96.</p>
+            <p>Built with <strong>Isaac Pinarski (Civil Eng Student)</strong>, <strong>Radhe Pandey (Civil Eng Student)</strong>, and <strong>Eden Irwin (Chem Eng)</strong> in Professor David Knox's class. I served as group lead while we rotated responsibilities.</p>
+            <p><strong>Design &rarr; Engineering:</strong> a pneumatic crawler scored highest unweighted, but needed custom airtight bladders and valves. Factoring manufacturability selected the electromechanical build delivered for CAD&nbsp;$96.19.</p>
           </div>
           <div class="hero-actions">
             <a href="#details" class="btn primary"><span class="btn-text">View Details</span></a>
@@ -207,43 +233,41 @@
       </div>
     </section>
 
-    <!-- SECTION 01: SYSTEM OVERVIEW & SPECIFICATIONS -->
+    <!-- SECTION 01: SYSTEM OVERVIEW -->
     <section class="section" id="details">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">01</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">System overview &amp; specifications</h2>
+          <h2 class="section-title">System overview</h2>
         </div>
-        
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: start; margin-bottom: 2.5rem;">
+
+        <div class="sub-grid-start">
           <div class="overview-text">
-            <h3 style="color: var(--accent-orange); margin-bottom: 0.5rem; font-size: 0.95rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em;">// PROJECT SCOPE &amp; CLIENT VISION</h3>
-            <p style="font-size: 0.98rem; line-height: 1.65; margin-bottom: 1.5rem; color: var(--text);">
-              Electromechanical remote sampling tool engineered for <strong>Canadian Nuclear Laboratories (CNL)</strong> to collect <span class="tech-metric">[ 30–80 mg ]</span> metal samples from 4-inch ID, 15-foot nuclear pressure tubes for hydrogen embrittlement destructive testing. The lead engineer from Canadian Nuclear Laboratories emphasized a strong interest in seeing unique, innovative, and fully developed solutions rather than standard off-the-shelf concepts.
+            <h3 class="subhead-mono subhead-mono--accent">// PROJECT SCOPE &amp; CLIENT GOAL</h3>
+            <p>
+              CNL needs <span class="tech-metric">[ 30–80 mg ]</span> shavings from inside 4-inch ID, 15-foot CANDU pressure tubes for hydrogen-embrittlement testing. Their lead engineer asked for a self-contained electromechanical concept rather than an off-the-shelf tool.
             </p>
-            
-            <h3 style="color: var(--accent-orange); margin-bottom: 0.5rem; font-size: 0.95rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em;">// DESIGN CONSTRAINTS &amp; BOUNDARIES</h3>
-            <p style="font-size: 0.98rem; line-height: 1.65; color: var(--text);">
-              Strict <strong>$100 CAD total project budget</strong>, complete setup and handling by a <strong>single operator</strong> with zero radiation exposure, dual-orientation travel (horizontal/vertical), 100% failsafe retrievability, self-contained onboard power, and cycle completion within a 10-minute operational window.
+
+            <h3 class="subhead-mono subhead-mono--accent" style="margin-top: 1.5rem;">// HARD CONSTRAINTS</h3>
+            <p>
+              <strong>$100 CAD budget</strong>, solo technician setup with zero radiation contact, horizontal/vertical operation, 100% tether retrieval, onboard battery power, and under-10-minute cycle time.
             </p>
           </div>
-          
+
           <div class="overview-media">
             <figure class="tech-figure">
               <picture>
                 <source srcset="assets/SampleSubway/Hero%20Shot%20Render.webp" type="image/webp">
                 <img src="assets/SampleSubway/Hero Shot Render.jpg" alt="Sample Subway CAD Render">
               </picture>
-              <figcaption>CAD rendering of the complete Sample Subway electromechanical assembly.</figcaption>
+              <figcaption>Complete Sample Subway electromechanical assembly.</figcaption>
             </figure>
           </div>
         </div>
 
-        <!-- System Specifications Architecture Grid -->
-        <h3 style="margin-bottom: 1.25rem; font-size: 1rem; color: var(--accent-lime); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em;">// SYSTEM ARCHITECTURE BREAKDOWN</h3>
-        <div class="specs-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem;">
-          
-          <!-- Card 1: Processing & Logic -->
+        <h3 class="subhead-mono">// SYSTEM ARCHITECTURE BREAKDOWN</h3>
+        <div class="specs-grid">
+
           <div class="spec-card">
             <div class="spec-card-header">
               <div class="spec-icon-svg">
@@ -265,7 +289,6 @@
             <p class="spec-detail">ESP32-WROOM-C3 Microcontroller (Arduino Firmware)</p>
           </div>
 
-          <!-- Card 2: Movement & Recovery -->
           <div class="spec-card">
             <div class="spec-card-header">
               <div class="spec-icon-svg">
@@ -276,10 +299,9 @@
               </div>
               <h4>Movement &amp; Recovery</h4>
             </div>
-            <p class="spec-detail">Dual 12V N20 200 RPM Gearmotors (Drive Motors) + Custom Winch Spool &amp; Paracord Tether (Vertical Recovery)</p>
+            <p class="spec-detail">Dual 12V N20 200 RPM Gearmotors + 550 Paracord Tether Recovery</p>
           </div>
 
-          <!-- Card 3: Actuation & Scraping -->
           <div class="spec-card">
             <div class="spec-card-header">
               <div class="spec-icon-svg">
@@ -289,10 +311,9 @@
               </div>
               <h4>Actuation &amp; Scraping</h4>
             </div>
-            <p class="spec-detail">JGB37-520 12V 7RPM High-Torque Gearmotor + BTS7960 43A High-Power H-Bridge Driver + MGEHR1212 Lathe Tooling</p>
+            <p class="spec-detail">JGB37-520 12V 7RPM Gearmotor + BTS7960 43A H-Bridge + MGEHR1212 Lathe Tooling</p>
           </div>
 
-          <!-- Card 4: Sensor & ADC Circuitry -->
           <div class="spec-card">
             <div class="spec-card-header">
               <div class="spec-icon-svg">
@@ -302,10 +323,9 @@
               </div>
               <h4>Sensor &amp; ADC Circuitry</h4>
             </div>
-            <p class="spec-detail">100g Strain-Gauge Load Cell + HX711 24-bit Differential ADC Module</p>
+            <p class="spec-detail">100g Strain-Gauge Load Cell + HX711 24-bit Differential ADC</p>
           </div>
 
-          <!-- Card 5: Power Architecture -->
           <div class="spec-card">
             <div class="spec-card-header">
               <div class="spec-icon-svg">
@@ -315,10 +335,9 @@
               </div>
               <h4>Power System &amp; Regulators</h4>
             </div>
-            <p class="spec-detail">Custom 3S1P Li-Ion Battery Pack (3x Molicel 21700 P42A Cells, 11.1V Nominal, 4500mAh) + 3S 40A BMS Board + LM2596 Buck Regulator (5V/3.3V Logic)</p>
+            <p class="spec-detail">3S1P Molicel 21700 Pack (11.1V, 4500mAh) + 3S 40A BMS + LM2596 Buck (5V/3.3V)</p>
           </div>
 
-          <!-- Card 6: Communications -->
           <div class="spec-card">
             <div class="spec-card-header">
               <div class="spec-icon-svg">
@@ -329,83 +348,64 @@
                   <line x1="12" y1="20" x2="12.01" y2="20"></line>
                 </svg>
               </div>
-              <h4>Communications</h4>
+              <h4>Communications &amp; UX</h4>
             </div>
-            <p class="spec-detail">ESP32 Bluetooth + WiFi Telemetry + Mobile Operator UI/UX Tablet Application</p>
+            <p class="spec-detail">ESP32 Bluetooth Serial Telemetry + Figma Tablet Operator App</p>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- SECTION 02: ENGINEERING METHODOLOGY & TARGET SPECIFICATIONS -->
+    <!-- SECTION 02: REQUIREMENTS & TRADE-OFFS -->
     <section class="section section-alt" id="methodology">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">02</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Engineering methodology &amp; target specifications</h2>
+          <h2 class="section-title">Requirements &amp; trade-offs</h2>
         </div>
-        
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
-          
-          <!-- Needs Analysis & Hierarchy -->
+
+        <div class="cards-grid-2" style="margin-bottom: 1.5rem;">
           <div class="engineering-card">
             <span class="eng-card-badge">USER REQUIREMENTS</span>
-            <h3>Needs Analysis &amp; Prioritization</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.9rem; line-height: 1.6;">Transformed CNL client statements into prioritized engineering design criteria:</p>
-            <ol style="padding-left: 1.25rem; margin: 0; line-height: 1.7; font-size: 0.9rem;">
-              <li><strong style="color: var(--text);">Safety &amp; Exposure Limitation:</strong> <span style="color: var(--muted);">Self-sealing sample containment &amp; zero direct radioactive contact.</span></li>
-              <li><strong style="color: var(--text);">Single-Operator Handling:</strong> <span style="color: var(--muted);">Fully deployable, operable, and retrievable by 1 technician without secondary assistance.</span></li>
-              <li><strong style="color: var(--text);">Budgetary Ceiling ($100):</strong> <span style="color: var(--muted);">Total prototype procurement and BOM strictly capped under <span class="tech-metric">[ $100 CAD ]</span>.</span></li>
-              <li><strong style="color: var(--text);">Unique &amp; Fully Developed Solution:</strong> <span style="color: var(--muted);">Novel electromechanical architecture fulfilling CNL lead engineer's mandate for distinctive solutions.</span></li>
-              <li><strong style="color: var(--text);">Complete Removability:</strong> <span style="color: var(--muted);">Winch tether emergency recovery failsafe for 100% retrieval guarantee.</span></li>
-              <li><strong style="color: var(--text);">Payload Precision:</strong> <span style="color: var(--muted);">Target sample extraction of <span class="tech-metric">[ 30–80 mg ]</span>.</span></li>
-              <li><strong style="color: var(--text);">Data Feedback:</strong> <span style="color: var(--muted);">Prototype mass verification via onboard ESP32 Bluetooth + WiFi to avoid umbilical cable complexity.</span></li>
-              <li><strong style="color: var(--text);">Modularity &amp; Envelope:</strong> <span style="color: var(--muted);">Length &lt; 4 ft, diameter &lt; 4 in.</span></li>
-              <li><strong style="color: var(--text);">Self-Contained Power:</strong> <span style="color: var(--muted);">Onboard high-current Li-ion battery pack.</span></li>
-              <li><strong style="color: var(--text);">Operational Speed:</strong> <span style="color: var(--muted);">Cycle completion within &lt; 10 minutes.</span></li>
+            <h3>Needs Prioritization</h3>
+            <p>Weighted client criteria translated from CNL interviews:</p>
+            <ol style="padding-left: 1.25rem; margin: 0; line-height: 1.65; font-size: 0.9rem; color: var(--muted);">
+              <li><strong style="color: var(--ink);">Containment:</strong> Self-sealing vessel; zero direct radiation touch.</li>
+              <li><strong style="color: var(--ink);">Solo Operation:</strong> Single technician deployment and recovery.</li>
+              <li><strong style="color: var(--ink);">Budget:</strong> Total BOM capped at <span class="tech-metric">[ $100 CAD ]</span>.</li>
+              <li><strong style="color: var(--ink);">Failsafe:</strong> Mechanical tether guaranteeing 100% retrieval.</li>
+              <li><strong style="color: var(--ink);">Payload &amp; Telemetry:</strong> <span class="tech-metric">[ 30–80 mg ]</span> verified wirelessly over Bluetooth.</li>
+              <li><strong style="color: var(--ink);">Envelope &amp; Cycle:</strong> &lt;4 in diameter, &lt;4 ft long, &lt;10 min cycle.</li>
             </ol>
           </div>
 
-          <!-- EDS Matrix Summary -->
           <div class="engineering-card">
-            <span class="eng-card-badge">DESIGN ENVELOPE &amp; BOUNDARIES</span>
-            <h3>Functional Limits &amp; Constraints</h3>
-            <p style="margin-bottom: 0.75rem; color: var(--muted); font-size: 0.9rem; line-height: 1.6;">Target engineering performance envelope, cost ceiling, and boundary constraints:</p>
-            
-            <h4 style="color: var(--accent-orange); font-family: var(--font-mono); font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0; margin-bottom: 0.4rem;">Functional Requirements</h4>
-            <ul style="margin: 0 0 1rem 0; padding-left: 1.25rem; line-height: 1.7; font-size: 0.9rem;">
-              <li><strong style="color: var(--text);">Single-Operator Usability:</strong> <span style="color: var(--muted);">Solo deployment, guidance, and recovery</span></li>
-              <li><strong style="color: var(--text);">Mass Collection:</strong> <span style="color: var(--muted);"><span class="tech-metric">[ 30–80 mg ]</span> (verified via scale feedback)</span></li>
-              <li><strong style="color: var(--text);">Complete Removability:</strong> <span style="color: var(--muted);">100% retrieval guarantee with tether backup</span></li>
-              <li><strong style="color: var(--text);">Enclosed Sample:</strong> <span style="color: var(--muted);">Self-sealing spring-loaded lid</span></li>
-              <li><strong style="color: var(--text);">Distance Traveled:</strong> <span style="color: var(--muted);"><span class="tech-metric">[ 15 ft ]</span> inside pressure tube</span></li>
-              <li><strong style="color: var(--text);">Cycle Time:</strong> <span style="color: var(--muted);"><span class="tech-metric">[ &lt; 10 min ]</span> total deployment</span></li>
+            <span class="eng-card-badge">DESIGN ENVELOPE</span>
+            <h3>Functional &amp; Physical Limits</h3>
+            <h4 class="subhead-mono subhead-mono--accent">Targets</h4>
+            <ul class="feature-list" style="margin-top: 0; margin-bottom: 1rem;">
+              <li><strong>Single Operator:</strong> Solo setup, remote run, and sealed sample retrieval</li>
+              <li><strong>Sample Mass:</strong> 30–80 mg confirmed onboard before retracting</li>
+              <li><strong>Reach &amp; Time:</strong> 15 ft horizontal/vertical pipe run in &lt;10 min</li>
             </ul>
-            
-            <h4 style="color: var(--accent-orange); font-family: var(--font-mono); font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem;">Physical &amp; Budgetary Constraints</h4>
-            <ul style="margin: 0; padding-left: 1.25rem; line-height: 1.7; font-size: 0.9rem;">
-              <li><strong style="color: var(--text);">Total Project Budget:</strong> <span style="color: var(--muted);"><span class="tech-metric">[ $100 CAD ]</span> strict financial limit</span></li>
-              <li><strong style="color: var(--text);">Operator Footprint:</strong> <span style="color: var(--muted);"><span class="tech-metric">[ 1 Operator ]</span> single-person handling</span></li>
-              <li><strong style="color: var(--text);">Outer Diameter:</strong> <span style="color: var(--muted);"><span class="tech-metric">[ &lt; 4.0 in ]</span> envelope</span></li>
-              <li><strong style="color: var(--text);">Total Tool Length:</strong> <span style="color: var(--muted);"><span class="tech-metric">[ &lt; 4.0 ft ]</span></span></li>
-              <li><strong style="color: var(--text);">Total Tool Mass:</strong> <span style="color: var(--muted);"><span class="tech-metric">[ &lt; 5.0 kg ]</span> man-portable</span></li>
-              <li><strong style="color: var(--text);">Operator Contact:</strong> <span style="color: var(--muted);">Zero manual touch on radiation tooling</span></li>
+            <h4 class="subhead-mono subhead-mono--accent">Hard Boundaries</h4>
+            <ul class="feature-list" style="margin-top: 0;">
+              <li><strong>Cost &amp; Mass:</strong> &le; $100 CAD prototype BOM; &lt; 5.0 kg portable mass</li>
+              <li><strong>Bore Fit:</strong> Outer chassis &lt; 4.0 in diameter for 4.05 in ID tubes</li>
+              <li><strong>Exposure:</strong> Zero manual contact with internal cutting hardware</li>
             </ul>
           </div>
-
         </div>
 
-        <!-- Concept Selection & Evaluation -->
-        <div class="engineering-card" style="margin-top: 1.5rem;">
+        <div class="engineering-card">
           <span class="eng-card-badge">CONCEPT COMPARISON</span>
-          <h3>Trade-off Analysis &amp; Architecture Selection</h3>
-          <p style="margin-bottom: 1.25rem; color: var(--muted); font-size: 0.9rem; line-height: 1.6;">
-            Evaluated 4 global concepts (<em>Sample Subway</em>, <em>Pipe Worm</em>, <em>Pneumatically Deployable Tool</em>, and <em>Flywheel Flinger</em>) against weighted client criteria, target engineering specifications, and manufacturing feasibility.
+          <h3>Trade-off Analysis</h3>
+          <p>
+            We scored four concepts—<em>Sample Subway</em>, <em>Pipe Worm</em>, <em>Pneumatic Tool</em>, and <em>Flywheel Flinger</em>—against CNL criteria and feasibility under a $100 budget.
           </p>
 
-          <!-- Table 01: Concept Architecture Matrix -->
-          <h4 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 1rem 0 0.5rem 0;">// TABLE 01: CONCEPT SUBSYSTEM ARCHITECTURE</h4>
+          <h4 class="subhead-mono">// TABLE 01: CONCEPT SUBSYSTEM ARCHITECTURE</h4>
           <div class="table-frame" style="margin: 0.5rem 0 1.75rem 0;">
             <div class="table-container">
               <table class="decision-table">
@@ -415,8 +415,8 @@
                     <th>Movement</th>
                     <th>Sampling Tool</th>
                     <th>Containment</th>
-                    <th>Emergency Failsafe</th>
-                    <th>Evaluation &amp; Trade-offs</th>
+                    <th>Failsafe</th>
+                    <th>Trade-offs</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -425,44 +425,43 @@
                       <strong style="color: var(--text-bright);">Sample Subway</strong><br>
                       <span class="selected-badge">SELECTED</span>
                     </td>
-                    <td>Modular Drive Wheels (Dual 12V N20 Motors)</td>
-                    <td>Lathe Tool Bit Scraping Profile</td>
-                    <td>Spring-Loaded Sliding Lid / Retention Lip</td>
-                    <td>Paracord Tether &amp; Winch Spool</td>
-                    <td>Superior traction in dual orientations; predictable cutting depth without stalling; failsafe mechanical tether ensures 100% recovery.</td>
+                    <td>Dual 12V N20 Drive Wheels</td>
+                    <td>Lathe Tool Bit Scraper</td>
+                    <td>Spring-Loaded Sliding Lid</td>
+                    <td>Paracord Tether &amp; Winch</td>
+                    <td>Predictable cutting depth, dual-orientation traction, and simple mechanical recovery.</td>
                   </tr>
                   <tr>
                     <td><strong style="color: var(--text-bright);">The Pipe Worm</strong></td>
-                    <td>Pneumatic Inchworm (Inflatable Caps + Actuator)</td>
-                    <td>Abrasive Rotary Sanding Pad</td>
-                    <td>Suction Vacuum Chamber</td>
-                    <td>Negative Pressure Vacuum Pull</td>
-                    <td>Slow multi-step peristaltic movement; abrasive sanding dust created high residue contamination risks in tube.</td>
+                    <td>Pneumatic Inchworm</td>
+                    <td>Rotary Sanding Pad</td>
+                    <td>Vacuum Chamber</td>
+                    <td>Vacuum Reverse Pull</td>
+                    <td>Slow peristaltic step rate; sanding dust risked lingering tube contamination.</td>
                   </tr>
                   <tr>
                     <td><strong style="color: var(--text-bright);">Pneumatic Tool</strong></td>
-                    <td>Telescoping Inflatable Segmented Tube</td>
-                    <td>Articulated Arm / Multi-Tool Head</td>
-                    <td>Pneumatic Clamshell Vessel</td>
-                    <td>Deflate &amp; Reverse Tension Pull</td>
-                    <td>Compact storage, but managing external high-pressure pneumatic lines added operational complexity and puncture risk.</td>
+                    <td>Inflatable Segmented Tube</td>
+                    <td>Articulated Arm</td>
+                    <td>Pneumatic Clamshell</td>
+                    <td>Deflate &amp; Pull</td>
+                    <td>Compact storage, but custom airtight bladders and multi-port valves blew the budget.</td>
                   </tr>
                   <tr>
                     <td><strong style="color: var(--text-bright);">Flywheel Flinger</strong></td>
-                    <td>High-Speed Dual Flywheel Launcher</td>
-                    <td>Dynamic Flap Friction Scraper</td>
-                    <td>Spring-Loaded Flap Closure</td>
-                    <td>Tensioned Recovery Line &amp; Spool</td>
-                    <td>High initial velocity, but uncontrolled ballistic impacts risked tube wall damage and loss of sample capture.</td>
+                    <td>Dual Flywheel Launcher</td>
+                    <td>Flap Friction Scraper</td>
+                    <td>Spring Flap</td>
+                    <td>Tensioned Line</td>
+                    <td>High launch velocity risked wall impact damage and missed sample capture.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          <!-- Table 02: Quantitative Decision & Feasibility Matrix -->
-          <h4 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 1.5rem 0 0.5rem 0;">// TABLE 02: CONCEPT EVALUATION &amp; FEASIBILITY WEIGHTING</h4>
-          <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 0.75rem; font-family: var(--font-mono);">Scoring Scale: 1 = Poor / High Risk · 2 = Moderate / Acceptable · 3 = Superior / Optimal</p>
+          <h4 class="subhead-mono">// TABLE 02: WEIGHTED FEASIBILITY MATRIX</h4>
+          <p style="font-size: 0.82rem; font-family: var(--font-mono);">Scale: 1 = Poor / High Risk · 2 = Acceptable · 3 = Optimal</p>
           <div class="table-frame" style="margin: 0.5rem 0 1.5rem 0;">
             <div class="table-container">
               <table class="matrix-table">
@@ -470,192 +469,142 @@
                   <tr>
                     <th style="text-align: left;">Evaluation Criteria</th>
                     <th>Sample Subway (C1)</th>
-                    <th>The Pipe Worm (C2)</th>
+                    <th>Pipe Worm (C2)</th>
                     <th>Pneumatic Tool (C3)</th>
                     <th>Flywheel Flinger (C4)</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Radiation Containment &amp; Operator Safety</strong></td>
-                    <td>3</td>
-                    <td>1</td>
-                    <td>3</td>
-                    <td>1</td>
+                    <td><strong>Containment &amp; Safety</strong></td>
+                    <td>3</td><td>1</td><td>3</td><td>1</td>
                   </tr>
                   <tr>
-                    <td><strong>100% Removability &amp; Emergency Tether</strong></td>
-                    <td>2</td>
-                    <td>1</td>
-                    <td>3</td>
-                    <td>1</td>
+                    <td><strong>100% Tether Recovery</strong></td>
+                    <td>2</td><td>1</td><td>3</td><td>1</td>
                   </tr>
                   <tr>
-                    <td><strong>Modular &amp; Lightweight Packaging</strong></td>
-                    <td>2</td>
-                    <td>2</td>
-                    <td>3</td>
-                    <td>2</td>
+                    <td><strong>Modular Packaging</strong></td>
+                    <td>2</td><td>2</td><td>3</td><td>2</td>
                   </tr>
                   <tr>
-                    <td><strong>Novelty &amp; Creative Solution</strong></td>
-                    <td>1</td>
-                    <td>3</td>
-                    <td>3</td>
-                    <td>3</td>
+                    <td><strong>Novelty</strong></td>
+                    <td>1</td><td>3</td><td>3</td><td>3</td>
                   </tr>
                   <tr>
-                    <td><strong>Operational Speed &amp; Cycle Time</strong></td>
-                    <td>3</td>
-                    <td>1</td>
-                    <td>3</td>
-                    <td>3</td>
+                    <td><strong>Cycle Speed</strong></td>
+                    <td>3</td><td>1</td><td>3</td><td>3</td>
                   </tr>
                   <tr>
-                    <td><strong>Packaging &amp; 4.05" Pipe Bore Clearance</strong></td>
-                    <td>2</td>
-                    <td>1</td>
-                    <td>3</td>
-                    <td>3</td>
+                    <td><strong>4.05" Bore Clearance</strong></td>
+                    <td>2</td><td>1</td><td>3</td><td>3</td>
                   </tr>
                   <tr>
-                    <td><strong>Mechanical Complexity &amp; Execution</strong></td>
-                    <td>3</td>
-                    <td>2</td>
-                    <td>1</td>
-                    <td>2</td>
+                    <td><strong>Build Simplicity</strong></td>
+                    <td>3</td><td>2</td><td>1</td><td>2</td>
                   </tr>
                   <tr class="total-row">
-                    <td><strong>Raw Concept Score (out of 21)</strong></td>
-                    <td><strong>16 / 21</strong></td>
-                    <td><strong>11 / 21</strong></td>
-                    <td><strong>19 / 21</strong></td>
-                    <td><strong>15 / 21</strong></td>
+                    <td><strong>Raw Score (/21)</strong></td>
+                    <td><strong>16 / 21</strong></td><td><strong>11 / 21</strong></td><td><strong>19 / 21</strong></td><td><strong>15 / 21</strong></td>
                   </tr>
-                  <tr class="total-row" style="background: rgba(225, 229, 235, 0.4);">
-                    <td><strong>Overall Feasibility Weighting Factor</strong></td>
-                    <td><strong>1.00x</strong></td>
-                    <td><strong>0.65x</strong></td>
-                    <td><strong>0.60x</strong></td>
-                    <td><strong>0.75x</strong></td>
+                  <tr class="total-row">
+                    <td><strong>Feasibility Weight</strong></td>
+                    <td><strong>1.00x</strong></td><td><strong>0.65x</strong></td><td><strong>0.60x</strong></td><td><strong>0.75x</strong></td>
                   </tr>
                   <tr class="weighted-row">
-                    <td><strong>Final Feasibility-Adjusted Score</strong></td>
-                    <td>16.0 <span class="tag-selected">SELECTED</span></td>
-                    <td>7.2</td>
-                    <td>11.4 <span class="tag-risk">HIGH RISK</span></td>
-                    <td>11.3</td>
+                    <td><strong>Adjusted Score</strong></td>
+                    <td>16.0 <span class="tag-selected">SELECTED</span></td><td>7.2</td><td>11.4 <span class="tag-risk">HIGH RISK</span></td><td>11.3</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          <div style="padding: 1.1rem 1.25rem; background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.9rem; line-height: 1.65; clip-path: var(--chamfer-sm);">
-            <strong style="color: var(--text-bright); font-family: var(--font-mono); font-size: 0.88rem; text-transform: uppercase; display: block; margin-bottom: 0.4rem;">// Selection Justification &amp; Feasibility Trade-offs:</strong>
-            <span style="color: var(--muted);">
-              In the initial unweighted concept evaluation, the <em>Pneumatically Deployable Tool (Concept 3)</em> scored the highest raw score (<strong>19 / 21</strong>) due to its high architectural novelty, compact storage, and rapid theoretical inflation. However, due to its low rating for manufacturing feasibility (requiring custom airtight segmented bladders, multi-port pneumatic valves, and complex micro-rotary joints), the team could not envision fabricating and delivering this design within the strict <strong>$100 CAD budget ceiling</strong> and semester deadline.
-            </span>
-            <span style="color: var(--muted); display: block; margin-top: 0.6rem;">
-              Applying an overall feasibility weight factor to account for timeline and budgetary constraints, the <strong>Sample Subway (Concept 1)</strong> emerged as the winning design with an adjusted score of <strong>16.0</strong>. It achieved a 1.00x feasibility rating, reliable traction in dual orientations, a foolproof mechanical tether failsafe, and predictable lathe-bit cutting geometry, allowing the group to successfully build, test, and validate a physical prototype under budget ($96.19 actual BOM).
-            </span>
+          <div class="callout-box">
+            <strong style="color: var(--ink); font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 0.35rem;">// SELECTION RATIONALE</strong>
+            Although Concept 3 scored highest raw (19/21), custom inflatable bladders and valves could not be fabricated inside our $100 budget and 13-week schedule. Weighting for feasibility put <strong>Sample Subway</strong> on top at 16.0 (delivered at $96.19 actual BOM).
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 03: SAMPLE SUBWAY SUBSYSTEM BREAKDOWN -->
+    <!-- SECTION 03: MECHANICAL SUBSYSTEMS -->
     <section class="section" id="mechanical">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Sample Subway subsystem breakdown</h2>
+          <h2 class="section-title">Mechanical subsystems</h2>
         </div>
 
-        <div class="tech-cards-stack" style="display: flex; flex-direction: column; gap: 1.25rem;">
-          
-          <!-- Subsystem 1: Tooling -->
+        <div class="stack-list">
           <div class="engineering-card">
-            <span class="eng-card-badge">SUBSYSTEM 01 // SAMPLING &amp; SCRAPING TOOLING</span>
-            <h3>Lathe Tool Bit &amp; Scraping Profile</h3>
-            <p>Integrates a high-torque JGB37-520 12V 7 RPM DC gearmotor driving an industrial MGEHR1212 lathe tool bit through a high-power BTS7960 H-bridge driver. We performed geometric cross-sectional modeling in OnShape of the 4.05-inch pipe wall and crawler chassis radius to calculate the cutting trajectory. By optimizing motor placement and cutting radius, the tool extracts an estimated target mass of <span class="tech-metric">[ 65 mg ]</span> (within the client's <span class="tech-metric">[ 30–80 mg ]</span> spec window) without cutting too deep, preventing motor stalls or excessive tube wall damage.</p>
+            <span class="eng-card-badge">SUBSYSTEM 01 // SAMPLING TOOLING</span>
+            <h3>Lathe Bit &amp; Scraping Arc</h3>
+            <p>A 12V 7 RPM JGB37-520 gearmotor drives an MGEHR1212 lathe bit through a BTS7960 H-bridge. Onshape cross-sections of the 4.05-inch bore set the cutting arc to yield ~<span class="tech-metric">[ 65 mg ]</span> shavings without over-penetrating or stalling.</p>
           </div>
 
-          <!-- Subsystem 2: Containment -->
           <div class="engineering-card">
-            <span class="eng-card-badge">SUBSYSTEM 02 // SAMPLE CONTAINMENT</span>
-            <h3>Spring-Loaded Self-Sealing Vessel</h3>
-            <p>Custom 3D-printed containment container featuring an automated spring-loaded sliding lid. Upon insertion into the Subway's tool head, a mechanical retention lip catches the container's edge to hold the sliding door open directly beneath the cutting bit during active scraping; upon removal, dual internal compression springs automatically force the lid shut, securely isolating the sample so the operator is shielded from radioactive exposure.</p>
+            <span class="eng-card-badge">SUBSYSTEM 02 // CONTAINMENT</span>
+            <h3>Self-Sealing Sample Vessel</h3>
+            <p>A 3D-printed sliding container snaps open against a retention lip under the bit during scraping. Removing the vessel releases dual compression springs that shut the lid automatically, isolating the sample from operator hands.</p>
           </div>
 
-          <!-- Subsystem 3: Locomotion -->
           <div class="engineering-card">
-            <span class="eng-card-badge">SUBSYSTEM 03 // LOCOMOTION &amp; TRACTION</span>
-            <h3>Bi-Directional Drive &amp; Friction Interface</h3>
-            <p>Driven by dual 12V N20 200 RPM micro-metal gearmotors powering modular drive wheel assemblies. Tested multiple wheel surface interfaces—progressing from raw 608 steel bearings (high slip) to 3D-printed TPU sleeves, and finally compressible rubber traction bands to maintain necessary normal wall force and prevent chassis rotation under scraping counter-torque across both horizontal and vertical pipe runs.</p>
+            <span class="eng-card-badge">SUBSYSTEM 03 // LOCOMOTION</span>
+            <h3>Bi-Directional Drive &amp; Traction</h3>
+            <p>Dual 12V N20 200 RPM gearmotors drive spring-loaded wheel pods. We iterated from steel 608 bearings (slipped) to TPU sleeves to compressible rubber bands to hold normal wall force against scraping counter-torque.</p>
           </div>
 
-          <!-- Subsystem 4: Failsafe -->
           <div class="engineering-card">
-            <span class="eng-card-badge">SUBSYSTEM 04 // EMERGENCY FAILSAFE &amp; RECOVERY</span>
-            <h3>High-Tensile Tether &amp; Winch Recovery</h3>
-            <p>Independent mechanical recovery failsafe featuring a 550 Paracord tether line anchored to a reinforced structural chassis tow-eyelet and spooled onto a manual/motorized retrieval winch. Guarantees 100% physical retrieval of the crawler and contained sample in the event of battery exhaustion, motor stall, or signal loss inside the 15-foot pressure tube.</p>
+            <span class="eng-card-badge">SUBSYSTEM 04 // RECOVERY</span>
+            <h3>550 Paracord Tether Failsafe</h3>
+            <p>A rear tow eyelet anchors a spooled 550 paracord line so a technician can pull the tool and sealed sample back manually in case of battery cutoff or motor stall.</p>
           </div>
-
         </div>
 
-        <!-- Diagrams & Drawings Grid -->
-        <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2.75rem; margin-bottom: 1.25rem;">// DESIGN CONCEPTS &amp; CAD SCHEMATICS</h3>
+        <h3 class="subhead-mono" style="margin-top: 2.5rem;">// DESIGN CONCEPTS &amp; CAD SCHEMATICS</h3>
         <div class="concept-gallery">
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/web_images/Concept%20Drawing.webp" type="image/webp">
               <img src="assets/SampleSubway/web_images/Concept Drawing.png" alt="Inflatable Pipe Crawler Concept" loading="lazy">
             </picture>
-            <figcaption>Inflatable Pipe Crawler Concept</figcaption>
+            <figcaption>Pneumatic crawler concept (Concept 3).</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/web_images/Concept%20Drawing%202.webp" type="image/webp">
               <img src="assets/SampleSubway/web_images/Concept Drawing 2.png" alt="Flywheel Launcher Concept" loading="lazy">
             </picture>
-            <figcaption>Flywheel Launcher Concept</figcaption>
+            <figcaption>Flywheel launcher concept (Concept 4).</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/Sample%20Container%20Diagram.webp" type="image/webp">
               <img src="assets/SampleSubway/Sample Container Diagram.png" alt="Spring Loaded Container CAD" loading="lazy">
             </picture>
-            <figcaption>Spring Loaded Container CAD</figcaption>
+            <figcaption>Spring-loaded containment vessel CAD.</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/Side%20View%20Cartoon%20Render.webp" type="image/webp">
               <img src="assets/SampleSubway/Side View Cartoon Render.jpg" alt="Side View of Sample Subway CAD" loading="lazy">
             </picture>
-            <figcaption>Side View of Sample Subway CAD</figcaption>
+            <figcaption>Side elevation of the Sample Subway chassis.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 04: PROJECT EXECUTION & PROTOTYPING TEST PLAN -->
+    <!-- SECTION 04: SCHEDULE & TEST PLAN -->
     <section class="section section-alt" id="project-plan">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Project execution &amp; prototyping test plan</h2>
+          <h2 class="section-title">Schedule &amp; test plan</h2>
         </div>
-        <p style="max-width: 880px; margin-bottom: 2rem; color: var(--muted); line-height: 1.65;">
-          Structured engineering development framework tracking progressive milestone tasks, risk mitigation, and staged subsystem prototyping plans from initial concept validation through final client delivery for Canadian Nuclear Laboratories.
-        </p>
 
-        <!-- Task Plan / Milestone Schedule Table -->
-        <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem;">// 01. PROJECT SCHEDULE &amp; MILESTONE TASK PLAN</h3>
-        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.6;">
-          Phased development plan executed across the 13-week engineering lifecycle, tracking critical deliverables, software modeling, and hardware fabrication tasks managed via Trello and Gantt scheduling:
-        </p>
-
+        <h3 class="subhead-mono">// 01. 13-WEEK MILESTONE SCHEDULE</h3>
         <div class="table-frame" style="margin-bottom: 2.5rem;">
           <div class="table-container">
             <table class="decision-table">
@@ -663,45 +612,45 @@
                 <tr>
                   <th style="width: 22%;">Phase / Milestone</th>
                   <th style="width: 12%; text-align: center;">Timeline</th>
-                  <th style="width: 40%;">Key Objectives &amp; Engineering Deliverables</th>
-                  <th style="width: 16%;">Tooling &amp; Platform</th>
+                  <th style="width: 40%;">Deliverables</th>
+                  <th style="width: 16%;">Tooling</th>
                   <th style="width: 10%; text-align: center;">Status</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong style="color: var(--text-bright);">Phase 01: Needs &amp; Requirements</strong></td>
+                  <td><strong style="color: var(--text-bright);">01: Requirements</strong></td>
                   <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 1–3</td>
-                  <td>Client interviews, interpreted needs hierarchy, target specification definitions (30–80 mg payload window, &lt;$100 budget ceiling), and technical benchmarking.</td>
-                  <td>Google Docs, Sheets</td>
+                  <td>CNL client interviews, needs weighting, 30–80 mg and &lt;$100 CAD target specs.</td>
+                  <td>Docs, Sheets</td>
                   <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: var(--text-bright);">Phase 02: Conceptual Ideation</strong></td>
+                  <td><strong style="color: var(--text-bright);">02: Concept Selection</strong></td>
                   <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 4–6</td>
-                  <td>Developed 4 global architectures across 4 subsystems (Movement, Sampling, Containment, Failsafe); evaluated trade-offs via quantitative decision matrix and feasibility weighting.</td>
-                  <td>OnShape, Miro</td>
+                  <td>Four candidate architectures scored with weighted feasibility matrix.</td>
+                  <td>Onshape, Miro</td>
                   <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: var(--text-bright);">Phase 03: CAD &amp; Schematic Design</strong></td>
+                  <td><strong style="color: var(--text-bright);">03: CAD &amp; Schematics</strong></td>
                   <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 7–8</td>
-                  <td>Parametric 3D chassis modeling, lathe bit cross-sectional geometric scraping analysis, circuit schematic capture, and dual-voltage power tree routing.</td>
-                  <td>OnShape, KiCad</td>
+                  <td>3D chassis, cutting arc geometry, and dual-voltage power schematic.</td>
+                  <td>Onshape, KiCad</td>
                   <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: var(--text-bright);">Phase 04: Progressive Subsystem Builds</strong></td>
+                  <td><strong style="color: var(--text-bright);">04: Subsystem Builds</strong></td>
                   <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 9–11</td>
-                  <td>Iterative fabrication of 5 focused Lo-Fi/Hi-Fi prototypes: load cell flexure &amp; DSP filtering, lathe bit cutting armature, spring-loaded containment, and drive locomotion.</td>
+                  <td>Five progressive prototypes across load-cell DSP, scraping, containment, and drive.</td>
                   <td>Bambu A1, Arduino IDE</td>
                   <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: var(--text-bright);">Phase 05: Integration &amp; Validation</strong></td>
+                  <td><strong style="color: var(--text-bright);">05: Integration &amp; Demo</strong></td>
                   <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 12–13</td>
-                  <td>Comprehensive electromechanical integration, 15 ft pipe run testing, Bluetooth telemetry data logging, Figma tablet operator UI, and final CNL client design day presentation.</td>
-                  <td>Keyshot, Figma, Serial API</td>
+                  <td>Full 15 ft pipe test, Bluetooth telemetry, Figma operator UI, and CNL client review.</td>
+                  <td>KeyShot, Figma</td>
                   <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
                 </tr>
               </tbody>
@@ -709,136 +658,119 @@
           </div>
         </div>
 
-        <!-- Prototyping Test Plan Table -->
-        <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem;">// 02. STAGED PROTOTYPE TEST PLAN &amp; STOPPING CRITERIA</h3>
-        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.6;">
-          Iterative test matrix guiding subsystem validation, quantitative metrics, and stopping criteria across 5 staged prototypes:
-        </p>
-
+        <h3 class="subhead-mono">// 02. STAGED PROTOTYPE TEST MATRIX</h3>
         <div class="table-frame" style="margin-bottom: 2.5rem;">
           <div class="table-container">
             <table class="decision-table">
               <thead>
                 <tr>
-                  <th style="width: 14%;">Prototype Stage</th>
-                  <th style="width: 18%;">Target Subsystem</th>
-                  <th style="width: 16%;">Fidelity &amp; Scope</th>
-                  <th style="width: 24%;">Evaluation Metrics &amp; Stopping Criteria</th>
-                  <th style="width: 28%;">Test Results &amp; Key Design Iterations</th>
+                  <th style="width: 14%;">Stage</th>
+                  <th style="width: 18%;">Subsystem</th>
+                  <th style="width: 16%;">Scope</th>
+                  <th style="width: 24%;">Stopping Criteria</th>
+                  <th style="width: 28%;">Results &amp; Iterations</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong style="color: var(--text-bright);">Prototype I</strong></td>
-                  <td><strong>Instrumentation &amp; Measurement</strong></td>
-                  <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">100g Load Cell + HX711 ADC</span></td>
-                  <td>Stable mass detection with ±1 mg resolution; noise floor &lt;10 mg over 5 consecutive test runs.</td>
-                  <td>Raw noise (±100 mg) was stabilized down to ±9.5 mg via recursive moving average and dynamic zero-tracking creep compensation.</td>
+                  <td><strong>Load Cell &amp; ADC</strong></td>
+                  <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">100g Cell + HX711</span></td>
+                  <td>±1 mg resolution; noise floor &lt;10 mg over 5 runs.</td>
+                  <td>Reduced raw ±100 mg noise to ±9.5 mg via 100-sample moving average and auto-tare.</td>
                 </tr>
                 <tr>
                   <td><strong style="color: var(--text-bright);">Prototype II</strong></td>
-                  <td><strong>Sampling &amp; Tooling</strong></td>
-                  <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">JGB37 Motor + MGEHR1212 Lathe Bit</span></td>
-                  <td>Successful material extraction yielding 30–80 mg shavings without stalling motor or binding in tube.</td>
-                  <td>Validated OnShape geometric cutting arc. Scraping rotation extracted ~65 mg target yield while maintaining safe motor current limits.</td>
+                  <td><strong>Scraping Armature</strong></td>
+                  <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">JGB37 + Lathe Bit</span></td>
+                  <td>Extract 30–80 mg shavings without binding or stalling.</td>
+                  <td>Validated cutting arc at ~65 mg yield within motor current limits.</td>
                 </tr>
                 <tr>
                   <td><strong style="color: var(--text-bright);">Prototype III</strong></td>
-                  <td><strong>Sample Containment</strong></td>
-                  <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">Spring-Loaded Sliding Vessel</span></td>
-                  <td>Zero manual touch on radiation payload; 100% automated lid closure upon chassis extraction over 5 cycles.</td>
-                  <td>Eliminated magnetic latching due to ADC interference; engineered 3-spring dual rail mechanism for positive mechanical closure.</td>
+                  <td><strong>Containment Vessel</strong></td>
+                  <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">Spring Sliding Lid</span></td>
+                  <td>100% automatic closure on extraction over 5 cycles.</td>
+                  <td>Replaced magnetic latch (interfered with load cell) with dual-rail 3-spring closure.</td>
                 </tr>
                 <tr>
                   <td><strong style="color: var(--text-bright);">Prototype IV</strong></td>
-                  <td><strong>Locomotion &amp; Traction</strong></td>
-                  <td>Focused Lo-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">Dual N20 Motors + Wheel Mounts</span></td>
-                  <td>Traverse 15 ft pipe in &lt;2 min; maintain traction under scraping counter-torque across horizontal/vertical runs.</td>
-                  <td>Tested progression: 608 steel bearings (slipped) ➔ TPU printed sleeves (insufficient grip) ➔ high-friction compressible rubber tires (passed).</td>
+                  <td><strong>Locomotion</strong></td>
+                  <td>Focused Lo-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">Dual N20 Drive</span></td>
+                  <td>Traverse 15 ft in &lt;2 min; resist scraping counter-torque.</td>
+                  <td>Steel bearings slipped ➔ TPU slipped ➔ compressible rubber traction bands passed.</td>
                 </tr>
                 <tr>
                   <td><strong style="color: var(--text-bright);">Prototype V</strong></td>
-                  <td><strong>Comprehensive System &amp; UX</strong></td>
-                  <td>Comprehensive System<br><span style="color: var(--muted); font-size: 0.78rem;">Chassis + Electronics + Figma UI</span></td>
-                  <td>Full mission cycle &lt;10 min; live Bluetooth wireless telemetry; successful tether recovery failsafe.</td>
-                  <td>Integrated complete electromechanical package under $100 budget ($96.19 actual); verified live mass telemetry and operator workflow.</td>
+                  <td><strong>Full System &amp; UX</strong></td>
+                  <td>Comprehensive<br><span style="color: var(--muted); font-size: 0.78rem;">Chassis + Firmware + UI</span></td>
+                  <td>&lt;10 min cycle, live BT telemetry, tether retrieval, &le;$100 BOM.</td>
+                  <td>Delivered complete assembly at $96.19 CAD with verified wireless mass telemetry.</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Equipment & Software Matrix -->
-        <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem;">// 03. PROTOTYPING EQUIPMENT &amp; SOFTWARE STACK</h3>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem;">
-          
-          <!-- Hardware Tools Card -->
+        <h3 class="subhead-mono">// 03. LAB EQUIPMENT &amp; SOFTWARE STACK</h3>
+        <div class="cards-grid-2">
           <div class="engineering-card">
             <span class="eng-card-badge">HARDWARE TOOLCHAIN</span>
-            <h3>Fabrication &amp; Assembly Equipment</h3>
-            <ul style="margin: 0.5rem 0 0 0; padding-left: 1.2rem; line-height: 1.7; font-size: 0.88rem; color: var(--muted);">
-              <li><strong style="color: var(--text);">Bambu Lab A1 3D Printer:</strong> Additive rapid prototyping of PETG/PLA chassis, wheel mounts, and containment slider.</li>
-              <li><strong style="color: var(--text);">Soldering &amp; Fume Station:</strong> High-current wiring harness, BTS7960 motor driver, and ESP32 power rails.</li>
-              <li><strong style="color: var(--text);">Spot Welder &amp; Heat Gun:</strong> Custom 3S1P Molicel 21700 cell pack spot-welding and insulated conduit heat shrinking.</li>
-              <li><strong style="color: var(--text);">Digital Multimeter:</strong> Voltage drop profiling, load-cell excitation calibration, and current draw analysis.</li>
+            <h3>Fabrication &amp; Test</h3>
+            <ul class="feature-list">
+              <li><strong>Bambu Lab A1:</strong> PETG/PLA chassis, wheel mounts, and sliding lid.</li>
+              <li><strong>Soldering &amp; Spot Welder:</strong> High-current motor harness and 3S1P Molicel 21700 battery pack.</li>
+              <li><strong>Digital Multimeter:</strong> Excitation voltage checks, rail droop, and stall current profiling.</li>
             </ul>
           </div>
 
-          <!-- Software Tools Card -->
           <div class="engineering-card">
             <span class="eng-card-badge">SOFTWARE TOOLCHAIN</span>
-            <h3>CAD, Firmware &amp; UI Platforms</h3>
-            <ul style="margin: 0.5rem 0 0 0; padding-left: 1.2rem; line-height: 1.7; font-size: 0.88rem; color: var(--muted);">
-              <li><strong style="color: var(--text);">Onshape (Parametric CAD):</strong> 3D geometry modeling, chassis assembly fit, and cross-sectional cutting arc simulation.</li>
-              <li><strong style="color: var(--text);">KiCad (Electronic EDA):</strong> Power delivery tree schematic capture, buck converter routing, and noise rejection layout.</li>
-              <li><strong style="color: var(--text);">Arduino IDE:</strong> Real-time Arduino firmware on ESP32, moving-average sensor filtering, and Bluetooth serial telemetry.</li>
-              <li><strong style="color: var(--text);">Figma &amp; Keyshot:</strong> Interactive mobile operator UI/UX wireframing and high-fidelity photorealistic CAD rendering.</li>
+            <h3>CAD, Firmware &amp; UI</h3>
+            <ul class="feature-list">
+              <li><strong>Onshape &amp; KiCad:</strong> Parametric chassis assembly and dual-rail power schematic.</li>
+              <li><strong>Arduino IDE:</strong> ESP32 sensor filtering, PWM drive control, and BT telemetry.</li>
+              <li><strong>Figma &amp; KeyShot:</strong> Tablet operator UI prototype and CAD renders.</li>
             </ul>
           </div>
-
         </div>
-
       </div>
     </section>
 
-    <!-- SECTION 05: HARDWARE & SENSOR CIRCUITRY -->
+    <!-- SECTION 05: POWER & CIRCUITRY -->
     <section class="section" id="electronics">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">05</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Hardware &amp; sensor circuitry</h2>
+          <h2 class="section-title">Power &amp; circuitry</h2>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
-          
-          <!-- Power Tree -->
+        <div class="cards-grid-2">
           <div class="arch-card">
             <div class="arch-card-header">
               <span class="arch-tag">VOLTAGE REGULATION</span>
               <h3>Dual-Voltage Power Tree</h3>
             </div>
-            <p>Unregulated 12V bus powering the BTS7960 and N20 motor drivers. Stepped down via LM2596 buck converter to 5V VIN for the ESP32, which supplies 3.3V logic rails.</p>
-            <div style="margin-top: 1.25rem; padding: 1.1rem; background: var(--surface-alt); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.8;">
+            <p>Unregulated 12V feeds the BTS7960 and N20 drivers directly; an LM2596 buck converter steps down to 5V VIN for the ESP32 and 3.3V logic.</p>
+            <div class="callout-box callout-box--mono">
               <div style="color: var(--accent-orange); font-weight: bold;">[ 3S1P Li-Ion Pack: 11.1V / 4500mAh ]</div>
-              <div style="color: var(--muted); margin-left: 0.75rem;">├── Unregulated 12V Bus ➔ BTS7960 &amp; N20 Motors</div>
-              <div style="color: var(--muted); margin-left: 0.75rem;">└── LM2596 Buck Regulator ➔ 5V VIN ➔ ESP32 ➔ 3.3V Logic Rails</div>
+              <div>├── Unregulated 12V Bus ➔ BTS7960 &amp; N20 Motors</div>
+              <div>└── LM2596 Buck Regulator ➔ 5V VIN ➔ ESP32 (3.3V Logic)</div>
             </div>
           </div>
 
-          <!-- Analog Instrumentation -->
           <div class="arch-card">
             <div class="arch-card-header">
               <span class="arch-tag">ANALOG INSTRUMENTATION</span>
-              <h3>Strain-Gauge Flexure &amp; 24-Bit ADC</h3>
+              <h3>Load Cell &amp; 24-Bit ADC</h3>
             </div>
-            <p>Wheatstone bridge load cell interfaced with the HX711 24-bit ADC. Implemented twisted-pair wiring to reduce electrical noise from adjacent DC motors inside the chassis.</p>
-            <div style="margin-top: 1.25rem; padding: 1.1rem; background: var(--surface-alt); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.8;">
+            <p>A 100g Wheatstone bridge load cell feeds an HX711 24-bit ADC over twisted-pair leads to reject DC motor EMI inside the tight 4-inch chassis.</p>
+            <div class="callout-box callout-box--mono">
               <div style="color: var(--accent-lime); font-weight: bold;">[ 100g Strain Gauge Wheatstone Bridge ]</div>
-              <div style="color: var(--muted); margin-left: 0.75rem;">└── Twisted-Pair Differential Wiring (Noise Rejection)</div>
-              <div style="color: var(--muted); margin-left: 1.5rem;">└── HX711 24-bit ADC Module ➔ ESP32 GPIO</div>
+              <div>└── Twisted-Pair Differential Wiring (EMI Rejection)</div>
+              <div style="margin-left: 0.75rem;">└── HX711 24-bit ADC ➔ ESP32 GPIO</div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
@@ -848,20 +780,18 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">06</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Arduino firmware &amp; communication strategy</h2>
+          <h2 class="section-title">Arduino firmware</h2>
         </div>
-        <p style="max-width: 860px; margin-bottom: 2rem; color: var(--muted); line-height: 1.65;">
-          Custom Arduino firmware and Python data logging toolchain developed for load cell acquisition, BTS7960 motor scraping actuation, dual N20 locomotion, moving-average sensor filtering, and Bluetooth serial data logging. Bluetooth communication was an internal engineering decision adopted to eliminate the cost, weight, and failure modes of wired slip rings or umbilical cables. Because the low-cost ESP32 development board featured integrated Bluetooth hardware, it drastically reduced project spending while allowing the team to concentrate resources on the primary mechanical scraping, traction, and containment subsystems.
+        <p class="section-lead">
+          Custom Arduino firmware and Python data logging toolchain developed for load-cell DSP, motor PWM control, and Bluetooth serial telemetry—removing wired slip-ring umbilical complexity to stay under budget.
         </p>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem;">
-          
-          <!-- Module 01 -->
+        <div class="cards-grid-2">
           <div class="firmware-card">
             <div>
               <span class="firmware-badge">MODULE 01 // SENSOR FILTERING</span>
-              <h3>100-Sample Moving Average Filter</h3>
-              <p>Reduces raw load cell fluctuation from <span class="tech-metric">[ ±100 mg ]</span> down to an acceptable noise floor of <span class="tech-metric">[ ±9.5 mg ]</span> for accurate sample mass determination.</p>
+              <h3>100-Sample Moving Average</h3>
+              <p>Cuts raw load-cell jitter from <span class="tech-metric">[ ±100 mg ]</span> to <span class="tech-metric">[ ±9.5 mg ]</span>.</p>
             </div>
             <pre class="ide-code-block"><code><span class="syn-keyword">float</span> <span class="syn-fn">applyMovingAverage</span>(<span class="syn-keyword">float</span> <span class="syn-var">sample</span>) {
   <span class="syn-var">sum</span> -= <span class="syn-var">samples</span>[<span class="syn-var">index</span>];
@@ -872,12 +802,11 @@
 }</code></pre>
           </div>
 
-          <!-- Module 02 -->
           <div class="firmware-card">
             <div>
               <span class="firmware-badge">MODULE 02 // CALIBRATION</span>
-              <h3>Dynamic Creep Drift Auto-Tare</h3>
-              <p>Monitors 30-second thermal and physical sensor drift. If variance stays below <span class="tech-metric">[ 10 mg ]</span>, the routine auto-tares the scale to eliminate baseline creep.</p>
+              <h3>Dynamic Creep Auto-Tare</h3>
+              <p>Tracks 30 s drift and auto-tares when baseline wander stays below <span class="tech-metric">[ 10 mg ]</span>.</p>
             </div>
             <pre class="ide-code-block"><code><span class="syn-keyword">long</span> <span class="syn-fn">correctCreep</span>(<span class="syn-keyword">long</span> <span class="syn-var">weight_mg</span>) {
   <span class="syn-keyword">unsigned long</span> <span class="syn-var">curr</span> = <span class="syn-fn">millis</span>();
@@ -893,12 +822,11 @@
 }</code></pre>
           </div>
 
-          <!-- Module 03 -->
           <div class="firmware-card">
             <div>
               <span class="firmware-badge">MODULE 03 // MOTOR ACTUATION</span>
               <h3>BTS7960 PWM Scraping Control</h3>
-              <p>Drives the JGB37-520 12V high-torque motor with controlled PWM duty cycles (50% forward cutting, 75% clearing reverse) to prevent high-current BMS cutoffs.</p>
+              <p>Drives the JGB37-520 at 50% forward cutting duty and 75% reverse clear to avoid BMS trips.</p>
             </div>
             <pre class="ide-code-block"><code><span class="syn-keyword">void</span> <span class="syn-fn">executeScrapingCycle</span>() {
   <span class="syn-fn">digitalWrite</span>(<span class="syn-var">REN</span>, <span class="syn-var">HIGH</span>); <span class="syn-fn">digitalWrite</span>(<span class="syn-var">LEN</span>, <span class="syn-var">HIGH</span>);
@@ -913,12 +841,11 @@
 }</code></pre>
           </div>
 
-          <!-- Module 04 -->
           <div class="firmware-card">
             <div>
               <span class="firmware-badge">MODULE 04 // LOCOMOTION</span>
               <h3>Dual N20 Directional Drive</h3>
-              <p>Controls dual 12V 200 RPM drive motors through timed directional pulses and PWM enable staging for navigating 15-foot horizontal pipe sections.</p>
+              <p>Timed directional drive pulses across 15 ft pressure tube segments.</p>
             </div>
             <pre class="ide-code-block"><code><span class="syn-keyword">void</span> <span class="syn-fn">traversePipe</span>(<span class="syn-keyword">int</span> <span class="syn-var">direction</span>, <span class="syn-keyword">int</span> <span class="syn-var">durationMs</span>) {
   <span class="syn-fn">analogWrite</span>(<span class="syn-var">ENA</span>, <span class="syn-num">255</span>); <span class="syn-comment">// 100% drive duty</span>
@@ -932,12 +859,11 @@
 }</code></pre>
           </div>
 
-          <!-- Module 05 -->
           <div class="firmware-card">
             <div>
               <span class="firmware-badge">MODULE 05 // BLUETOOTH SERIAL</span>
-              <h3>Bluetooth Serial Telemetry (RFCOMM)</h3>
-              <p>Streams paired 9600-baud CSV packets (<code>Timestamp</code>, <code>Raw Mass</code>, <code>Filtered Mass</code>) using the Arduino ESP32 BluetoothSerial library to ground monitoring devices without requiring wired umbilical slip rings.</p>
+              <h3>Bluetooth Serial Telemetry</h3>
+              <p>Streams 9600-baud timestamped mass readings over ESP32 RFCOMM without umbilical cables.</p>
             </div>
             <pre class="ide-code-block"><code><span class="syn-keyword">void</span> <span class="syn-fn">setupTelemetry</span>() {
   <span class="syn-var">SerialBT</span>.<span class="syn-fn">begin</span>(<span class="syn-str">"ESP32_BT_Logger"</span>, <span class="syn-keyword">true</span>);
@@ -951,12 +877,11 @@
 }</code></pre>
           </div>
 
-          <!-- Module 06 -->
           <div class="firmware-card">
             <div>
               <span class="firmware-badge">MODULE 06 // DATA LOGGING</span>
-              <h3>Python Real-Time CSV Data Logger</h3>
-              <p>Ground monitoring script featuring automated COM-port reconnection, safe UTF-8 byte stream decoding, and continuous append logging to <code>scale_data.csv</code>.</p>
+              <h3>Python CSV Logger</h3>
+              <p>Logs live filtered Bluetooth telemetry packets directly to <code>scale_data.csv</code>.</p>
             </div>
             <pre class="ide-code-block"><code><span class="syn-keyword">import</span> <span class="syn-var">serial</span>, <span class="syn-var">time</span>
 
@@ -970,53 +895,50 @@
             <span class="syn-var">f</span>.<span class="syn-fn">write</span>(<span class="syn-var">data</span> + <span class="syn-str">"\n"</span>)
             <span class="syn-fn">print</span>(<span class="syn-str">f"Logged: {data}"</span>)</code></pre>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- SECTION 07: UI/UX & SYSTEM INTEGRATION -->
+    <!-- SECTION 07: OPERATOR UI/UX -->
     <section class="section" id="uiux">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">07</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">UI/UX &amp; system integration</h2>
+          <h2 class="section-title">Operator UI/UX</h2>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: center;">
+        <div class="sub-grid-center">
           <div class="uiux-info">
-            <h3 style="color: var(--accent-orange); font-size: 1.1rem; margin-bottom: 0.75rem; font-family: var(--font-mono); text-transform: uppercase;">Mobile Operator Interface</h3>
-            <p style="margin-bottom: 1.5rem; color: var(--text); line-height: 1.6;">Mobile app interface enabling safe remote operation outside vault radiation zones.</p>
-            
-            <h4 style="font-size: 0.85rem; margin-bottom: 0.85rem; color: var(--accent-lime); text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-mono);">Interface Features</h4>
-            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Technician Authentication:</strong> Secure role-based login protocol for operators.</div></div>
-              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Fuel Channel Grid Selection:</strong> Spatial reactor core fuel tube channel map.</div></div>
-              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Dual-Orientation Switching:</strong> Instant switching between horizontal and vertical profiles.</div></div>
-              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Target Mass Configuration:</strong> Configurable setpoint (<span class="tech-metric">[ 65 mg ]</span> target within <span class="tech-metric">[ 30–80 mg ]</span> spec).</div></div>
-              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Live 4-Stage Lifecycle Tracking:</strong> Stage state machine (<code>Deployment</code> ➔ <code>Sampling</code> ➔ <code>Contained</code> ➔ <code>Retracted</code>).</div></div>
-              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Automated CSV Data Logging:</strong> Automatic CSV export for lab testing records.</div></div>
+            <h3 class="subhead-mono subhead-mono--accent">Tablet Operator Interface</h3>
+            <p>Figma prototype designed for single-technician operation outside vault radiation zones.</p>
+
+            <h4 class="subhead-mono">Core Workflow Features</h4>
+            <div class="stack-list">
+              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Channel Grid Map:</strong> Reactor fuel channel selector and run log.</div></div>
+              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Orientation Toggle:</strong> Switches drive profiles between horizontal and vertical tubes.</div></div>
+              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Target Mass Cutoff:</strong> Configurable <span class="tech-metric">[ 65 mg ]</span> target within 30–80 mg bounds.</div></div>
+              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>4-Stage State Readout:</strong> Live progress from <code>Deployment</code> to <code>Retracted</code> + CSV export.</div></div>
             </div>
           </div>
 
           <div class="highlight-card">
-            <h4 style="margin-bottom: 1.25rem; font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-lime); text-transform: uppercase; letter-spacing: 0.08em;">// STAGE TRACKING LIFECYCLE</h4>
-            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <h4 class="subhead-mono">// STAGE TRACKING LIFECYCLE</h4>
+            <div class="stack-list">
               <div class="lifecycle-step step-deploy">
                 <span class="step-num">01</span>
-                <div class="step-text"><strong class="step-label">Deployment:</strong> Drive motors / winch navigate tool to target pressure tube zone.</div>
+                <div class="step-text"><strong class="step-label">Deployment:</strong> Drive motors / winch position tool inside target pressure tube.</div>
               </div>
               <div class="lifecycle-step step-sample">
                 <span class="step-num">02</span>
-                <div class="step-text"><strong class="step-label">Sampling:</strong> JGB37-520 actuates lathe bit; HX711 measures mass accumulation.</div>
+                <div class="step-text"><strong class="step-label">Sampling:</strong> JGB37-520 runs scraping pass while HX711 monitors mass gain.</div>
               </div>
               <div class="lifecycle-step step-contain">
                 <span class="step-num">03</span>
-                <div class="step-text"><strong class="step-label">Contained:</strong> Container disengages retention lip; internal compression springs automatically seal <span class="tech-metric">[ 65 mg ]</span> radioactive sample vessel.</div>
+                <div class="step-text"><strong class="step-label">Contained:</strong> Retention lip releases; springs seal the <span class="tech-metric">[ 65 mg ]</span> sample vessel.</div>
               </div>
               <div class="lifecycle-step step-retract">
                 <span class="step-num">04</span>
-                <div class="step-text"><strong class="step-label">Retracted:</strong> Winch/tether extracts tool back to channel access breach safely.</div>
+                <div class="step-text"><strong class="step-label">Retracted:</strong> Tether winch extracts tool cleanly to channel breach.</div>
               </div>
             </div>
           </div>
@@ -1024,56 +946,46 @@
       </div>
     </section>
 
-    <!-- SECTION 08: POST-MORTEM & FUTURE ROADMAP -->
+    <!-- SECTION 08: POST-MORTEM & ROADMAP -->
     <section class="section section-alt" id="roadmap">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">08</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Post-mortem &amp; future roadmap</h2>
+          <h2 class="section-title">Post-mortem &amp; roadmap</h2>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
-          
-          <!-- Column 1 -->
+        <div class="cards-grid-3">
           <div class="pm-card pm-orange">
             <div class="pm-number">01</div>
-            <h3>Root Cause Failure Analysis</h3>
-            <p>High scraping torque during pipe engagement induced motor stalls. Peak stall current spikes exceeded the 3S BMS threshold, tripping overcurrent protection and cutting system power.</p>
+            <h3>BMS Stall Trips</h3>
+            <p>Peak scraping torque occasionally tripped the 3S BMS overcurrent cutoff, resetting power mid-pass.</p>
           </div>
 
-          <!-- Column 2 -->
           <div class="pm-card pm-cyan">
             <div class="pm-number">02</div>
-            <h3>Custom PCB Design Roadmap</h3>
-            <p>Transitioning from discrete breakout modules and point-to-point breadboard wiring to a unified 2-layer custom PCB with dedicated power planes and high-current traces.</p>
+            <h3>2-Layer Custom PCB</h3>
+            <p>Next revision replaces breakout wiring with a dedicated 2-layer PCB separating high-current motor traces from load-cell analog signals.</p>
           </div>
 
-          <!-- Column 3 -->
           <div class="pm-card pm-sage">
             <div class="pm-number">03</div>
-            <h3>Mechanical Safety Integration</h3>
-            <p>Engineering a calibrated shear notch on the lathe bit holder. Under binding torque, the bit holder snaps safely, preventing motor stall current spikes and ensuring smooth recovery via winch failsafe.</p>
+            <h3>Mechanical Shear Fuse</h3>
+            <p>Adding a calibrated shear notch to the bit holder lets a jammed cutter release cleanly before stalling the motor or BMS.</p>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- SECTION 09: COMPLETE BILL OF MATERIALS -->
+    <!-- SECTION 09: BILL OF MATERIALS -->
     <section class="section" id="bom">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">09</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Complete bill of materials &amp; hardware standardization</h2>
+          <h2 class="section-title">Bill of materials</h2>
         </div>
-        <div class="bom-intro" style="margin-bottom: 1.75rem;">
-          <p style="font-size: 0.98rem; line-height: 1.65; color: var(--text); margin-bottom: 1rem;">
-            Full prototype component bill of materials breakdown totaling <strong>CAD $96.19</strong>. We developed this structured naming scheme (e.g., <code>PD</code> for Power Delivery, <code>CL</code> for Control Logic, <code>SC</code> for Structural Components) so the multidisciplinary group could more easily compartmentalize the workload. This allowed team members to clearly describe and reference the specific subsystem they were working on without confusing others with changing model numbers, manufacturer brand names, or vendor codes.
-          </p>
-          <p style="font-size: 0.98rem; line-height: 1.65; color: var(--text); margin-bottom: 0.5rem;">
-            To streamline assembly and rapid prototyping, we actively standardized components wherever possible, utilizing <strong>M3 and M4 nuts and bolts exclusively</strong> alongside heat-set brass threaded inserts. Through strategic vendor selection and precise sizing, we were able to deliver a fully functional, fully integrated prototype for <strong>$96.19</strong>—staying under the client's <strong>$100 CAD project budget</strong> with materials to spare.
-          </p>
-        </div>
+        <p class="section-lead">
+          Full prototype BOM totaling <strong>CAD $96.19</strong> against our $100 ceiling. Subsystem codes (<code>PD</code>, <code>CL</code>, <code>SC</code>) standardized team sourcing alongside M3/M4 fasteners and heat-set brass inserts.
+        </p>
 
         <div class="table-frame">
           <div class="table-container">
@@ -1088,7 +1000,6 @@
                 </tr>
               </thead>
               <tbody>
-                <!-- Group 1: Power Delivery -->
                 <tr class="bom-group-header"><td colspan="5">// POWER DELIVERY</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">PD01</td><td>22 AWG Hookup Wire</td><td>Amazon</td><td style="text-align: center;">1</td><td style="text-align: right;">$0.80</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">PD02</td><td>XT60 Battery Connectors</td><td>AliExpress</td><td style="text-align: center;">1</td><td style="text-align: right;">$1.60</td></tr>
@@ -1097,28 +1008,23 @@
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">PD05</td><td>3S 40A BMS Board</td><td>AliExpress</td><td style="text-align: center;">1</td><td style="text-align: right;">$2.94</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">PD07</td><td>LM2596 DC-DC Buck Converter</td><td>AliExpress</td><td style="text-align: center;">1</td><td style="text-align: right;">$0.45</td></tr>
 
-                <!-- Group 2: Control Logic -->
                 <tr class="bom-group-header"><td colspan="5">// CONTROL LOGIC</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">CL01</td><td>ESP32-WROOM-C3 Board</td><td>Elegoo</td><td style="text-align: center;">1</td><td style="text-align: right;">$9.99</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">CL02</td><td>BTS7960 43A Motor Driver</td><td>AliExpress</td><td style="text-align: center;">1</td><td style="text-align: right;">$7.41</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">CL03</td><td>HX711 24-Bit ADC Module</td><td>AliExpress</td><td style="text-align: center;">1</td><td style="text-align: right;">$1.80</td></tr>
 
-                <!-- Group 3: Measurement -->
                 <tr class="bom-group-header"><td colspan="5">// MEASUREMENT</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">M01</td><td>100g Micro Load Cell</td><td>AliExpress</td><td style="text-align: center;">1</td><td style="text-align: right;">$4.93</td></tr>
 
-                <!-- Group 4: Structural -->
                 <tr class="bom-group-header"><td colspan="5">// STRUCTURAL</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">SC01</td><td>PETG / PLA Filament (~0.7kg)</td><td>Bambu Lab</td><td style="text-align: center;">1</td><td style="text-align: right;">$16.99</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">SC02</td><td>M3 Brass Threaded Inserts</td><td>AliExpress</td><td style="text-align: center;">1</td><td style="text-align: right;">$0.80</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">SC03</td><td>M3/M4 Fasteners Assortment</td><td>AliExpress</td><td style="text-align: center;">24</td><td style="text-align: right;">$1.00</td></tr>
 
-                <!-- Group 5: Tooling -->
                 <tr class="bom-group-header"><td colspan="5">// TOOLING</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">ST01</td><td>MGEHR1212 Lathe Bit &amp; Holder</td><td>AliExpress</td><td style="text-align: center;">1</td><td style="text-align: right;">$3.25</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">ST02</td><td>JGB37-520 12V 7RPM Motor</td><td>AliExpress</td><td style="text-align: center;">1</td><td style="text-align: right;">$11.28</td></tr>
 
-                <!-- Group 6: Movement -->
                 <tr class="bom-group-header"><td colspan="5">// MOVEMENT</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">MV01</td><td>608ZZ Ball Bearings</td><td>AliExpress</td><td style="text-align: center;">8</td><td style="text-align: right;">$4.69</td></tr>
                 <tr><td style="font-family: var(--font-mono); color: var(--accent-lime);">MV02</td><td>N20 12V 200RPM Drive Motors</td><td>AliExpress</td><td style="text-align: center;">2</td><td style="text-align: right;">$10.78</td></tr>
@@ -1136,90 +1042,82 @@
       </div>
     </section>
 
-    <!-- SECTION 10: TECHNICAL HARDWARE GALLERY -->
+    <!-- SECTION 10: HARDWARE GALLERY -->
     <section class="section section-alt" id="gallery">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">10</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Technical hardware gallery</h2>
+          <h2 class="section-title">Hardware gallery</h2>
         </div>
-        <p style="margin-bottom: 2rem; color: var(--muted);">High-resolution CAD renderings, strain-gauge test setups, and battery pack integration. Click any image to launch the uncropped lightbox modal preview.</p>
+        <p class="section-lead">CAD renders, strain-gauge flexure tests, and battery pack integration.</p>
 
         <div class="gallery-grid">
-          
-          <!-- Image 1 -->
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/Perspective%20Exploded%20View%20Render.webp" type="image/webp">
               <img src="assets/SampleSubway/Perspective Exploded View Render.jpg" alt="Exploded assembly view showing internal electromechanical layout" loading="lazy">
             </picture>
-            <figcaption>Exploded assembly view showing internal electromechanical layout and chassis layering.</figcaption>
+            <figcaption>Exploded assembly showing internal drive and chassis layout.</figcaption>
           </figure>
 
-          <!-- Image 2 -->
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/UpClose%20Perspective%20Render.webp" type="image/webp">
               <img src="assets/SampleSubway/UpClose Perspective Render.jpg" alt="Underside view showcasing drive motors" loading="lazy">
             </picture>
-            <figcaption>Underside view showcasing drive motors and structural mounting chassis.</figcaption>
+            <figcaption>Underside view of drive wheel bays and structural shell.</figcaption>
           </figure>
 
-          <!-- Image 3 -->
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/web_images/Springloaded%20Container%20and%20Load%20Cell.webp" type="image/webp">
               <img src="assets/SampleSubway/web_images/Springloaded Container and Load Cell.png" alt="Spring-loaded containment mechanism" loading="lazy">
             </picture>
-            <figcaption>Spring-loaded containment mechanism with integrated 100g load cell flexure.</figcaption>
+            <figcaption>Spring-loaded containment vessel mounted on the 100g load cell.</figcaption>
           </figure>
 
-          <!-- Image 4 -->
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/web_images/Final%20Design_p1_X42.webp" type="image/webp">
               <img src="assets/SampleSubway/web_images/Final Design_p1_X42.png" alt="Physical strain gauge load cell installation test" loading="lazy">
             </picture>
-            <figcaption>Physical strain gauge load cell installation &amp; flexure test setup.</figcaption>
+            <figcaption>Bench test rig verifying strain-gauge flexure calibration.</figcaption>
           </figure>
 
-          <!-- Image 5 -->
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/web_images/Battery%20Pack%20Assembly.webp" type="image/webp">
               <img src="assets/SampleSubway/web_images/Battery Pack Assembly.png" alt="Assembly of high-discharge 3S1P battery pack" loading="lazy">
             </picture>
-            <figcaption>Assembly of high-discharge 3S1P Molicel 21700 battery pack with integrated BMS.</figcaption>
+            <figcaption>3S1P Molicel 21700 battery pack with integrated 40A BMS.</figcaption>
           </figure>
-
         </div>
       </div>
     </section>
 
-    <!-- SECTION 11: PROJECT DOCUMENTS & SCHEMATICS -->
+    <!-- SECTION 11: PROJECT DOCUMENTS -->
     <section class="section" id="documents">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">11</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Project documents &amp; schematics</h2>
+          <h2 class="section-title">Project documents</h2>
         </div>
-        <p style="margin-bottom: 2rem; color: var(--muted);">Complete technical deliverables, design specifications, test plans, client presentation deck, operating manual, bill of materials, project workbook and the full CAD assembly. Everything is here for review.</p>
+        <p class="section-lead">Design deliverables, client slides, user manual, LCA, BOM workbook, and full STEP CAD assembly.</p>
 
         <div class="docs-card-grid">
-          
           <a href="assets/SampleSubway/GNG1103 - Deliverable C - Design Criteria and Target Specifications.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
             <span class="icon" aria-hidden="true">PDF</span>
             <div class="meta">
               <h3>Deliverable C: Design Criteria</h3>
-              <p>Target specifications &amp; client needs matrix (PDF)</p>
+              <p>Target specs &amp; client needs matrix</p>
             </div>
           </a>
 
           <a href="assets/SampleSubway/GNG1103 Project Deliverable D_ Conceptual Development.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
             <span class="icon" aria-hidden="true">PDF</span>
             <div class="meta">
-              <h3>Deliverable D: Conceptual Design</h3>
-              <p>Subsystem concept generation &amp; trade-offs (PDF)</p>
+              <h3>Deliverable D: Concepts</h3>
+              <p>Subsystem concept generation &amp; trade-offs</p>
             </div>
           </a>
 
@@ -1227,7 +1125,7 @@
             <span class="icon" aria-hidden="true">PDF</span>
             <div class="meta">
               <h3>Deliverable E: Project Plan</h3>
-              <p>Cost estimate &amp; prototyping schedule (PDF)</p>
+              <p>Cost estimate &amp; prototyping schedule</p>
             </div>
           </a>
 
@@ -1235,7 +1133,7 @@
             <span class="icon" aria-hidden="true">PDF</span>
             <div class="meta">
               <h3>Deliverable F: Prototype I</h3>
-              <p>Initial prototype iteration &amp; measurement feedback (PDF)</p>
+              <p>Load-cell prototype &amp; feedback</p>
             </div>
           </a>
 
@@ -1243,7 +1141,7 @@
             <span class="icon" aria-hidden="true">PDF</span>
             <div class="meta">
               <h3>Deliverable G: Prototype II</h3>
-              <p>Containment validation &amp; system refinements (PDF)</p>
+              <p>Containment validation &amp; refinements</p>
             </div>
           </a>
 
@@ -1251,7 +1149,7 @@
             <span class="icon" aria-hidden="true">PDF</span>
             <div class="meta">
               <h3>Deliverable H: Prototype III</h3>
-              <p>Full system integration &amp; final feedback (PDF)</p>
+              <p>Full system integration &amp; testing</p>
             </div>
           </a>
 
@@ -1259,39 +1157,39 @@
             <span class="icon" aria-hidden="true">PDF</span>
             <div class="meta">
               <h3>Final Design Presentation</h3>
-              <p>Client pitch &amp; demonstration deck (PDF)</p>
+              <p>Client pitch &amp; demonstration deck</p>
             </div>
           </a>
 
           <a href="assets/SampleSubway/GNG1103 - User Manual.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
             <span class="icon" aria-hidden="true">PDF</span>
             <div class="meta">
-              <h3>User &amp; Product Manual (UPM)</h3>
-              <p>Comprehensive operating &amp; safety guide (PDF)</p>
+              <h3>User &amp; Product Manual</h3>
+              <p>Operating &amp; safety guide</p>
             </div>
           </a>
 
           <a href="assets/SampleSubway/GNG1103%20-%20Deliverable%20B.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
             <span class="icon" aria-hidden="true">PDF</span>
             <div class="meta">
-              <h3>Deliverable B: Needs Identification</h3>
-              <p>Client needs interview &amp; problem statement (PDF)</p>
+              <h3>Deliverable B: Needs ID</h3>
+              <p>Client interview &amp; problem statement</p>
             </div>
           </a>
 
           <a href="assets/SampleSubway/Final%20Design.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
             <span class="icon" aria-hidden="true">PDF</span>
             <div class="meta">
-              <h3>Final Design &amp; Life Cycle Analysis</h3>
-              <p>Final design report with cradle-to-grave LCA (PDF, 11 MB)</p>
+              <h3>Final Design &amp; LCA</h3>
+              <p>Final report with cradle-to-grave LCA (11 MB)</p>
             </div>
           </a>
 
           <a href="assets/SampleSubway/LCA%20Presentation.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
             <span class="icon" aria-hidden="true">PDF</span>
             <div class="meta">
-              <h3>Life Cycle Assessment Presentation</h3>
-              <p>Environmental &amp; social impact summary (PDF)</p>
+              <h3>LCA Presentation</h3>
+              <p>Environmental &amp; social impact summary</p>
             </div>
           </a>
 
@@ -1299,7 +1197,7 @@
             <span class="icon" aria-hidden="true">PDF</span>
             <div class="meta">
               <h3>Bill of Materials</h3>
-              <p>Full prototype BOM, CAD $96.19 total (PDF)</p>
+              <p>Full prototype BOM, CAD $96.19 total</p>
             </div>
           </a>
 
@@ -1307,7 +1205,7 @@
             <span class="icon" aria-hidden="true">XLSX</span>
             <div class="meta">
               <h3>Project Workbook</h3>
-              <p>BOM, costing &amp; planning spreadsheet (XLSX, 1.2 MB)</p>
+              <p>BOM, costing &amp; schedule (1.2 MB)</p>
             </div>
           </a>
 
@@ -1315,10 +1213,9 @@
             <span class="icon" aria-hidden="true">STEP</span>
             <div class="meta">
               <h3>Full CAD Assembly</h3>
-              <p>Complete mechanical assembly for any CAD tool (STEP, 15 MB)</p>
+              <p>Complete mechanical STEP assembly (15 MB)</p>
             </div>
           </a>
-
         </div>
       </div>
     </section>

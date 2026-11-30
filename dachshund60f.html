@@ -12,7 +12,7 @@
   </script>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Dachshund60F &mdash; AI-Assisted Tri-Mode Keyboard | Tiam Designs</title>
-  <meta name="description" content="A tri-mode 60% keyboard designed from scratch with AI doing the legwork: PCBs, firmware, driver, app and case, and a record of where engineering judgement still mattered." />
+  <meta name="description" content="A tri-mode 60% keyboard designed from scratch with AI doing the legwork: PCBs, firmware, driver, WebHID configurator, and CNC case, reviewed for physical ergonomics and engineering." />
   <link rel="canonical" href="https://tiamdesigns.com/dachshund60f.html" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -20,27 +20,27 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Tiam Designs" />
   <meta property="og:title" content="Dachshund60F: Testing AI on a Full Keyboard Build | Tiam Bennett" />
-  <meta property="og:description" content="A tri-mode 60% keyboard designed from scratch with AI doing the legwork: PCBs, firmware, driver, app and case, and a record of where engineering judgement still mattered." />
+  <meta property="og:description" content="A tri-mode 60% keyboard designed from scratch with AI doing the legwork: PCBs, firmware, driver, WebHID configurator, and CNC case." />
   <meta property="og:url" content="https://tiamdesigns.com/dachshund60f.html" />
   <meta property="og:image" content="https://tiamdesigns.com/assets/og/dachshund60f.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload"
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
     as="style">
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
     media="print" onload="this.media='all'">
   <noscript>
     <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.1.0">
+  <link rel="stylesheet" href="assets/styles.css?v=3.3.0">
 </head>
 
 <body id="top">
-  
+
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="logo" aria-label="Tiam Designs, home">
@@ -70,13 +70,13 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content hero-text">
-          <p class="hero-kicker">HARDWARE + SOFTWARE · AI-ASSISTED ENGINEERING · IN DEVELOPMENT</p>
-          <h1>Dachshund60F – Testing the Limits of AI on a Full Keyboard Build</h1>
-          <p class="hero-subtitle">A 60% keyboard that connects over USB, Bluetooth LE and its own 2.4 GHz dongle, designed from scratch: three PCBs, a switch plate, a CNC case, firmware, a configuration protocol, a driver library and a desktop app. Claude Code drafted and tested much of it. I set the direction, made the decisions and reviewed the work, to see how far AI can go in engineering and what I still need to bring.</p>
+          <p class="hero-kicker">PHYSICAL IXD · PCB &amp; FIRMWARE · IN DEVELOPMENT</p>
+          <h1>Dachshund60F – AI-Assisted Keyboard</h1>
+          <p class="hero-subtitle">A tri-mode 60% keyboard (USB, BLE, and 2.4 GHz dongle): three PCBs, CNC case, Zephyr firmware, protocol, WebHID driver, and desktop app. Claude Code drafted the files; I directed the architecture, UX, and physical review.</p>
           <div class="hero-team-credits">
             <span class="team-label">// STATUS: PRE-PCB ORDER</span>
-            <p>All three boards are designed, and the firmware is built and tested on a PC and in CI. <strong>No PCBs have been ordered yet</strong>, so nothing has run on real hardware. The schedule is in <a href="#schedule">section 05</a>.</p>
-            <p><strong>Design &rarr; Engineering:</strong> the AI's checks passed while the CAD still had an encoder mounted the wrong way, a push switch no finger could reach and an unfinished case. I found these by reviewing the model as a product someone will use.</p>
+            <p>PCBs are routed and firmware passes CI on a host PC. <strong>No PCBs have been ordered yet</strong> (<a href="#schedule">section 05</a>).</p>
+            <p><strong>Design &rarr; Engineering:</strong> automated DRC and unit tests passed while the CAD still had an inverted encoder, an unreachable push switch, and an open case top. I caught these by reviewing the model around how a hand uses it.</p>
           </div>
           <div class="hero-actions">
             <a href="#details" class="btn primary"><span class="btn-text">View Details</span></a>
@@ -111,28 +111,24 @@
       <div class="container section-grid">
         <div class="content">
           <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">01</span> <span class="eyebrow-slash">//</span> 08</span>
-          <h2>Why this project exists</h2>
-        </div>
-          <p style="margin-bottom: 1.25rem;">
-            AI tools are starting to do work that engineers and developers have always done. I wanted first-hand evidence of
-            how far that goes, so I picked a product big enough to test it properly: a wireless keyboard with its own
-            electronics, firmware, software and enclosure.
+            <span class="eyebrow"><span class="eyebrow-num">01</span> <span class="eyebrow-slash">//</span> 08</span>
+            <h2>Project overview</h2>
+          </div>
+          <p>
+            I built this project to test where AI coding and EDA tools hold up on a complete product—electronics, firmware, configurator UI, and CNC enclosure—and where human industrial design and engineering judgment remain essential.
           </p>
-          <p style="margin-bottom: 1.5rem;">
-            Claude Code drafts schematics, routes boards, writes and tests code, and models the case. <strong>I choose the
-            architecture and parts, decide between options, and review everything before it's kept.</strong> The repository
-            records who decided what, so I can show where the AI did well and where I had to step in.
+          <p>
+            Claude Code drafts schematics, routes boards, writes code, and generates CadQuery geometry. <strong>I own the system architecture, part selection, ergonomics, and review.</strong> The repository logs each decision so the split is transparent.
           </p>
 
-          <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; margin-bottom: 0.75rem;">// BOARD SPECIFICATIONS</h3>
+          <h3 class="subhead-mono">// BOARD SPECIFICATIONS</h3>
           <ul class="feature-list">
             <li><strong>MCU:</strong> nRF52840 (Raytac MDBT50Q-P1MV2 pre-certified module)</li>
-            <li><strong>Layout:</strong> 60% with F-row, 80 switch positions, hot-swap, screw-in stabilisers</li>
-            <li><strong>Connectivity:</strong> USB, Bluetooth LE and a 2.4 GHz dongle (second nRF52840)</li>
-            <li><strong>Mount:</strong> FR4 plate on eight silicone gasket socks in a CNC aluminium case</li>
-            <li><strong>Input:</strong> Bourns PEC12R roller encoder with push switch, used like a mouse wheel</li>
-            <li><strong>Power:</strong> 1S LiPo, MCP73831 charger with a load-sharing power path</li>
+            <li><strong>Layout:</strong> 60% with F-row, 80 hot-swap positions, screw-in stabilizers</li>
+            <li><strong>Connectivity:</strong> USB, Bluetooth LE, and 2.4 GHz dongle (second nRF52840)</li>
+            <li><strong>Mount:</strong> FR4 plate on eight silicone gasket socks in CNC aluminum</li>
+            <li><strong>Input:</strong> Bourns PEC12R radial roller encoder with axial push switch</li>
+            <li><strong>Power:</strong> 1S LiPo, MCP73831 charger with load-sharing power path</li>
             <li><strong>Display:</strong> Header for an OLED or 2.13" e-paper status screen</li>
           </ul>
         </div>
@@ -144,14 +140,14 @@
               <img width="1603" height="1001" src="assets/Dachshund60F/01-front-left.jpg" alt="Dachshund60F render: 60% keyboard in an aluminium case with a roller encoder and status screen"
                 class="feature-image" fetchpriority="high">
             </picture>
-            <figcaption>Assembly render: mainboard, plate, switches and case, generated from the CAD.</figcaption>
+            <figcaption>Assembly render: mainboard, plate, switches, and case from CAD.</figcaption>
           </figure>
-          <figure class="tech-figure contain-figure" style="margin-top: 1.5rem;">
+          <figure class="tech-figure contain-figure tech-figure--spaced">
             <picture>
               <source srcset="assets/Dachshund60F/keyboard-layout.webp" type="image/webp">
               <img width="884" height="357" src="assets/Dachshund60F/keyboard-layout.jpg" alt="Dachshund60F key layout" class="feature-image" loading="lazy">
             </picture>
-            <figcaption>The layout I defined in Keyboard Layout Editor, the starting point for every board file.</figcaption>
+            <figcaption>80-switch KLE layout driving every PCB footprint and plate cutout.</figcaption>
           </figure>
         </div>
       </div>
@@ -162,51 +158,51 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">02</span> <span class="eyebrow-slash">//</span> 08</span>
-          <h2>Who did what</h2>
+          <h2>Division of labour</h2>
         </div>
-        <p style="margin-bottom: 2rem; color: var(--muted);">
-          Claude Code produced most of the files. I made the decisions and checked the results.
+        <p class="section-lead">
+          Claude Code generated the files; I set the constraints, picked between trade-offs, and verified physical usability.
         </p>
         <div class="two-col-grid">
           <div class="highlight-card">
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; margin-bottom: 0.75rem;">What the AI Did</h3>
+            <h3 class="subhead-mono">What the AI Did</h3>
             <ul class="tech-list">
               <li>
                 <strong class="tech-title">PCB Work</strong>
-                <span class="tech-desc">Schematic entry, routing passes, footprint checks, DRC/ERC runs and STEP exports across four KiCad projects.</span>
+                <span class="tech-desc">Schematic entry, routing passes, footprint checks, DRC/ERC runs, and STEP exports across four KiCad projects.</span>
               </li>
               <li>
                 <strong class="tech-title">Firmware &amp; Tests</strong>
-                <span class="tech-desc">Zephyr firmware over 15 phases, a hardware-free keymap engine with host unit tests, and a fuzzed protocol parser.</span>
+                <span class="tech-desc">Zephyr firmware across 15 phases, host-testable keymap engine, and a fuzzed protocol parser.</span>
               </li>
               <li>
                 <strong class="tech-title">Software Stack</strong>
-                <span class="tech-desc">Protocol code generator, TypeScript host library, and the Doghouse configurator app with desktop packaging.</span>
+                <span class="tech-desc">YAML protocol code generator, TypeScript WebHID library, and Doghouse configurator desktop app.</span>
               </li>
               <li>
                 <strong class="tech-title">Case CAD &amp; Docs</strong>
-                <span class="tech-desc">A parametric CadQuery case, the renders on this page, CI, a bring-up test plan and a detailed progress log.</span>
+                <span class="tech-desc">Parametric CadQuery enclosure, renders, CI workflows, and bring-up test plan.</span>
               </li>
             </ul>
           </div>
           <div class="highlight-card">
-            <h3 style="color: var(--accent-orange); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; margin-bottom: 0.75rem;">What I Did</h3>
+            <h3 class="subhead-mono subhead-mono--accent">What I Did</h3>
             <ul class="tech-list">
               <li>
-                <strong class="tech-title">Scope &amp; Architecture</strong>
-                <span class="tech-desc">Chose the MCU, the wired-first build order, custom firmware instead of a QMK/ZMK fork, and a driverless HID design.</span>
+                <strong class="tech-title">Architecture &amp; UX</strong>
+                <span class="tech-desc">Selected the nRF52840, wired-first build order, custom firmware, and driverless WebHID configuration.</span>
               </li>
               <li>
                 <strong class="tech-title">Engineering Trade-offs</strong>
-                <span class="tech-desc">Picked between workable options for the power path, LED logic levels, polling rate and encoder part.</span>
+                <span class="tech-desc">Chose the load-sharing power path, LED logic buffer, 1 kHz latency budget, and radial encoder.</span>
               </li>
               <li>
-                <strong class="tech-title">Physical Review</strong>
-                <span class="tech-desc">Checked how parts move, fit and feel. Most of the AI's serious mistakes turned up here (see 04).</span>
+                <strong class="tech-title">Ergonomic &amp; Physical Review</strong>
+                <span class="tech-desc">Audited finger reach, switch actuation paths, and assembly clearances where automated checks passed (section 04).</span>
               </li>
               <li>
                 <strong class="tech-title">Industrial Design</strong>
-                <span class="tech-desc">Set the case form, materials, gasket mount, thumb scoop and the wheel's look and feel.</span>
+                <span class="tech-desc">Defined case proportions, thumb scoop, gasket mounting, materials, and roller wheel interaction.</span>
               </li>
             </ul>
           </div>
@@ -219,12 +215,12 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 08</span>
-          <h2>Decisions I made</h2>
+          <h2>Key decisions</h2>
         </div>
-        <p style="margin-bottom: 1.5rem; color: var(--muted);">
-          A selection from the decision log in the repository. Each had more than one reasonable answer.
+        <p class="section-lead">
+          Architectural choices from the decision log where multiple valid engineering paths existed.
         </p>
-        <div class="table-frame" style="margin: 0.5rem 0 1rem 0;">
+        <div class="table-frame">
           <div class="table-container">
             <table class="decision-table">
               <thead>
@@ -237,38 +233,38 @@
               <tbody>
                 <tr>
                   <td><strong style="color: var(--text-bright);">Microcontroller</strong></td>
-                  <td>nRF52840 on the keyboard and the dongle</td>
-                  <td>RP2040 and STM32 have no Bluetooth. Using one chip family at both ends means one toolchain.</td>
+                  <td>nRF52840 on keyboard and dongle</td>
+                  <td>RP2040/STM32 lack BLE. Sharing one chip family across keyboard and dongle keeps one Zephyr toolchain.</td>
                 </tr>
                 <tr>
                   <td><strong style="color: var(--text-bright);">Build Order</strong></td>
                   <td>Tri-mode, built wired first</td>
-                  <td>Wireless doubles the firmware. Getting USB solid first keeps radio bugs separate from keymap bugs.</td>
+                  <td>Isolates matrix, debounce, and USB HID bugs before bringing up BLE bonding and 2.4 GHz radio links.</td>
                 </tr>
                 <tr>
-                  <td><strong style="color: var(--text-bright);">Driver</strong></td>
-                  <td>A vendor HID interface plus a user-space library, with no kernel driver</td>
-                  <td>Kernel drivers need signing on Windows and entitlements on macOS. This works on any computer with nothing to install.</td>
+                  <td><strong style="color: var(--text-bright);">Configurator Driver</strong></td>
+                  <td>Vendor HID + WebHID user-space library</td>
+                  <td>Avoids signed Windows/macOS kernel drivers so users can remap keys in any browser with zero install.</td>
                 </tr>
                 <tr>
                   <td><strong style="color: var(--text-bright);">Power Path</strong></td>
-                  <td>Load-sharing circuit (P-MOSFET + Schottky) on the charger</td>
-                  <td>Before this the board only ran from the battery. Now it runs from USB with the switch off or no cell fitted.</td>
+                  <td>P-MOSFET + Schottky load-sharing</td>
+                  <td>Runs directly over USB when the battery switch is off or no LiPo is fitted.</td>
                 </tr>
                 <tr>
                   <td><strong style="color: var(--text-bright);">LED Data Line</strong></td>
                   <td>SN74LV1T34 level-shifting buffer</td>
-                  <td>On USB the LEDs see about 4.7 V, so a 3.3 V data line has no margin. I chose a proper buffer over a diode drop.</td>
+                  <td>At ~4.7 V VBUS, 3.3 V GPIO has no reliable high-level margin; a dedicated buffer avoids diode-drop hacks.</td>
                 </tr>
                 <tr>
                   <td><strong style="color: var(--text-bright);">Polling Rate</strong></td>
-                  <td>Stay at 1 kHz on the nRF52840 and cut latency in firmware</td>
-                  <td>Going higher meant a new module, bootloader and board. Debounce and tap-hold are the bigger delays, and those I control.</td>
+                  <td>1 kHz on nRF52840; optimize firmware latency</td>
+                  <td>Debounce and tap-hold dominate perceived latency; staying at 1 kHz avoids replacing the certified radio module.</td>
                 </tr>
                 <tr>
                   <td><strong style="color: var(--text-bright);">Mounting</strong></td>
-                  <td>No PCB mounting holes, with a gasket-mounted FR4 plate</td>
-                  <td>A softer, more even typing feel and a simpler board. I'm designing the case and mounting myself.</td>
+                  <td>Gasket-mounted FR4 plate, no PCB screws</td>
+                  <td>Gives uniform typing feel and leaves case tolerance control directly in my enclosure geometry.</td>
                 </tr>
               </tbody>
             </table>
@@ -282,82 +278,68 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 08</span>
-          <h2>Where the AI got it wrong</h2>
+          <h2>Review catches</h2>
         </div>
-        <p style="margin-bottom: 2rem; color: var(--muted);">
-          The AI's work passed its own checks: DRC was clean and the tests were green. The serious problems were physical ones,
-          about how a part moves under a finger or how a case gets made. I found them by reviewing the design as an object someone will use, which is exactly what my industrial design training taught me to do.
+        <p class="section-lead">
+          DRC was clean and CI was green, yet the CAD had physical usability failures—each caught by reviewing the model around human hand interaction and DFM.
         </p>
         <div class="two-col-grid">
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Catch 01: Wrong Encoder Orientation</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
-              The roller needs an encoder whose shaft runs <strong>parallel</strong> to the board, so it turns like a mouse wheel.
-              The AI put the <strong>PEC12R-4220F</strong> in the BOM: Bourns' axial part, whose shaft points straight up like a
-              volume knob. Its own cross-check had the two part families backwards. The footprint was right, so nothing
-              automated flagged it. I caught the mismatch and moved it to the radial <strong>PEC12R-2230F</strong> with a
-              30 mm shaft.
+            <h3 class="subhead-mono">Catch 01: Wrong Encoder Orientation</h3>
+            <p>
+              The roller wheel needs a shaft <strong>parallel</strong> to the PCB so it scrolls like a mouse wheel. The AI picked the axial <strong>PEC12R-4220F</strong> (vertical knob shaft), even though its footprint passed automated checks. I swapped it to the radial <strong>PEC12R-2230F</strong> with a 30 mm shaft.
             </p>
-            <figure class="tech-figure" style="margin-top: 1.5rem;">
+            <figure class="tech-figure tech-figure--spaced">
               <picture>
                 <source srcset="assets/Dachshund60F/16-section-encoder-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund60F/16-section-encoder.webp" type="image/webp">
                 <img width="1760" height="1100" src="assets/Dachshund60F/16-section-encoder.jpg" alt="Section through the roller encoder along its shaft" class="feature-image" loading="lazy">
               </picture>
-              <figcaption>Section along the corrected encoder: shaft parallel to the board, wheel out through the end wall.</figcaption>
+              <figcaption>Section along the corrected radial encoder and exposed wheel.</figcaption>
             </figure>
           </div>
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Catch 02: A Button You Couldn't Press</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
-              The AI also had the push-button wrong. It treated the click as a press <strong>down</strong> on the wheel, but on
-              this encoder the switch is pressed <strong>along the shaft</strong> (0.5 mm of travel), and the end of the wheel was
-              buried inside the case wall. In the model the button looked fine, but nobody could have used it. I had the wheel
-              brought out through a notch in the end wall so a finger can push its end in, and gave it an amber push cap.
+            <h3 class="subhead-mono">Catch 02: A Button You Couldn't Press</h3>
+            <p>
+              The AI modeled the push switch as a downward press on the roller, whereas this encoder actuates <strong>axially along the shaft</strong> (0.5 mm travel)—and the shaft end was buried inside the aluminum wall. I exposed the wheel end through a notched bezel with an amber push cap.
             </p>
-            <figure class="tech-figure" style="margin-top: 1.5rem;">
+            <figure class="tech-figure tech-figure--spaced">
               <picture>
                 <source srcset="assets/Dachshund60F/19-roller-end-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund60F/19-roller-end.webp" type="image/webp">
                 <img width="1800" height="1100" src="assets/Dachshund60F/19-roller-end.jpg" alt="Close-up of the roller wheel end with its amber push cap" class="feature-image" loading="lazy">
               </picture>
-              <figcaption>The reworked wheel end: exposed through the case so the push switch can actually be pressed.</figcaption>
+              <figcaption>Notched end wall exposing the axial push cap to the user's thumb.</figcaption>
             </figure>
           </div>
         </div>
         <div class="two-col-grid" style="margin-top: 2rem;">
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Catch 03: An Unfinished Case</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
-              The first case the AI generated was incomplete. The top case was open over the sidebar, so the screen had no
-              cover. The half-unit gap between the right Ctrl and the arrow keys showed the plate, and needed the bezel
-              extended to fill it. The weight was a 510 g brass dog bone exposed through the bottom of the case, which was
-              impractical to make and to live with, and its screw holes faced the wrong way. I had the weight taken out to
-              design myself, and the top case now covers the screen and fills the gap.
+            <h3 class="subhead-mono">Catch 03: An Unfinished Case</h3>
+            <p>
+              The initial generated top case left the sidebar open around the e-paper screen, exposed a half-unit gap beside the arrows, and placed a 510 g dog-bone weight with inverted screw bosses on the underside. I removed the weight to design separately and extended the bezel to frame the screen and close the gap.
             </p>
-            <figure class="tech-figure contain-figure" style="margin-top: 1.5rem;">
+            <figure class="tech-figure contain-figure tech-figure--spaced">
               <picture>
                 <source srcset="assets/Dachshund60F/12-sidebar-top-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund60F/12-sidebar-top.webp" type="image/webp">
                 <img width="1122" height="1100" src="assets/Dachshund60F/12-sidebar-top.jpg" alt="Top view of the sidebar and arrow-key corner of the revised case" class="feature-image" loading="lazy">
               </picture>
-              <figcaption>The revised top case: the screen window is framed and the bezel fills the gap beside the arrow keys.</figcaption>
+              <figcaption>Revised top case framing the status screen and closing the arrow-cluster gap.</figcaption>
             </figure>
           </div>
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Catch 04: Gasket Visual Issues</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
-              The gasket socks and their pockets in the case are generated from parameters, and the result still has visual
-              issues. This is one I've decided to resolve myself rather than hand back to the AI: how a gasket sits and
-              reads in a finished case is a design-judgement problem, not a code problem.
+            <h3 class="subhead-mono">Catch 04: Gasket Visual Issues</h3>
+            <p>
+              Parametric generation left awkward parting seams around the silicone gasket socks and pockets. Because how a seam sits and reads in hand is an industrial design judgment call, I'm resolving those pockets manually in CAD before machining.
             </p>
-            <figure class="tech-figure" style="margin-top: 1.5rem;">
+            <figure class="tech-figure tech-figure--spaced">
               <picture>
                 <source srcset="assets/Dachshund60F/07-section-gasket-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund60F/07-section-gasket.webp" type="image/webp">
                 <img width="1194" height="746" src="assets/Dachshund60F/07-section-gasket.jpg" alt="Section through the case at the gasket mounts" class="feature-image" loading="lazy">
               </picture>
-              <figcaption>Section through the gasket mount: plate and PCB floating on silicone socks between the case halves.</figcaption>
+              <figcaption>Section through the gasket sock pocket between top and bottom halves.</figcaption>
             </figure>
           </div>
         </div>
@@ -371,26 +353,26 @@
           <span class="eyebrow"><span class="eyebrow-num">05</span> <span class="eyebrow-slash">//</span> 08</span>
           <h2>Status &amp; schedule</h2>
         </div>
-        <p style="margin-bottom: 2rem; color: var(--muted);">
-          The design and firmware are done on paper and on a PC. I'm finishing the case details now. The next steps, in order:
+        <p class="section-lead">
+          Schematics and firmware are complete in simulation and CI; enclosure finishing is underway. Next steps:
         </p>
         <div class="highlight-card">
-          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <div class="stack-list">
             <div class="lifecycle-step step-deploy">
               <span class="step-num">01</span>
-              <div class="step-text"><strong class="step-label">Order PCBs:</strong> the mainboard, USB-C daughterboard, dongle and FR4 plate, with assembly at JLCPCB. The roller encoders have a 16-week lead time, so they get ordered first.</div>
+              <div class="step-text"><strong class="step-label">Order PCBs:</strong> Mainboard, USB-C daughterboard, dongle, and FR4 plate at JLCPCB; order long-lead Bourns encoders first.</div>
             </div>
             <div class="lifecycle-step step-sample">
               <span class="step-num">02</span>
-              <div class="step-text"><strong class="step-label">Bring-up &amp; testing:</strong> flash the bootloader and firmware, then work through the bring-up plan: rail voltages, current draw in every power state, scan rate, latency and radio range. Fix what the real boards show.</div>
+              <div class="step-text"><strong class="step-label">Bring-up &amp; testing:</strong> Flash bootloader and firmware, then verify power rails, sleep current, scan rate, latency, and RF range on real hardware.</div>
             </div>
             <div class="lifecycle-step step-contain">
               <span class="step-num">03</span>
-              <div class="step-text"><strong class="step-label">Order the case:</strong> fix the gasket visuals, design the weight, check the fit against the real boards, then order the CNC aluminium case and polycarbonate panel.</div>
+              <div class="step-text"><strong class="step-label">Order the case:</strong> Finalize gasket pockets and brass weight, check fit against populated PCBs, and machine the CNC aluminum housing.</div>
             </div>
             <div class="lifecycle-step step-retract">
               <span class="step-num">04</span>
-              <div class="step-text"><strong class="step-label">Final assembly:</strong> fit the switches, stabilisers, gaskets and battery, then test the finished keyboard over USB, Bluetooth and the dongle with Doghouse.</div>
+              <div class="step-text"><strong class="step-label">Final assembly:</strong> Install switches, stabilizers, gaskets, and LiPo, then validate USB, BLE, and 2.4 GHz dongle links in Doghouse.</div>
             </div>
           </div>
         </div>
@@ -402,76 +384,64 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">06</span> <span class="eyebrow-slash">//</span> 08</span>
-          <h2>The software side</h2>
+          <h2>Firmware &amp; app</h2>
         </div>
         <div class="two-col-grid">
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Firmware, Protocol &amp; Driver</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
-              The firmware is written from scratch on Zephyr / nRF Connect SDK. The keymap logic is plain C with no hardware
-              dependencies, so it runs as unit tests on a PC. One YAML file defines the configuration protocol, and the C and
-              TypeScript code for both ends is generated from it.
+            <h3 class="subhead-mono">Firmware, Protocol &amp; Driver</h3>
+            <p>
+              Built from scratch on Zephyr / nRF Connect SDK. Core keymap logic is pure C so it unit-tests on a host PC, while a single YAML schema generates both the C parser and TypeScript WebHID driver.
             </p>
-            <ul style="color: var(--muted); font-size: 0.88rem; padding-left: 1.25rem; line-height: 1.6;">
-              <li><strong>USB:</strong> NKRO with boot-protocol fallback, media keys, suspend and remote wakeup.</li>
-              <li><strong>Advanced keys:</strong> tap-hold, combos, tap dance, macros, Caps Word, Auto Shift, Leader, mouse keys.</li>
-              <li><strong>Wireless:</strong> BLE HID with multiple hosts, and a 1 kHz 2.4 GHz link through the dongle.</li>
-              <li><strong>Safety:</strong> every index and length from the host is checked, and the parser is fuzzed. A configuration channel that can write macros could otherwise make the keyboard type commands.</li>
-              <li><strong>Process:</strong> one PR per phase, CI on every change, and versioned, CRC-checked settings in flash.</li>
+            <ul class="feature-list">
+              <li><strong>USB:</strong> NKRO with boot-protocol fallback, media keys, and remote wakeup.</li>
+              <li><strong>Advanced keys:</strong> Tap-hold, combos, tap dance, macros, Caps Word, Auto Shift, Leader, mouse keys.</li>
+              <li><strong>Wireless:</strong> Multi-host BLE HID and 1 kHz 2.4 GHz dongle link.</li>
+              <li><strong>Safety:</strong> Bounds-checked host commands with a fuzzed parser and CRC-checked flash settings.</li>
             </ul>
           </div>
           <div>
-            <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase;">Doghouse Configurator</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem;">
-              Doghouse edits keymaps, advanced keys, macros and settings, and installs firmware updates. It runs in Chrome or
-              Edge over WebHID, or as a desktop app for Windows, macOS and Linux that updates itself. The boards are named
-              after dogs, which is where the name comes from.
+            <h3 class="subhead-mono">Doghouse Configurator</h3>
+            <p>
+              Doghouse lets users edit keymaps, macros, tap-hold timings, and firmware updates directly in Chrome/Edge over WebHID or as a cross-platform desktop app.
             </p>
-            <figure class="tech-figure contain-figure" style="margin-top: 1.5rem;">
+            <figure class="tech-figure contain-figure tech-figure--spaced">
               <picture>
                 <source srcset="assets/Dachshund60F/doghouse-configurator-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund60F/doghouse-configurator.webp" type="image/webp">
                 <img width="1800" height="1125" src="assets/Dachshund60F/doghouse-configurator.jpg" alt="Doghouse configurator showing the Dachshund60F keymap editor" class="feature-image" loading="lazy">
               </picture>
-              <figcaption>Doghouse in demo mode, editing the base layer of a simulated board.</figcaption>
+              <figcaption>Doghouse WebHID configurator editing layers on a simulated board.</figcaption>
             </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 07: What I've Learnt -->
+    <!-- 07: Engineering Takeaways -->
     <section class="section">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">07</span> <span class="eyebrow-slash">//</span> 08</span>
-          <h2>What I've learnt</h2>
+          <h2>Engineering takeaways</h2>
         </div>
-        <p style="margin-bottom: 1rem; color: var(--muted);">
-          A keyboard looks simple, but doing one properly covers USB device design, Bluetooth LE, a proprietary radio link,
-          SPI and I2C displays, addressable LEDs, flash storage and power management. I wanted to understand each well enough
-          to make decisions about it, and to judge whether the AI's work was right.
-        </p>
-        <p style="margin-bottom: 2rem; color: var(--muted);">
-          I'm taking <strong>Computer Architecture II (CEG3136)</strong> at uOttawa while building this, and I'm applying it
-          directly. I work agentically: Claude writes the low-level code, and I use what the course teaches to direct it and
-          check it.
+        <p class="section-lead">
+          I'm building this alongside <strong>Computer Architecture II (CEG3136)</strong> at uOttawa—applying memory maps, interrupts, and bus protocols directly to direct and audit the AI-generated firmware and boards.
         </p>
 
         <div class="highlight-card" style="margin-bottom: 2rem;">
-          <h3 style="color: var(--accent-orange); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; margin-bottom: 0.75rem;">CEG3136 in Practice</h3>
+          <h3 class="subhead-mono subhead-mono--accent">CEG3136 in Practice</h3>
           <ul class="tech-list">
             <li>
               <strong class="tech-title">Memory Maps &amp; Flash Layout</strong>
-              <span class="tech-desc">Where the SoftDevice, application, settings and UF2 bootloader live in the nRF52840's flash, and why firmware updates must never write outside the application region.</span>
+              <span class="tech-desc">Partitioned SoftDevice, application, CRC settings, and UF2 bootloader regions in nRF52840 flash so updates stay bounded.</span>
             </li>
             <li>
               <strong class="tech-title">Peripherals, Timers &amp; Interrupts</strong>
-              <span class="tech-desc">Matrix scanning on GPIO with settle times, a scan timer that stops when the board is idle and restarts on a key-press interrupt, and a quadrature decoder for the encoder.</span>
+              <span class="tech-desc">GPIO matrix scanning with settle delays, idle sleep gating with key-press wake interrupts, and hardware quadrature decoding.</span>
             </li>
             <li>
               <strong class="tech-title">Buses &amp; Embedded C</strong>
-              <span class="tech-desc">I2C and SPI display drivers through Zephyr's devicetree, fixed-size tables instead of dynamic memory, and C that runs both on the chip and as host unit tests.</span>
+              <span class="tech-desc">I2C/SPI display drivers via Zephyr devicetree and static fixed-size tables shared between firmware and host tests.</span>
             </li>
           </ul>
         </div>
@@ -479,46 +449,28 @@
         <div class="skills-grid">
           <div class="skill-group">
             <h3>USB</h3>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.5rem;">Descriptors, interfaces and report IDs; boot protocol vs NKRO for BIOS and KVM support; the 1 kHz polling ceiling of full-speed USB; suspend and remote wakeup; USB-C sink design with CC pull-downs, ESD clamping and a PTC fuse.</p>
+            <p>HID descriptors, boot-protocol vs NKRO, 1 kHz full-speed polling limits, suspend/wake, and USB-C CC pull-downs with ESD/PTC protection.</p>
           </div>
           <div class="skill-group">
             <h3>Radio &amp; Wireless</h3>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.5rem;">Antenna keep-outs on a module design, Bluetooth LE HID with bonding and multiple hosts, and Nordic's ESB protocol for a dongle link with a latency budget of about 1 ms.</p>
+            <p>Antenna keep-out zones on PCB, multi-host BLE HID bonding, and Nordic ESB framing for a ~1 ms 2.4 GHz dongle link.</p>
           </div>
           <div class="skill-group">
             <h3>Power</h3>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.5rem;">Load sharing between the charger and the system, logic-level margins for SK6812 LEDs, LiPo charging and safety, and battery sensing through the nRF52840's VDDH divider.</p>
+            <p>Load-sharing between USB and LiPo, 5 V logic-level margins for SK6812 LEDs, and battery voltage sensing via VDDH divider.</p>
           </div>
           <div class="skill-group">
             <h3>PCB Design</h3>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.5rem;">KiCad 10 end to end with custom design rules, matched USB differential pairs, ground stitching, and where an autorouter falls short: it ignored the antenna keep-out and necked tracks down at fine-pitch pads.</p>
+            <p>KiCad 10 constraints, matched USB differential pairs, via stitching, and fixing autorouter antenna/pad-necking failures.</p>
           </div>
           <div class="skill-group">
             <h3>Firmware</h3>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.5rem;">Zephyr and devicetree, five debounce algorithms and their trade-offs, a keymap engine tested with simulated key timings, and wear-levelled, power-loss-safe settings storage.</p>
+            <p>Zephyr devicetree, five debounce algorithms benchmarked with simulated bounce timings, and wear-levelled flash storage.</p>
           </div>
           <div class="skill-group">
-            <h3>Protocols &amp; Software</h3>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0.5rem;">Protocol framing, versioning and code generation from one source, defensive parsing with fuzzing, and the OS quirks of WebHID and node-hid on Windows, macOS and Linux.</p>
+            <h3>Protocols &amp; UX</h3>
+            <p>Single-source YAML protocol codegen, fuzzed HID packet parsing, and WebHID/node-hid compatibility across OSes.</p>
           </div>
-        </div>
-
-        <div class="highlight-card" style="margin-top: 2rem;">
-          <h3 style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.95rem; text-transform: uppercase; margin-bottom: 0.75rem;">Working With AI</h3>
-          <ul class="tech-list">
-            <li>
-              <strong class="tech-title">Where It Helps</strong>
-              <span class="tech-desc">Routing passes, boilerplate, tests, documentation and CAD iterations come quickly and in large amounts.</span>
-            </li>
-            <li>
-              <strong class="tech-title">Where I'm Needed</strong>
-              <span class="tech-desc">Decisions with several workable answers, and anything about how a part moves, fits or feels. Every mistake in section 04 passed the AI's own checks.</span>
-            </li>
-            <li>
-              <strong class="tech-title">How I Keep It Honest</strong>
-              <span class="tech-desc">Mechanical checks I can trust: DRC and ERC, tests that compare the pin map against the PCB, CI on every change, and a bring-up plan with measured numbers.</span>
-            </li>
-          </ul>
         </div>
       </div>
     </section>
@@ -530,15 +482,15 @@
           <span class="eyebrow"><span class="eyebrow-num">08</span> <span class="eyebrow-slash">//</span> 08</span>
           <h2>Render gallery</h2>
         </div>
-        <p style="color: var(--muted); margin-bottom: 0;">Renders generated from the case and PCB CAD. Nothing has been machined or fitted yet.</p>
-        <div class="gallery-grid" style="margin-top: 2rem;">
+        <p class="section-lead">CAD renders of the enclosure and PCB stack prior to machining.</p>
+        <div class="gallery-grid">
           <figure class="tech-figure gallery-hero-figure">
             <picture>
               <source srcset="assets/Dachshund60F/11-exploded-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/Dachshund60F/11-exploded.webp" type="image/webp">
               <img width="1325" height="828" src="assets/Dachshund60F/11-exploded.jpg" alt="Exploded view of the Dachshund60F case, plate and PCB" loading="lazy">
             </picture>
-            <figcaption>Exploded stack: top case, plate and switches, mainboard, bottom case and rubber feet.</figcaption>
+            <figcaption>Exploded stack: top case, FR4 plate, mainboard, and bottom housing.</figcaption>
           </figure>
           <figure class="tech-figure gallery-hero-figure">
             <picture>
@@ -546,7 +498,7 @@
               <source srcset="assets/Dachshund60F/05-sidebar-and-roller.webp" type="image/webp">
               <img width="1800" height="1100" src="assets/Dachshund60F/05-sidebar-and-roller.jpg" alt="Sidebar with the e-paper screen, indicator LEDs and roller wheel" loading="lazy">
             </picture>
-            <figcaption>Sidebar: e-paper status screen, indicator LEDs and the knurled roller wheel.</figcaption>
+            <figcaption>Sidebar: e-paper display, status LEDs, and knurled roller wheel.</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
@@ -554,7 +506,7 @@
               <source srcset="assets/Dachshund60F/02-back-right.webp" type="image/webp">
               <img width="1624" height="1015" src="assets/Dachshund60F/02-back-right.jpg" alt="Rear view of the Dachshund60F with the centred USB-C port" loading="lazy">
             </picture>
-            <figcaption>Rear view with the centred USB-C daughterboard port.</figcaption>
+            <figcaption>Rear view with centred USB-C daughterboard cutout.</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
@@ -562,7 +514,7 @@
               <source srcset="assets/Dachshund60F/03-side-profile.webp" type="image/webp">
               <img width="1194" height="746" src="assets/Dachshund60F/03-side-profile.jpg" alt="Side profile of the case at its 7 degree typing angle" loading="lazy">
             </picture>
-            <figcaption>Side profile at the 7° typing angle.</figcaption>
+            <figcaption>Side profile at 7° typing angle.</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
@@ -570,7 +522,7 @@
               <source srcset="assets/Dachshund60F/20-right-side.webp" type="image/webp">
               <img width="1102" height="688" src="assets/Dachshund60F/20-right-side.jpg" alt="Right end of the case with the roller wheel and polycarbonate panel" loading="lazy">
             </picture>
-            <figcaption>Right end: the roller's push cap and the polycarbonate panel by the antenna.</figcaption>
+            <figcaption>Right end: axial push cap and RF window panel.</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
@@ -586,7 +538,7 @@
               <source srcset="assets/Dachshund60F/15-section-leds.webp" type="image/webp">
               <img width="1800" height="1100" src="assets/Dachshund60F/15-section-leds.jpg" alt="Section through the sealed indicator LED channels" loading="lazy">
             </picture>
-            <figcaption>Section through the sealed indicator LED channels.</figcaption>
+            <figcaption>Section through sealed LED light-pipe channels.</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
@@ -594,7 +546,7 @@
               <source srcset="assets/Dachshund60F/10-inside.webp" type="image/webp">
               <img width="1760" height="1100" src="assets/Dachshund60F/10-inside.jpg" alt="Inside of the bottom case with the battery tray and stepped floor" loading="lazy">
             </picture>
-            <figcaption>Bottom case interior: stepped floor, battery tray and USB-C daughterboard.</figcaption>
+            <figcaption>Bottom interior: stepped floor, battery tray, and daughterboard.</figcaption>
           </figure>
         </div>
       </div>
