@@ -19,7 +19,8 @@
   --ink-strong: #090a0d;
   --muted: #4e5564;
   --muted-alt: #5f6676;
-  --cream: #f6efe4;
+  --cream: #f6efe4; /* logo only */
+  --frost: #e6eaf0; /* cool white: dark-theme ink and frames */
   --charcoal: #12161f;
   --sage: #4d7030;
   --sage-hover: #3d5926;
@@ -34,7 +35,7 @@
   --focus: var(--sage);
   /* Text on a solid ink/charcoal block (header labels, image captions) */
   --on-ink: #ffffff;
-  --on-terracotta: #f6efe4;
+  --on-terracotta: #ffffff;
   --header-face: rgba(255, 255, 255, 0.96);
   --scrollbar: #9aa3b2;
   --overlay: rgba(18, 22, 31, 0.86);
@@ -129,7 +130,7 @@
     --bg-subtle: #171c27;
     --surface: #1e2430;
     --surface-alt: #262d3b;
-    --ink: #f6efe4;
+    --ink: #e6eaf0;
     --ink-strong: #ffffff;
     --muted: #9aa3b2;
     --muted-alt: #a7afbd;
@@ -140,9 +141,9 @@
     --terracotta: #e58a5e;
     --crimson: #ef7a72;
     --cyan: #5fb3c4;
-    --border: rgba(246, 239, 228, 0.16);
-    --border-subtle: rgba(246, 239, 228, 0.08);
-    --border-bold: #f6efe4;
+    --border: rgba(230, 234, 240, 0.16);
+    --border-subtle: rgba(230, 234, 240, 0.08);
+    --border-bold: #e6eaf0;
     --on-ink: #12161f;
     --on-terracotta: #12161f;
     --header-face: rgba(30, 36, 48, 0.96);
@@ -166,7 +167,7 @@
   --bg-subtle: #171c27;
   --surface: #1e2430;
   --surface-alt: #262d3b;
-  --ink: #f6efe4;
+  --ink: #e6eaf0;
   --ink-strong: #ffffff;
   --muted: #9aa3b2;
   --muted-alt: #a7afbd;
@@ -177,9 +178,9 @@
   --terracotta: #e58a5e;
   --crimson: #ef7a72;
   --cyan: #5fb3c4;
-  --border: rgba(246, 239, 228, 0.16);
-  --border-subtle: rgba(246, 239, 228, 0.08);
-  --border-bold: #f6efe4;
+  --border: rgba(230, 234, 240, 0.16);
+  --border-subtle: rgba(230, 234, 240, 0.08);
+  --border-bold: #e6eaf0;
   --on-ink: #12161f;
   --on-terracotta: #12161f;
   --header-face: rgba(30, 36, 48, 0.96);
@@ -194,6 +195,51 @@
   --shadow-color: #05070a;
   --card-shadow: none;
   --card-shadow-hover: none;
+}
+
+/* ==========================================================================
+   Cursor and text selection
+   A charcoal arrow with a white edge reads on both themes; links and
+   buttons switch to a terracotta arrow (the logo's slash colour).
+   Only for mouse and trackpad; touch keeps the system behaviour.
+   ========================================================================== */
+:root {
+  --cursor-default: auto;
+  --cursor-link: pointer;
+}
+
+@media (pointer: fine) {
+  :root {
+    --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 2.5 L4 20 L8.6 15.9 L11.7 22.4 L14.9 21 L11.9 14.6 L18 14.6 Z' fill='%2312161f' stroke='%23ffffff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto;
+    --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 2.5 L4 20 L8.6 15.9 L11.7 22.4 L14.9 21 L11.9 14.6 L18 14.6 Z' fill='none' stroke='%23ffffff' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cpath d='M4 2.5 L4 20 L8.6 15.9 L11.7 22.4 L14.9 21 L11.9 14.6 L18 14.6 Z' fill='%23e58a5e' stroke='%2312161f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, pointer;
+  }
+
+  html {
+    cursor: var(--cursor-default);
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  label[for],
+  select,
+  [role="button"] {
+    cursor: var(--cursor-link);
+  }
+
+  :where(p, li, h1, h2, h3, h4, h5, h6, blockquote, figcaption, td, th, dd, dt, pre, code) {
+    cursor: text;
+  }
+
+  :where(p, li, h1, h2, h3, h4, h5, h6, blockquote, figcaption, td, th, dd, dt) :where(a[href], button) {
+    cursor: var(--cursor-link);
+  }
+}
+
+::selection {
+  background: var(--terracotta);
+  color: var(--on-terracotta);
+  text-shadow: none;
 }
 
 /* Reset & Box Sizing */
@@ -569,7 +615,7 @@ code, pre, .font-mono {
   border: none;
   background: transparent;
   color: var(--ink);
-  cursor: pointer;
+  cursor: var(--cursor-link);
   clip-path: var(--chamfer-sm);
   transition: background-color var(--transition), color var(--transition);
 }
@@ -687,7 +733,7 @@ code, pre, .font-mono {
   width: 44px;
   height: 44px;
   padding: 0;
-  cursor: pointer;
+  cursor: var(--cursor-link);
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -1116,7 +1162,7 @@ code, pre, .font-mono {
   line-height: 1;
   text-transform: uppercase;
   appearance: none;
-  cursor: pointer;
+  cursor: var(--cursor-link);
   text-decoration: none;
   position: relative;
   isolation: isolate;
@@ -1200,97 +1246,6 @@ code, pre, .font-mono {
   width: 100%;
 }
 
-/* ==========================================================================
-   3D Model Interactive HUD Viewport (ZZZ & 2XKO Tactical Container)
-   ========================================================================== */
-.hero-3d-visual {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 520px;
-  height: 440px;
-  min-height: 400px;
-  background: transparent;
-  filter: var(--card-shadow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto;
-}
-
-.hero-3d-visual::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-card);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.hero-3d-visual::after {
-  content: '[ 3D // INTERACTIVE VIEWPORT ]';
-  position: absolute;
-  top: 0.85rem;
-  left: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--on-ink);
-  background: var(--border-bold);
-  padding: 0.25rem 0.6rem;
-  clip-path: var(--chamfer-sm);
-  z-index: 12;
-  pointer-events: none;
-}
-
-#3d-container {
-  position: absolute;
-  inset: var(--border-width);
-  width: calc(100% - 4px);
-  height: calc(100% - 4px);
-  background: radial-gradient(circle at center, var(--surface) 0%, var(--surface-alt) 100%);
-  clip-path: var(--chamfer-card-inner);
-  overflow: hidden;
-  z-index: 2;
-}
-
-#3d-container canvas {
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
-}
-
-.model-loader-overlay {
-  position: absolute;
-  inset: 0;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
-  color: var(--text);
-  transition: opacity 0.4s ease;
-}
-
-.model-loader-overlay.hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Static render shown while the 3D model loads (and if it fails to) */
-.model-loader-poster {
-  inset: var(--border-width);
-  clip-path: var(--chamfer-card-inner);
-  background:
-    url("SampleSubway/Hero%20Shot%20Render.webp") center 40% / 88% auto no-repeat,
-    var(--surface);
-  justify-content: flex-end;
-  padding-bottom: 4.5rem;
-}
-
 /* Project page hero: photo above the spec card */
 .hero-visual-stack {
   flex-direction: column;
@@ -1337,76 +1292,6 @@ code, pre, .font-mono {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-/* Toggle 3D & Reset Camera Buttons */
-.toggle-3d-btn {
-  position: absolute;
-  isolation: isolate;
-  bottom: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 15;
-  background: transparent;
-  color: var(--text);
-  padding: 0.5rem 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  white-space: nowrap;
-  border: none;
-  filter: var(--card-shadow);
-  transition: color var(--transition-fast), transform var(--transition-fast), filter var(--transition-fast);
-}
-
-.toggle-3d-btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-sm);
-  z-index: -2;
-  pointer-events: none;
-  transition: background-color var(--transition-fast);
-}
-
-.toggle-3d-btn::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  background: var(--surface);
-  clip-path: var(--chamfer-sm-inner);
-  z-index: -1;
-  pointer-events: none;
-  transition: background-color var(--transition-fast);
-}
-
-.toggle-3d-btn > * {
-  position: relative;
-  z-index: 1;
-}
-
-.toggle-3d-btn:hover,
-.toggle-3d-btn.active {
-  color: var(--on-sage);
-}
-
-.toggle-3d-btn:hover::after,
-.toggle-3d-btn.active::after,
-.toggle-3d-btn:hover::before,
-.toggle-3d-btn.active::before {
-  background: var(--accent-lime);
-}
-
-.toggle-3d-btn.active .touch-icon,
-.toggle-3d-btn:hover .touch-icon {
-  stroke: var(--text-dark);
 }
 
 /* Sections & Grid Layouts */
@@ -1487,7 +1372,7 @@ code, pre, .font-mono {
    a surface face and a hard offset shadow. The frame and face are pseudo
    elements so the element itself can carry the shadow as a drop-shadow
    (a clip-path would cut a box-shadow). Dark mode drops the shadow and the
-   cream frame carries the edge. */
+   frost frame carries the edge. */
 .highlight-card,
 .skill-group,
 .coursework-card,
@@ -1671,7 +1556,7 @@ code, pre, .font-mono {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   line-height: 1.55;
-  color: var(--cream);
+  color: var(--frost);
   filter: var(--card-shadow);
   overflow-x: hidden;
   white-space: pre-wrap;
@@ -1720,7 +1605,7 @@ code, pre, .font-mono {
 }
 
 .syn-var {
-  color: #f6efe4; /* cream */
+  color: #e6eaf0; /* frost */
 }
 
 .syn-num {
@@ -2975,7 +2860,7 @@ figure img,
   object-fit: cover;
   border: none;
   display: block;
-  cursor: pointer;
+  cursor: var(--cursor-link);
   clip-path: var(--chamfer-sm-inner);
   box-sizing: border-box;
   position: relative;
@@ -3355,7 +3240,7 @@ figcaption,
   background: var(--border-bold);
   border: none;
   color: var(--text-bright);
-  cursor: pointer;
+  cursor: var(--cursor-link);
   padding: 1.5px;
   width: 44px;
   height: 44px;
@@ -3661,11 +3546,6 @@ figcaption,
     width: 100%;
   }
 
-  .hero-3d-visual {
-    height: 360px;
-    min-height: 320px;
-  }
-
   .projects-grid,
   .coursework-grid {
     grid-template-columns: 1fr;
@@ -3704,11 +3584,6 @@ figcaption,
   }
 }
 
-/* Project pages with a hero photo: start the copy at the top, beside the photo */
-.hero-grid:has(.hero-visual-stack) {
-  align-items: start;
-  margin-top: 0;
-}
 
 /* Reusable project-page mono subheadings, chamfered callout boxes, and video embeds */
 .subhead-mono {
@@ -3913,7 +3788,7 @@ figcaption,
   font-family: var(--font-mono);
   font-size: 1.45rem;
   line-height: 1;
-  cursor: pointer;
+  cursor: var(--cursor-link);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4176,5 +4051,565 @@ figure img[tabindex="0"]:focus-visible {
   .project-pager-card--next {
     text-align: left;
     align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Project page heroes
+   Every project hero uses the same split: copy on the left, a visual
+   (photo + spec card, or the 3D viewer) on the right, centred vertically
+   in the space under the header, with a scroll cue at the bottom.
+   ========================================================================== */
+.hero-grid:has(.hero-visual-stack),
+.hero-grid:has(.hero-3d-visual) {
+  align-items: center;
+  margin: auto;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.hero:has(.hero-scroll-cue) {
+  padding-top: 108px;
+}
+
+.hero-grid:has(.hero-visual-stack) .hero-visual,
+.hero-grid:has(.hero-3d-visual) .hero-visual {
+  max-width: 540px;
+  width: 100%;
+  margin: 0 0 0 auto;
+}
+
+/* Photo + spec card heroes: on wide screens the spec card moves under
+   the copy and the photo takes the right column on its own, matching the
+   Sample Subway layout (copy and context box left, visual right) and
+   keeping the hero inside one screen. Pages whose copy already carries a
+   context box keep the photo and card stacked on the right. */
+@media (min-width: 993px) {
+  .hero-grid:has(.hero-visual-stack),
+  .hero-grid:has(.hero-3d-visual) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .hero-grid:has(.hero-visual-stack):not(:has(.hero-team-credits)) {
+    grid-template-areas:
+      "text media"
+      "card media";
+    grid-template-rows: auto auto;
+    row-gap: 1.75rem;
+  }
+
+  .hero-grid:has(.hero-visual-stack):not(:has(.hero-team-credits)) .hero-visual-stack {
+    display: contents;
+  }
+
+  .hero-grid:has(.hero-visual-stack):not(:has(.hero-team-credits)) .hero-text {
+    grid-area: text;
+    align-self: end;
+  }
+
+  .hero-grid:has(.hero-visual-stack):not(:has(.hero-team-credits)) .highlight-card {
+    grid-area: card;
+    align-self: start;
+    max-width: 680px;
+  }
+
+  .hero-grid:has(.hero-visual-stack):not(:has(.hero-team-credits)) .project-hero-media {
+    grid-area: media;
+    align-self: center;
+    justify-self: end;
+    max-width: 560px;
+  }
+
+  .hero-visual-stack {
+    gap: 1rem;
+  }
+
+  .hero-visual-stack .highlight-card {
+    padding: 1.15rem 1.35rem 1.25rem;
+  }
+
+  .hero-visual-stack .card-header {
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-visual-stack .card-header h2,
+  .hero-visual-stack .card-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .hero-visual-stack .tech-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 1.25rem;
+  }
+
+  .hero-visual-stack .tech-list li {
+    padding-bottom: 0.6rem;
+  }
+
+  .hero-visual-stack .tech-list li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .hero-visual-stack .tech-list li:nth-last-child(2):nth-child(odd) {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .hero-visual-stack .tech-title {
+    font-size: 0.8rem;
+  }
+
+  .hero-visual-stack .tech-desc {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+}
+
+/* Scroll cue */
+.hero-scroll-cue {
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.75rem auto 1.25rem;
+  padding: 0.4rem 0.75rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.hero-scroll-cue svg {
+  color: var(--terracotta);
+  animation: hero-scroll-bob 1.8s var(--ease-snap) infinite;
+}
+
+.hero-scroll-cue:hover,
+.hero-scroll-cue:focus-visible {
+  color: var(--ink);
+}
+
+.hero-scroll-cue:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@keyframes hero-scroll-bob {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(6px); }
+}
+
+@media (max-width: 992px) {
+  .hero-scroll-cue {
+    display: none;
+  }
+
+  .hero-grid:has(.hero-visual-stack) .hero-visual,
+  .hero-grid:has(.hero-3d-visual) .hero-visual {
+    margin: 0 auto;
+  }
+}
+
+/* ==========================================================================
+   3D model viewer
+   A chamfered frame around a lit stage with a faint measuring grid,
+   a toolbar along the top and a loading bar while the model downloads.
+   ========================================================================== */
+.model-viewer {
+  --viewer-stage-top: #ffffff;
+  --viewer-stage-bottom: #dfe4eb;
+  --viewer-grid: rgba(18, 22, 31, 0.06);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  max-height: 72vh;
+  filter: var(--card-shadow);
+}
+
+:root[data-theme="dark"] .model-viewer {
+  --viewer-stage-top: #2a3242;
+  --viewer-stage-bottom: #171c27;
+  --viewer-grid: rgba(230, 234, 240, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .model-viewer {
+    --viewer-stage-top: #2a3242;
+    --viewer-stage-bottom: #171c27;
+    --viewer-grid: rgba(230, 234, 240, 0.05);
+  }
+}
+
+/* Frame */
+.model-viewer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--border-bold);
+  clip-path: var(--chamfer-card);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.model-viewer-stage,
+.model-viewer-fallback {
+  position: absolute;
+  inset: var(--border-width);
+  clip-path: var(--chamfer-card-inner);
+  overflow: hidden;
+}
+
+.model-viewer-stage {
+  z-index: 1;
+  background:
+    linear-gradient(var(--viewer-grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--viewer-grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    radial-gradient(ellipse 70% 60% at 50% 42%, var(--viewer-stage-top) 0%, var(--viewer-stage-bottom) 100%);
+}
+
+.model-viewer-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.model-viewer.is-interactive .model-viewer-stage {
+  cursor: grab;
+}
+
+.model-viewer.is-interactive .model-viewer-stage:active {
+  cursor: grabbing;
+}
+
+/* Static render if WebGL or the model fails. Shown whole, never cropped. */
+.model-viewer-fallback {
+  z-index: 2;
+  display: none;
+  background: #ffffff;
+}
+
+.model-viewer-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.model-viewer.is-failed .model-viewer-fallback {
+  display: block;
+}
+
+.model-viewer.is-failed .model-viewer-tools,
+.model-viewer.is-failed .model-viewer-hint,
+.model-viewer.is-failed .toggle-3d-btn {
+  display: none;
+}
+
+/* Toolbar */
+.model-viewer-bar {
+  position: absolute;
+  top: 0.9rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.model-viewer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-ink);
+  background: var(--border-bold);
+  clip-path: var(--chamfer-sm);
+}
+
+.model-viewer-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--terracotta);
+  clip-path: polygon(2px 0, 100% 0, 100% calc(100% - 2px), calc(100% - 2px) 100%, 0 100%, 0 2px);
+}
+
+.model-viewer.is-loaded .model-viewer-dot {
+  background: var(--sage);
+}
+
+.model-viewer-tools {
+  display: inline-flex;
+  gap: 0.4rem;
+  pointer-events: auto;
+}
+
+.model-viewer-tool {
+  position: relative;
+  isolation: isolate;
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: var(--cursor-link);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.model-viewer-tool::before,
+.model-viewer-tool::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  transition: background-color var(--transition-fast);
+}
+
+.model-viewer-tool::before {
+  inset: 0;
+  background: var(--border-bold);
+  clip-path: var(--chamfer-sm);
+  z-index: -2;
+}
+
+.model-viewer-tool::after {
+  inset: var(--border-width);
+  background: var(--surface);
+  clip-path: var(--chamfer-sm-inner);
+  z-index: -1;
+}
+
+.model-viewer-tool:hover {
+  color: var(--on-sage);
+  transform: translateY(-1px);
+}
+
+.model-viewer-tool:hover::before,
+.model-viewer-tool:hover::after {
+  background: var(--sage);
+}
+
+.model-viewer-tool:active {
+  transform: translateY(0);
+}
+
+.model-viewer-tool:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.model-viewer-tool .icon-play,
+.model-viewer-tool .icon-collapse,
+.model-viewer-tool[data-action="spin"][aria-pressed="false"] .icon-pause,
+.model-viewer-tool[data-action="fullscreen"][aria-pressed="true"] .icon-expand {
+  display: none;
+}
+
+.model-viewer-tool[data-action="spin"][aria-pressed="false"] .icon-play,
+.model-viewer-tool[data-action="fullscreen"][aria-pressed="true"] .icon-collapse {
+  display: block;
+}
+
+/* Loading bar */
+.model-loader {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(220px, 60%);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: opacity var(--transition-slow);
+}
+
+.model-loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.model-loader-track {
+  --progress: 8%;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.model-loader-track::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--progress);
+  background: var(--terracotta);
+  transition: width var(--transition);
+}
+
+/* Hints and the touch unlock button */
+.model-viewer-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.1rem;
+  transform: translateX(-50%);
+  z-index: 4;
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  clip-path: var(--chamfer-sm);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+  white-space: nowrap;
+}
+
+.model-viewer.is-loaded .model-viewer-hint {
+  opacity: 1;
+}
+
+.model-viewer.is-loaded .model-viewer-hint.is-hidden {
+  opacity: 0;
+}
+
+.toggle-3d-btn {
+  position: absolute;
+  isolation: isolate;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: var(--cursor-link);
+}
+
+.toggle-3d-btn::before,
+.toggle-3d-btn::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.toggle-3d-btn::before {
+  inset: 0;
+  background: var(--border-bold);
+  clip-path: var(--chamfer-sm);
+  z-index: -2;
+}
+
+.toggle-3d-btn::after {
+  inset: var(--border-width);
+  background: var(--surface);
+  clip-path: var(--chamfer-sm-inner);
+  z-index: -1;
+}
+
+.toggle-3d-btn.active {
+  color: var(--on-sage);
+}
+
+.toggle-3d-btn.active::before,
+.toggle-3d-btn.active::after {
+  background: var(--sage);
+}
+
+.toggle-3d-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Touch screens: show the unlock button instead of the drag hint */
+@media (pointer: coarse), (hover: none) {
+  .model-viewer.is-loaded .toggle-3d-btn {
+    display: inline-flex;
+  }
+
+  .model-viewer-hint--fine {
+    display: none;
+  }
+}
+
+/* Full screen (and the fill-the-window fallback on iOS) */
+.model-viewer:fullscreen,
+.model-viewer.is-expanded {
+  max-height: none;
+  aspect-ratio: auto;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  filter: none;
+}
+
+.model-viewer.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.model-viewer:fullscreen::before,
+.model-viewer.is-expanded::before {
+  clip-path: none;
+  background: var(--bg);
+}
+
+.model-viewer:fullscreen .model-viewer-stage,
+.model-viewer.is-expanded .model-viewer-stage {
+  inset: 0;
+  clip-path: none;
+}
+
+html.model-viewer-open {
+  overflow: hidden;
+}
+
+@media (max-width: 992px) {
+  .model-viewer {
+    max-width: 520px;
+    aspect-ratio: 1 / 1;
+    max-height: 70vh;
   }
 }

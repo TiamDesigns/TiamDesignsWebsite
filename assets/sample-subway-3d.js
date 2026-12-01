@@ -1,234 +1,285 @@
+/* Sample Subway 3D viewer
+   - Mouse/trackpad: drag to rotate straight away. The scroll wheel keeps
+     scrolling the page, so the viewer never traps someone reading.
+   - Touch: the model stays locked until "Tap to rotate" is pressed, so a
+     swipe over the hero still scrolls the page.
+   - Toolbar: pause/resume spin, reset view, full screen (zoom is enabled
+     in full screen, where there is no page to scroll). */
 function init3dViewer() {
   const container = document.getElementById('3d-container');
   if (!container) return;
+  const wrapper = container.closest('.model-viewer') || container.parentElement;
 
-  if (typeof THREE === 'undefined' || typeof THREE.TrackballControls === 'undefined' || typeof THREE.GLTFLoader === 'undefined') {
+  if (typeof THREE === 'undefined' || typeof THREE.OrbitControls === 'undefined' || typeof THREE.GLTFLoader === 'undefined') {
+    init3dViewer.tries = (init3dViewer.tries || 0) + 1;
+    if (init3dViewer.tries > 100) {
+      wrapper.classList.add('is-failed');
+      return;
+    }
     setTimeout(init3dViewer, 100);
     return;
   }
 
   const reduceMotion = typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = typeof window.matchMedia === 'function' &&
+    window.matchMedia('(pointer: fine)').matches;
 
-  // Setup Scene, Camera, Renderer
+  const loaderEl = document.getElementById('model-loader');
+  const progressEl = wrapper.querySelector('[data-progress]');
+  const hintEl = wrapper.querySelector('.model-viewer-hint');
+  const toggleBtn = document.getElementById('toggle-3d-controls');
+  const spinBtn = wrapper.querySelector('[data-action="spin"]');
+  const resetBtn = wrapper.querySelector('[data-action="reset"]');
+  const fullBtn = wrapper.querySelector('[data-action="fullscreen"]');
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  } catch (err) {
+    console.warn('WebGL unavailable, showing the static render instead:', err);
+    wrapper.classList.add('is-failed');
+    return;
+  }
+
   const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 50000);
 
-  const camera = new THREE.PerspectiveCamera(
-    45,
-    container.clientWidth / container.clientHeight,
-    0.1,
-    50000
-  );
-
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(0x000000, 0);
-  renderer.domElement.style.touchAction = 'pan-y';
   container.appendChild(renderer.domElement);
 
-  // 1. Refined Studio Lighting Setup
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
-  scene.add(ambientLight);
+  // Studio lighting: a cool key, a soft fill and a rim so the white body
+  // keeps its edges against both the light and dark stage.
+  scene.add(new THREE.HemisphereLight(0xf4f6fa, 0x3a4252, 0.9));
+  const key = new THREE.DirectionalLight(0xffffff, 0.9);
+  key.position.set(6, 10, 6);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0x9fb4cc, 0.45);
+  rim.position.set(-6, 3, -8);
+  scene.add(rim);
 
-  const directionalLight1 = new THREE.DirectionalLight(0xffffff, 0.7);
-  directionalLight1.position.set(6, 10, 6);
-  scene.add(directionalLight1);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.enablePan = false;
+  controls.enableZoom = false;
+  controls.rotateSpeed = 0.8;
+  controls.autoRotate = !reduceMotion;
+  controls.autoRotateSpeed = 1.2;
 
-  const directionalLight2 = new THREE.DirectionalLight(0x8fa8c0, 0.3);
-  directionalLight2.position.set(-6, -4, -6);
-  scene.add(directionalLight2);
+  let touchUnlocked = false;
+  const setInteractive = (on) => {
+    controls.enabled = on;
+    container.style.pointerEvents = on ? 'auto' : 'none';
+    container.classList.toggle('interactive', on);
+    wrapper.classList.toggle('is-interactive', on);
+  };
+  // Touch screens start locked; mouse users can drag right away.
+  setInteractive(finePointer);
 
-  // Trackball Controls
-  const controls = new THREE.TrackballControls(camera, renderer.domElement);
-  controls.rotateSpeed = 4.0;
-  controls.zoomSpeed = 1.2;
-  controls.panSpeed = 0.8;
-  controls.noZoom = true;
-  controls.noPan = false;
-  controls.staticMoving = false;
-  controls.dynamicDampingFactor = 0.05;
+  let spinning = controls.autoRotate;
+  const setSpin = (on) => {
+    spinning = on;
+    controls.autoRotate = on;
+    if (spinBtn) {
+      spinBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const label = on ? 'Pause rotation' : 'Resume rotation';
+      spinBtn.setAttribute('aria-label', label);
+      spinBtn.title = label;
+    }
+  };
+  setSpin(spinning);
 
-  // Mobile Scroll Toggle (Interaction Lock) - Default is false (locked)
-  let isInteracting = false;
-  let isDragging = false;
-  controls.enabled = false;
-  container.style.pointerEvents = 'none';
+  let home = null;
+  const resetView = () => {
+    if (!home) return;
+    camera.position.copy(home.position);
+    controls.target.copy(home.target);
+    camera.updateProjectionMatrix();
+    controls.update();
+  };
 
+  const hideHint = () => {
+    if (hintEl) hintEl.classList.add('is-hidden');
+  };
   controls.addEventListener('start', () => {
-    isDragging = true;
+    hideHint();
+    controls.autoRotate = false;
   });
   controls.addEventListener('end', () => {
-    isDragging = false;
+    controls.autoRotate = spinning;
   });
 
-  // Load GLTF/GLB Model with Draco Compression support
-  const dracoLoader = new THREE.DRACOLoader();
-  dracoLoader.setDecoderPath('https://www.gstatic.com/draco/v1/decoders/');
-
-  const loader = new THREE.GLTFLoader();
-  loader.setDRACOLoader(dracoLoader);
-
-  let activeModel = null;
+  const finishLoading = () => {
+    wrapper.classList.add('is-loaded');
+    if (loaderEl) {
+      loaderEl.classList.add('hidden');
+      setTimeout(() => loaderEl.remove(), 600);
+    }
+  };
 
   const setupModel = (gltf) => {
     const model = gltf.scene;
 
-    // Material Sheen Adjustments
     model.traverse((child) => {
-      if (child.isMesh) {
-        const parentName = child.parent ? child.parent.name : "";
-        const combinedName = (child.name + " " + parentName).replace(/_/g, ' ');
+      if (!child.isMesh) return;
+      const parentName = child.parent ? child.parent.name : '';
+      const name = (child.name + ' ' + parentName).replace(/_/g, ' ');
 
-        let matColor = 0xe6e8eb;
-        let matMetalness = 0.25;
-        let matRoughness = 0.45;
-        let matTransparent = false;
-        let matOpacity = 1.0;
+      let color = 0xe6e8eb;
+      let metalness = 0.2;
+      let roughness = 0.45;
+      let transparent = false;
+      let opacity = 1;
 
-        if (combinedName.includes('608 Bearing') || combinedName.includes('Nickel Strip') || combinedName.includes('Hex socket') || combinedName.includes('SHAFT') || combinedName.includes('CONNECTION')) {
-          matColor = 0xb8bece;
-          matMetalness = 0.6;
-          matRoughness = 0.25;
-        } else if (combinedName.includes('Part 16') || combinedName.includes('Part 14') || combinedName.includes('Part 18') || combinedName.includes('Part 21') || combinedName.includes('COVER')) {
-          matColor = 0xd85e28;
-          matMetalness = 0.15;
-          matRoughness = 0.45;
-        } else if (combinedName.includes('Panel Cover') || combinedName.includes('Lid')) {
-          matColor = 0x9099a3;
-          matTransparent = true;
-          matOpacity = 0.45;
-          matMetalness = 0.3;
-          matRoughness = 0.15;
-        } else if (combinedName.includes('Molicel') || combinedName.includes('Cell')) {
-          matColor = 0x9e9891;
-          matMetalness = 0.3;
-          matRoughness = 0.45;
-        } else if (combinedName.includes('ContainerInterior') || combinedName.includes('ContainerBody') || combinedName.includes('Frame') || combinedName.includes('load_cell')) {
-          matColor = 0xdcdfe3;
-          matMetalness = 0.2;
-          matRoughness = 0.45;
-        }
-
-        child.material = new THREE.MeshStandardMaterial({
-          color: matColor,
-          metalness: matMetalness,
-          roughness: matRoughness,
-          transparent: matTransparent,
-          opacity: matOpacity
-        });
+      if (/608 Bearing|Nickel Strip|Hex socket|SHAFT|CONNECTION/.test(name)) {
+        color = 0xb8bece; metalness = 0.6; roughness = 0.25;
+      } else if (/Part 16|Part 14|Part 18|Part 21|COVER/.test(name)) {
+        color = 0xd85e28; metalness = 0.1; roughness = 0.5;
+      } else if (/Panel Cover|Lid/.test(name)) {
+        color = 0x9099a3; transparent = true; opacity = 0.45; metalness = 0.3; roughness = 0.15;
+      } else if (/Molicel|Cell/.test(name)) {
+        color = 0x9e9891; metalness = 0.3;
+      } else if (/ContainerInterior|ContainerBody|Frame|load cell/.test(name)) {
+        color = 0xdcdfe3;
       }
+
+      child.material = new THREE.MeshStandardMaterial({ color, metalness, roughness, transparent, opacity });
     });
 
     const box = new THREE.Box3().setFromObject(model);
     const center = box.getCenter(new THREE.Vector3());
-    model.position.set(-center.x, -center.y, -center.z);
+    model.position.sub(center);
 
     const pivot = new THREE.Group();
     pivot.add(model);
-
-    const sphere = box.getBoundingSphere(new THREE.Sphere());
-    const radius = sphere.radius;
-
     pivot.rotation.set(-Math.PI / 6, -Math.PI / 4, 0);
-
     scene.add(pivot);
-    activeModel = pivot;
 
-    camera.far = Math.max(camera.far, radius * 20);
+    const radius = box.getBoundingSphere(new THREE.Sphere()).radius;
     camera.near = Math.max(0.1, radius * 0.01);
-    camera.updateProjectionMatrix();
-
-    // Fix Camera Distance Jump: Set initial position immediately to preferred scale from frame 1
-    const distance = radius * 1.65;
-    camera.position.set(distance, distance * 0.75, distance);
-    camera.lookAt(0, 0, 0);
+    camera.far = radius * 20;
+    const distance = radius * 2.9;
+    camera.position.set(distance * 0.75, distance * 0.45, distance * 0.75);
     controls.target.set(0, 0, 0);
+    controls.minDistance = radius * 0.8;
+    controls.maxDistance = radius * 4;
+    camera.updateProjectionMatrix();
+    controls.update();
+    home = { position: camera.position.clone(), target: controls.target.clone() };
 
-    const loaderElement = document.getElementById('model-loader');
-    if (loaderElement) {
-      void loaderElement.offsetWidth;
-      loaderElement.style.opacity = '0';
-      loaderElement.style.pointerEvents = 'none';
-      setTimeout(() => {
-        if (loaderElement && loaderElement.parentNode) {
-          loaderElement.parentNode.removeChild(loaderElement);
-        }
-      }, 600);
-    }
-
-    controls.maxDistance = radius * 3;
-    controls.minDistance = radius * 0.3;
+    finishLoading();
   };
 
-  const loadFallbackModel = () => {
-    const plainLoader = new THREE.GLTFLoader();
-    plainLoader.load('assets/SampleSubway/SampleSubway.glb', (gltf) => {
-      setupModel(gltf);
-    }, undefined, (error) => {
-      console.error('Fallback GLTF load failed:', error);
-      const loaderElement = document.getElementById('model-loader');
-      if (loaderElement && loaderElement.parentNode) {
-        loaderElement.parentNode.removeChild(loaderElement);
-      }
-    });
+  const onProgress = (event) => {
+    if (!progressEl || !event.lengthComputable || !event.total) return;
+    const pct = Math.round((event.loaded / event.total) * 100);
+    progressEl.style.setProperty('--progress', pct + '%');
+    progressEl.setAttribute('aria-valuenow', String(pct));
   };
 
-  loader.load('assets/SampleSubway/SampleSubwayExtremeCompress.glb', (gltf) => {
-    setupModel(gltf);
-  }, undefined, (error) => {
-    console.warn('Draco GLTF load failed, trying uncompressed fallback:', error);
-    loadFallbackModel();
+  const fail = (error) => {
+    console.error('3D model failed to load, showing the static render instead:', error);
+    wrapper.classList.add('is-failed');
+    if (loaderEl) loaderEl.remove();
+  };
+
+  const dracoLoader = new THREE.DRACOLoader();
+  dracoLoader.setDecoderPath('https://www.gstatic.com/draco/v1/decoders/');
+  const loader = new THREE.GLTFLoader();
+  loader.setDRACOLoader(dracoLoader);
+
+  loader.load('assets/SampleSubway/SampleSubwayExtremeCompress.glb', setupModel, onProgress, (error) => {
+    console.warn('Draco model failed, trying the uncompressed file:', error);
+    new THREE.GLTFLoader().load('assets/SampleSubway/SampleSubway.glb', setupModel, onProgress, fail);
   });
 
-  // Mobile Lock Button Toggle
-  const toggleBtn = document.getElementById('toggle-3d-controls');
-
+  // Touch lock toggle
   if (toggleBtn) {
     toggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      isInteracting = !isInteracting;
+      touchUnlocked = !touchUnlocked;
+      setInteractive(touchUnlocked);
+      controls.enableZoom = touchUnlocked || isFullscreen();
+      toggleBtn.setAttribute('aria-pressed', touchUnlocked ? 'true' : 'false');
+      toggleBtn.classList.toggle('active', touchUnlocked);
       const btnText = toggleBtn.querySelector('.btn-text');
-      toggleBtn.setAttribute('aria-pressed', isInteracting ? 'true' : 'false');
+      if (btnText) btnText.textContent = touchUnlocked ? 'Done' : 'Tap to rotate';
+      if (touchUnlocked) hideHint();
+    });
+  }
 
-      if (isInteracting) {
-        container.style.pointerEvents = 'auto';
-        container.classList.add('interactive');
-        controls.enabled = true;
-        toggleBtn.classList.add('active');
-        if (btnText) btnText.textContent = 'Lock Model (Enable Page Scroll)';
+  if (spinBtn) spinBtn.addEventListener('click', () => setSpin(!spinning));
+  if (resetBtn) resetBtn.addEventListener('click', resetView);
+
+  const isFullscreen = () => document.fullscreenElement === wrapper || wrapper.classList.contains('is-expanded');
+  const syncFullscreen = () => {
+    const full = isFullscreen();
+    controls.enableZoom = full || touchUnlocked;
+    if (full) setInteractive(true);
+    else if (!finePointer && !touchUnlocked) setInteractive(false);
+    if (fullBtn) {
+      const label = full ? 'Exit full screen' : 'Full screen';
+      fullBtn.setAttribute('aria-label', label);
+      fullBtn.title = label;
+      fullBtn.setAttribute('aria-pressed', full ? 'true' : 'false');
+    }
+    setTimeout(onResize, 50);
+  };
+
+  if (fullBtn) {
+    fullBtn.addEventListener('click', () => {
+      if (wrapper.requestFullscreen) {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else wrapper.requestFullscreen().catch(() => {
+          wrapper.classList.toggle('is-expanded');
+          syncFullscreen();
+        });
       } else {
-        container.style.pointerEvents = 'none';
-        container.classList.remove('interactive');
-        controls.enabled = false;
-        toggleBtn.classList.remove('active');
-        if (btnText) btnText.textContent = 'Tap to Interact with 3D Model';
+        // iOS Safari has no element full screen: fill the window instead.
+        wrapper.classList.toggle('is-expanded');
+        document.documentElement.classList.toggle('model-viewer-open', wrapper.classList.contains('is-expanded'));
+        syncFullscreen();
+      }
+    });
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && wrapper.classList.contains('is-expanded')) {
+        wrapper.classList.remove('is-expanded');
+        document.documentElement.classList.remove('model-viewer-open');
+        syncFullscreen();
       }
     });
   }
 
-  const onResize = () => {
-    if (!container) return;
+  function onResize() {
     const width = container.clientWidth || 400;
     const height = container.clientHeight || 400;
-
     renderer.setSize(width, height);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    if (controls && controls.handleResize) {
-      controls.handleResize();
-    }
     renderer.render(scene, camera);
-  };
+  }
 
   window.addEventListener('resize', onResize);
   setTimeout(onResize, 100);
-  setTimeout(onResize, 500);
 
-  // Animation Loop (pauses off-screen or when tab is hidden to save GPU/CPU)
+  // Render loop pauses off-screen and in hidden tabs.
   let rafId = null;
   let isInView = true;
 
+  const animate = () => {
+    rafId = null;
+    if (!isInView || document.hidden) return;
+    controls.update();
+    renderer.render(scene, camera);
+    rafId = requestAnimationFrame(animate);
+  };
+  const startLoop = () => {
+    if (rafId === null && isInView && !document.hidden) rafId = requestAnimationFrame(animate);
+  };
   const stopLoop = () => {
     if (rafId !== null) {
       cancelAnimationFrame(rafId);
@@ -236,50 +287,19 @@ function init3dViewer() {
     }
   };
 
-  const animate = () => {
-    rafId = null;
-    if (!isInView || document.hidden) return;
-
-    if (activeModel && !isDragging && !reduceMotion) {
-      activeModel.rotation.y += 0.004; // Slow auto-rotation
-    }
-
-    if (controls && controls.enabled) {
-      controls.update();
-    }
-    renderer.render(scene, camera);
-    rafId = requestAnimationFrame(animate);
-  };
-
-  const startLoop = () => {
-    if (rafId === null && isInView && !document.hidden) {
-      rafId = requestAnimationFrame(animate);
-    }
-  };
-
   if ('IntersectionObserver' in window) {
-    const viewObserver = new IntersectionObserver((entries) => {
+    new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          if (!isInView) {
-            isInView = true;
-            startLoop();
-          }
-        } else {
-          isInView = false;
-          stopLoop();
-        }
+        isInView = entry.isIntersecting;
+        if (isInView) startLoop();
+        else stopLoop();
       });
-    }, { threshold: 0 });
-    viewObserver.observe(container);
+    }, { threshold: 0 }).observe(container);
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      stopLoop();
-    } else if (isInView) {
-      startLoop();
-    }
+    if (document.hidden) stopLoop();
+    else startLoop();
   });
 
   startLoop();
