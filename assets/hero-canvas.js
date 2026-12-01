@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Palette follows the design system theme: ink nodes and sage mouse links.
     const PALETTES = {
         light: { node: '18, 22, 31', link: '18, 22, 31', accent: '77, 112, 48' },
-        dark: { node: '246, 239, 228', link: '246, 239, 228', accent: '139, 184, 90' }
+        dark: { node: '230, 234, 240', link: '230, 234, 240', accent: '139, 184, 90' }
     };
     const colorSchemeMedia = typeof window.matchMedia === 'function'
         ? window.matchMedia('(prefers-color-scheme: dark)')
