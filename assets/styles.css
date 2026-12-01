@@ -42,7 +42,6 @@
   --hairline: rgba(18, 22, 31, 0.08);
   /* Matte under high-key (white background) images */
   --matte: #e3e6eb;
-  --matte-keyline: rgba(18, 22, 31, 0.14);
   --scrollbar: #9aa3b2;
   --overlay: rgba(18, 22, 31, 0.86);
 
@@ -163,7 +162,6 @@
     --surface-raised: rgba(230, 234, 240, 0.035);
     --hairline: rgba(230, 234, 240, 0.08);
     --matte: #d6dae0;
-    --matte-keyline: rgba(18, 22, 31, 0.22);
     --scrollbar: #4e5564;
     --overlay: rgba(5, 7, 10, 0.9);
     --shadow-hard: 4px 4px 0 #05070a;
@@ -204,7 +202,6 @@
   --surface-raised: rgba(230, 234, 240, 0.035);
   --hairline: rgba(230, 234, 240, 0.08);
   --matte: #d6dae0;
-  --matte-keyline: rgba(18, 22, 31, 0.22);
   --scrollbar: #4e5564;
   --overlay: rgba(5, 7, 10, 0.9);
   --shadow-hard: 4px 4px 0 #05070a;
@@ -4690,7 +4687,8 @@ figure picture::after,
 
 /* Matte for high-key images (renders and drawings on a white ground).
    The image multiplies onto a neutral matte so its white ground reads as
-   paper rather than a bright cutout, and a faint inset keyline frames it.
+   paper rather than a bright cutout. No inner keyline: the chamfered
+   frame is the only edge.
    Add .img-matte to the <picture>. The image is never cropped further. */
 .img-matte,
 .project-hero-media picture.img-matte {
@@ -4703,11 +4701,3 @@ figure picture::after,
   mix-blend-mode: multiply;
 }
 
-.img-matte::before {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  border: 1px solid var(--matte-keyline);
-  pointer-events: none;
-  z-index: 2;
-}
