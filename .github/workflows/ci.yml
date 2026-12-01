@@ -1,0 +1,45 @@
+name: 'CI'
+
+# Fast, free checks that run on every pull request and every push to main.
+# Run the same thing locally with `npm run check`.
+on:
+  pull_request:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+concurrency:
+  group: 'ci-${{ github.event.pull_request.number || github.ref }}'
+  cancel-in-progress: true
+
+permissions:
+  contents: 'read'
+
+jobs:
+  check:
+    name: 'Tests, build and site checks'
+    runs-on: 'ubuntu-latest'
+    timeout-minutes: 10
+    steps:
+      - uses: 'actions/checkout@v5'
+
+      - uses: 'actions/setup-node@v5'
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      # npm ci fails if package-lock.json is out of date with package.json.
+      - name: 'Install'
+        run: 'npm ci'
+
+      - name: 'Unit tests (Jest)'
+        run: 'npm test'
+
+      - name: 'Build dist/'
+        run: 'npm run build'
+
+      - name: 'HTML and accessibility lint'
+        run: 'npm run lint:html'
+
+      - name: 'Local links, alt text and image sizes'
+        run: 'npm run check:site'
