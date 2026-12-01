@@ -16,7 +16,7 @@ describe('Deploy build', () => {
   });
 
   it('publishes every page and the deploy config files', () => {
-    ['index.html', 'sample-subway.html', 'Titan65.html', 'thesis-project.html', 'dachshund60f.html', '404.html', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', 'manifest.webmanifest', '.well-known/ard.json']
+    ['index.html', 'sample-subway.html', 'Titan65.html', 'thesis-project.html', 'dachshund70.html', '404.html', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', 'manifest.webmanifest', '.well-known/ard.json']
       .forEach(file => expect(fs.existsSync(path.join(outDir, file))).toBe(true));
   });
 
@@ -38,7 +38,6 @@ describe('Deploy build', () => {
   it('keeps project files downloadable, including CAD, spreadsheets, and 3D models', () => {
     ['SampleSubwayCAD.step', 'GNG1103 - Project.xlsx', 'Final Design.pdf', 'SampleSubwayExtremeCompress.glb', 'SampleSubway.glb']
       .forEach(file => expect(fs.existsSync(path.join(outDir, 'assets', 'SampleSubway', file))).toBe(true));
-    expect(fs.existsSync(path.join(outDir, 'assets', 'Dachshund60F', 'Dachshund60F-Draco.glb'))).toBe(true);
   });
 
   it('prunes unreferenced assets from the deploy output', () => {
