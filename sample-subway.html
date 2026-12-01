@@ -227,7 +227,7 @@
           <div class="hero-team-credits">
             <span class="team-label">// TEAM &amp; ACADEMIC CONTEXT</span>
             <p>Built with <strong>Isaac Pinarski (Civil Eng Student)</strong>, <strong>Radhe Pandey (Civil Eng Student)</strong>, and <strong>Eden Irwin (Chem Eng)</strong> in Professor David Knox's class. I served as group lead while we rotated responsibilities.</p>
-            <p><strong>Design &rarr; Engineering:</strong> a pneumatic crawler scored highest unweighted, but needed custom airtight bladders and valves. Factoring manufacturability selected the electromechanical build delivered for CAD&nbsp;$96.19.</p>
+            <p><strong>Design &rarr; Engineering:</strong> the pneumatic crawler scored highest unweighted, but its airtight bladders and valves couldn't be built for $100. Weighted for feasibility, the electromechanical build won, and we delivered it for CAD&nbsp;$96.19.</p>
           </div>
           <div class="hero-actions">
             <a href="#details" class="btn primary"><span class="btn-text">View Details</span></a>
@@ -828,7 +828,7 @@
           <h2 class="section-title">Arduino firmware</h2>
         </div>
         <p class="section-lead">
-          Custom Arduino firmware and Python data logging toolchain developed for load-cell DSP, motor PWM control, and Bluetooth serial telemetry—removing wired slip-ring umbilical complexity to stay under budget.
+          I wrote the Arduino C++ firmware and a Python logger. The ESP32 filters the load cell, runs the drive and cutter motors with PWM and streams mass readings over Bluetooth serial. Going wireless dropped the slip-ring umbilical, which the budget couldn't cover.
         </p>
 
         <div class="cards-grid-2">
@@ -850,7 +850,7 @@
           <div class="firmware-card">
             <div>
               <span class="firmware-badge">MODULE 02 // CALIBRATION</span>
-              <h3>Dynamic Creep Auto-Tare</h3>
+              <h3>Creep Drift Auto-Tare</h3>
               <p>Tracks 30 s drift and auto-tares when baseline wander stays below <span class="tech-metric">[ 10 mg ]</span>.</p>
             </div>
             <pre class="ide-code-block"><code><span class="syn-keyword">long</span> <span class="syn-fn">correctCreep</span>(<span class="syn-keyword">long</span> <span class="syn-var">weight_mg</span>) {
@@ -1108,7 +1108,7 @@
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/UpClose%20Perspective%20Render.webp" type="image/webp">
-              <img src="assets/SampleSubway/UpClose%20Perspective%20Render.jpg" alt="Underside view showcasing drive motors" width="1400" height="933" loading="lazy" decoding="async">
+              <img src="assets/SampleSubway/UpClose%20Perspective%20Render.jpg" alt="Underside view showing the drive motors" width="1400" height="933" loading="lazy" decoding="async">
             </picture>
             <figcaption>Underside view of drive wheel bays and structural shell.</figcaption>
           </figure>
