@@ -47,16 +47,20 @@ const EDUCATION_BASE = [
 
 const AWARDS = [
   {
+    title: '2nd Place, JMTS × IEEE × FSAE EV Research Challenge',
+    detail: '1-Day Sprint (2026)',
+  },
+  {
     title: '1st Place, Life Cycle Analysis Competition',
     detail: 'University of Ottawa / Canadian Nuclear Laboratories (2025)',
   },
   {
-    title: '1st Place, Annual Chair Show',
-    detail: 'Humber College (2020)',
-  },
-  {
     title: 'Google UX Design Certificate',
     detail: 'Coursera / Google (2022)',
+  },
+  {
+    title: '1st Place, Annual Chair Show',
+    detail: 'Humber College (2020)',
   },
 ];
 
