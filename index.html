@@ -52,7 +52,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.5.1">
+  <link rel="stylesheet" href="assets/styles.css?v=3.6.0">
 </head>
 
 <body id="top">
@@ -110,7 +110,7 @@
             </a>
             <a href="sample-subway.html" class="hero-work-item">
               <span class="hero-work-body">
-                <picture>
+                <picture class="img-matte">
                   <source srcset="assets/SampleSubway/Hero%20Shot%20Render-mobile.webp" media="(max-width: 768px)" type="image/webp">
                   <img src="assets/SampleSubway/Hero%20Shot%20Render.webp" alt="Sample Subway sampling tool render" width="800" height="533" loading="lazy" decoding="async">
                 </picture>
@@ -119,7 +119,7 @@
             </a>
             <a href="thesis-project.html" class="hero-work-item">
               <span class="hero-work-body">
-                <picture>
+                <picture class="img-matte">
                   <source srcset="assets/Thesis%20Project/Full%20Concept%20Drawing%20with%20platform%20base%20and%20leggings-mobile.webp" media="(max-width: 768px)" type="image/webp">
                   <img src="assets/Thesis%20Project/Full%20Concept%20Drawing%20with%20platform%20base%20and%20leggings.webp" style="object-position: center 62%;" alt="Augmented Dance Education concept with smart floor and wearable" width="1600" height="971" loading="lazy" decoding="async">
                 </picture>
@@ -169,7 +169,6 @@
       <div class="container section-grid">
         <div class="about-bio">
           <div class="section-head">
-            <span class="eyebrow">Profile</span>
             <h2>About</h2>
           </div>
           <p class="about-p">
@@ -181,9 +180,9 @@
           <div class="about-links">
             <span class="about-links-label">DIRECT LINKS:</span>
             <a href="assets/TiamBennett_Resume.pdf" class="about-link" target="_blank" rel="noopener noreferrer" data-resume-modal>Resume (PDF)</a>
-            <span class="about-links-sep">////</span>
+            <span class="about-links-sep" aria-hidden="true">//</span>
             <a href="https://github.com/TiamDesigns" class="about-link" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <span class="about-links-sep">////</span>
+            <span class="about-links-sep" aria-hidden="true">//</span>
             <a href="https://www.linkedin.com/in/tiam-morrow-rogers-40aa9212b" class="about-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
@@ -216,7 +215,6 @@
     <section id="projects" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Hardware, UX &amp; product research</span>
           <h2>Selected projects</h2>
         </div>
 
@@ -236,7 +234,7 @@
                 A gasket-mounted 65% mechanical keyboard with a CNC aluminum case, hot-swap PCB, and brass weight tuned for acoustics and volume assembly. <strong>450+ units shipped&nbsp;worldwide.</strong>
               </p>
               <p class="project-credit">Team of 2 · Phase Studio · Design, sourcing &amp; QC</p>
-              <div class="td-tags"><span class="td-tag">SolidWorks</span><span class="td-tag">Fusion 360</span><span class="td-tag">DFM</span><span class="td-tag">KeyShot</span></div>
+              <p class="project-stack">SolidWorks <span class="stack-sep" aria-hidden="true">·</span> Fusion 360 <span class="stack-sep" aria-hidden="true">·</span> DFM <span class="stack-sep" aria-hidden="true">·</span> KeyShot</p>
             </a>
           </article>
 
@@ -244,7 +242,7 @@
           <article class="project-card thesis-project" data-category="product hardware ux">
             <a href="thesis-project.html" class="card-link-wrapper">
               <div class="project-hero">
-                <picture>
+                <picture class="img-matte">
                   <source srcset="assets/Thesis%20Project/Full%20Concept%20Drawing%20with%20platform%20base%20and%20leggings-mobile.webp 800w, assets/Thesis%20Project/Full%20Concept%20Drawing%20with%20platform%20base%20and%20leggings.webp 1600w" sizes="(max-width: 900px) 92vw, 570px" type="image/webp">
                   <img src="assets/Thesis%20Project/Full%20Concept%20Drawing%20with%20platform%20base%20and%20leggings.webp" style="object-position: center 62%;" alt="Augmented Dance Education smart floor and wearable concept"
                     loading="lazy" decoding="async" width="600" height="400" />
@@ -256,7 +254,7 @@
                 Haptic sensor leggings, a modular pressure-sensing floor, and a mobile dashboard designed from dancer interviews, journey mapping, and affinity analysis to curb overuse&nbsp;injuries.
               </p>
               <p class="project-credit">Solo · Humber College ID thesis · Research, UX &amp; prototyping</p>
-              <div class="td-tags"><span class="td-tag">User research</span><span class="td-tag">UX / IxD</span><span class="td-tag">CLO3D</span><span class="td-tag">Fusion 360</span></div>
+              <p class="project-stack">User research <span class="stack-sep" aria-hidden="true">·</span> UX / IxD <span class="stack-sep" aria-hidden="true">·</span> CLO3D <span class="stack-sep" aria-hidden="true">·</span> Fusion 360</p>
             </a>
           </article>
 
@@ -278,7 +276,7 @@
                 covers my decisions and the design issues I caught that passed the AI's own checks. <strong>Case on rev 3; PCBs not yet&nbsp;ordered.</strong>
               </p>
               <p class="project-credit">Solo · Personal project · Direction, design review &amp; industrial design</p>
-              <div class="td-tags"><span class="td-tag">KiCad 10</span><span class="td-tag">Fusion 360</span><span class="td-tag">Zephyr</span><span class="td-tag">WebHID UI</span></div>
+              <p class="project-stack">KiCad 10 <span class="stack-sep" aria-hidden="true">·</span> Fusion 360 <span class="stack-sep" aria-hidden="true">·</span> Zephyr <span class="stack-sep" aria-hidden="true">·</span> WebHID UI</p>
             </a>
           </article>
 
@@ -298,7 +296,7 @@
                 A remote ESP32 tool programmed in Arduino with a tablet operator UI to extract and weigh 30–80&nbsp;mg samples from CANDU pressure tubes. <strong>Delivered for CAD $96 against a $100&nbsp;budget.</strong>
               </p>
               <p class="project-credit">Team of 4 · Client: Canadian Nuclear Laboratories · Group lead</p>
-              <div class="td-tags"><span class="td-tag">ESP32</span><span class="td-tag">Arduino</span><span class="td-tag">Figma</span><span class="td-tag">Onshape</span></div>
+              <p class="project-stack">ESP32 <span class="stack-sep" aria-hidden="true">·</span> Arduino <span class="stack-sep" aria-hidden="true">·</span> Figma <span class="stack-sep" aria-hidden="true">·</span> Onshape</p>
             </a>
           </article>
         </div>
@@ -309,7 +307,6 @@
     <section id="coursework" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">uOttawa and Humber College</span>
           <h2>Education &amp;&nbsp;coursework</h2>
         </div>
 
@@ -324,28 +321,28 @@
               <li class="course-item">
                 <div class="course-item-head">
                   <strong class="course-name">Computer Architecture I &amp; II</strong>
-                  <span class="course-badge ongoing"><span aria-hidden="true">●</span> ONGOING</span>
+                  <span class="course-badge ongoing">ONGOING</span>
                 </div>
                 <p class="course-desc">Built a lab processor in Arch I; currently covering memory hierarchies, bus protocols, C, and embedded&nbsp;systems.</p>
               </li>
               <li class="course-item">
                 <div class="course-item-head">
                   <strong class="course-name">Circuit Theory I &amp; II, Electronics I</strong>
-                  <span class="course-badge ongoing"><span aria-hidden="true">●</span> ONGOING</span>
+                  <span class="course-badge ongoing">ONGOING</span>
                 </div>
                 <p class="course-desc">Linear DC/AC circuit analysis, op-amps, filters, and semiconductor device modeling (Circuit II &amp; Electronics I scheduled Winter&nbsp;2027).</p>
               </li>
               <li class="course-item">
                 <div class="course-item-head">
                   <strong class="course-name">Engineering Design &amp; Product Development</strong>
-                  <span class="course-badge completed"><span aria-hidden="true">●</span> COMPLETED</span>
+                  <span class="course-badge completed">COMPLETED</span>
                 </div>
                 <p class="course-desc">Requirements translation, trade-off matrices, DFM/DFA, 3D CAD, and client prototype&nbsp;validation.</p>
               </li>
               <li class="course-item">
                 <div class="course-item-head">
                   <strong class="course-name">Mathematics &amp; Applied Physics</strong>
-                  <span class="course-badge completed"><span aria-hidden="true">●</span> COMPLETED</span>
+                  <span class="course-badge completed">COMPLETED</span>
                 </div>
                 <p class="course-desc">Calculus I–III, Linear Algebra, Differential Equations, Physics I, and Electricity &amp; Magnetism (Winter&nbsp;2027).</p>
               </li>
@@ -362,28 +359,28 @@
               <li class="course-item">
                 <div class="course-item-head">
                   <strong class="course-name">Graduation Thesis</strong>
-                  <span class="course-badge completed"><span aria-hidden="true">●</span> COMPLETED</span>
+                  <span class="course-badge completed">COMPLETED</span>
                 </div>
                 <p class="course-desc">Year-long research and hardware/UI prototype — <strong><a href="thesis-project.html">Augmented Dance Education</a></strong>.</p>
               </li>
               <li class="course-item">
                 <div class="course-item-head">
                   <strong class="course-name">UX &amp; Interaction Design</strong>
-                  <span class="course-badge completed"><span aria-hidden="true">●</span> COMPLETED</span>
+                  <span class="course-badge completed">COMPLETED</span>
                 </div>
                 <p class="course-desc">User research, personas, journey and affinity mapping, wireframing, interactive prototyping, and usability&nbsp;testing.</p>
               </li>
               <li class="course-item">
                 <div class="course-item-head">
                   <strong class="course-name">Industrial Design Studios</strong>
-                  <span class="course-badge completed"><span aria-hidden="true">●</span> COMPLETED</span>
+                  <span class="course-badge completed">COMPLETED</span>
                 </div>
                 <p class="course-desc">Ergonomics, concept sketching, form development, materials, manufacturing processes, 3D CAD, and model&nbsp;making.</p>
               </li>
               <li class="course-item">
                 <div class="course-item-head">
                   <strong class="course-name">Visual Communication</strong>
-                  <span class="course-badge completed"><span aria-hidden="true">●</span> COMPLETED</span>
+                  <span class="course-badge completed">COMPLETED</span>
                 </div>
                 <p class="course-desc">Typography, layout, design systems, and technical&nbsp;diagrams.</p>
               </li>
@@ -397,69 +394,68 @@
     <section id="experience" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">2019 to 2026</span>
           <h2>Experience</h2>
         </div>
         <div class="experience-list">
           <div class="experience-item">
-            <div class="experience-header">
+            <p class="experience-meta"><span class="experience-date">Sept 2025 &ndash; June 2026</span><span class="experience-location">Ottawa, ON</span></p>
+            <div class="experience-body">
               <h3>Project Manager</h3>
-              <span class="experience-company">University of Ottawa MakerLabs &ndash; Ottawa, ON</span>
-              <span class="experience-date">Sept 2025 &ndash; June 2026</span>
+              <p class="experience-org">University of Ottawa MakerLabs</p>
+              <ul class="experience-details">
+                <li>Trained and mentored 40+ students across two labs in Arduino, hardware testing, Onshape CAD, 3D printing, and laser&nbsp;cutting.</li>
+                <li>Reviewed student client projects for technical execution, testability, and lab&nbsp;safety, and helped debug circuits and&nbsp;code.</li>
+              </ul>
             </div>
-            <ul class="experience-details">
-              <li>Trained and mentored 40+ students across two labs in Arduino, hardware testing, Onshape CAD, 3D printing, and laser&nbsp;cutting.</li>
-              <li>Reviewed student client projects for technical execution, testability, and lab&nbsp;safety, and helped debug circuits and&nbsp;code.</li>
-            </ul>
           </div>
 
           <div class="experience-item">
-            <div class="experience-header">
+            <p class="experience-meta"><span class="experience-date">Feb 2023 &ndash; July 2024</span><span class="experience-location">Cranbrook, BC</span></p>
+            <div class="experience-body">
               <h3>Floor Lead / Computer Technician</h3>
-              <span class="experience-company">Staples &ndash; Cranbrook, BC</span>
-              <span class="experience-date">Feb 2023 &ndash; July 2024</span>
+              <p class="experience-org">Staples</p>
+              <ul class="experience-details">
+                <li>Diagnosed and repaired desktop and laptop hardware/software faults and explained repairs in plain&nbsp;language.</li>
+                <li>Trained staff, enforced safety protocols, and managed high-value&nbsp;inventory.</li>
+              </ul>
             </div>
-            <ul class="experience-details">
-              <li>Diagnosed and repaired desktop and laptop hardware/software faults and explained repairs in plain&nbsp;language.</li>
-              <li>Trained staff, enforced safety protocols, and managed high-value&nbsp;inventory.</li>
-            </ul>
           </div>
 
           <div class="experience-item">
-            <div class="experience-header">
+            <p class="experience-meta"><span class="experience-date">Jan 2019 &ndash; July 2022</span><span class="experience-location">Toronto, ON</span></p>
+            <div class="experience-body">
               <h3>Co-Founder &amp; Product Lead</h3>
-              <span class="experience-company">Phase Studio &ndash; Toronto, ON</span>
-              <span class="experience-date">Jan 2019 &ndash; July 2022</span>
+              <p class="experience-org">Phase Studio</p>
+              <ul class="experience-details">
+                <li>Took the <a href="Titan65.html">Titan65</a> keyboard from prototype to 450+ units shipped worldwide in a two-person team ($225k+ single-month&nbsp;revenue).</li>
+                <li>Resolved a mid-production PCB defect by sourcing substitute parts and shipping fixes directly, cutting rework cost by&nbsp;65%.</li>
+                <li>Managed DFM and QC across CNC, PCBA, and gasket suppliers in China, and supported 400+ customers on&nbsp;Discord.</li>
+              </ul>
             </div>
-            <ul class="experience-details">
-              <li>Took the <a href="Titan65.html">Titan65</a> keyboard from prototype to 450+ units shipped worldwide in a two-person team ($225k+ single-month&nbsp;revenue).</li>
-              <li>Resolved a mid-production PCB defect by sourcing substitute parts and shipping fixes directly, cutting rework cost by&nbsp;65%.</li>
-              <li>Managed DFM and QC across CNC, PCBA, and gasket suppliers in China, and supported 400+ customers on&nbsp;Discord.</li>
-            </ul>
           </div>
 
           <div class="experience-item">
-            <div class="experience-header">
+            <p class="experience-meta"><span class="experience-date">Apr 2022 &ndash; July 2022</span><span class="experience-location">Toronto, ON</span></p>
+            <div class="experience-body">
               <h3>Freelance 3D Designer</h3>
-              <span class="experience-company">Automotive Parts Manufacturers&rsquo; Association (APMA) &ndash; Toronto, ON</span>
-              <span class="experience-date">Apr 2022 &ndash; July 2022</span>
+              <p class="experience-org">Automotive Parts Manufacturers&rsquo; Association (APMA)</p>
+              <ul class="experience-details">
+                <li>Modeled 3D product assets in SolidWorks and Fusion 360 for CES 2023&nbsp;demonstrations.</li>
+                <li>Built wireframes, interactive prototypes, and micro-interaction animations in Figma and After Effects, coordinating weekly UI/UX deliverables between international engineering teams and the&nbsp;CTO.</li>
+              </ul>
             </div>
-            <ul class="experience-details">
-              <li>Modeled 3D product assets in SolidWorks and Fusion 360 for CES 2023&nbsp;demonstrations.</li>
-              <li>Built wireframes, interactive prototypes, and micro-interaction animations in Figma and After Effects, coordinating weekly UI/UX deliverables between international engineering teams and the&nbsp;CTO.</li>
-            </ul>
           </div>
 
           <div class="experience-item">
-            <div class="experience-header">
+            <p class="experience-meta"><span class="experience-date">Nov 2021 &ndash; May 2022</span><span class="experience-location">Toronto, ON</span></p>
+            <div class="experience-body">
               <h3>Design Researcher</h3>
-              <span class="experience-company">Humber College &ndash; Toronto, ON</span>
-              <span class="experience-date">Nov 2021 &ndash; May 2022</span>
+              <p class="experience-org">Humber College</p>
+              <ul class="experience-details">
+                <li>Built CAD models and functional prototypes to evaluate manufacturing feasibility of product&nbsp;concepts.</li>
+                <li>Ran design workshops and coordinated cross-faculty project&nbsp;deliverables.</li>
+              </ul>
             </div>
-            <ul class="experience-details">
-              <li>Built CAD models and functional prototypes to evaluate manufacturing feasibility of product&nbsp;concepts.</li>
-              <li>Ran design workshops and coordinated cross-faculty project&nbsp;deliverables.</li>
-            </ul>
           </div>
         </div>
         <div class="experience-resume">
@@ -472,7 +468,6 @@
     <section id="skills" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Tools</span>
           <h2>Skills &amp; lab tools</h2>
         </div>
         <div class="skills-grid">
@@ -562,7 +557,6 @@
       <div class="container contact-grid">
         <div class="contact-info">
           <div class="section-head">
-            <span class="eyebrow">Ottawa, ON</span>
             <h2>Contact</h2>
           </div>
           <p class="contact-subtext">
