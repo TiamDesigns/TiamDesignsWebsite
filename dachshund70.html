@@ -185,11 +185,147 @@
       </div>
     </section>
 
-    <!-- 02: Division of labour -->
-    <section class="section section-alt">
+    <!-- 02: How the design evolved -->
+    <section class="section section-alt" id="evolution">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">02</span> <span class="eyebrow-slash">//</span> 09</span>
+          <h2>How the design evolved</h2>
+        </div>
+        <p class="section-lead">
+          The case has gone through four stages in five weeks. At each one the AI built the geometry and I reviewed it,
+          wrote the list of changes and made the calls. The older renders stay here so you can see what the AI produced
+          on its own and where my direction took it.
+        </p>
+
+        <div class="two-col-grid" style="margin-top: 2rem; align-items: start;">
+          <div>
+            <h3 class="subhead-mono">Stage 01 // Rev 1, Oct 27&ndash;29: generated from a script</h3>
+            <p>
+              The AI wrote a CadQuery script that built the whole case from parameters and from the plate's own outline:
+              top and bottom shells at a 7&deg; typing angle, a brass weight shaped like a dog bone and eight gasket socks.
+            </p>
+            <p>I reviewed every export in Fusion 360 and sent the changes back:</p>
+            <ul class="feature-list">
+              <li>Caught the roller encoder mounted the wrong way, and a roller push switch nobody could press</li>
+              <li>Pointed out the uncovered screen, the plate showing beside the arrow keys and the exposed 510 g weight</li>
+              <li>Dropped the script and moved the case into Fusion 360, where I can review and edit the model directly</li>
+            </ul>
+          </div>
+          <div>
+            <figure class="tech-figure">
+              <picture>
+                <source srcset="assets/Dachshund70/01-front-left-mobile.webp" media="(max-width: 768px)" type="image/webp">
+                <source srcset="assets/Dachshund70/01-front-left.webp" type="image/webp">
+                <img width="1603" height="1001" src="assets/Dachshund70/01-front-left.jpg" alt="The AI's first case design, generated from a CadQuery script" class="feature-image" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Rev 1 as the script generated it, at 7&deg;.</figcaption>
+            </figure>
+            <figure class="tech-figure tech-figure--spaced" style="margin-top: 1.5rem;">
+              <picture>
+                <source srcset="assets/Dachshund70/rev1-exploded-mobile.webp" media="(max-width: 768px)" type="image/webp">
+                <source srcset="assets/Dachshund70/rev1-exploded.webp" type="image/webp">
+                <img width="1325" height="828" src="assets/Dachshund70/rev1-exploded.jpg" alt="Exploded view of the rev 1 case: top frame, plate and PCB, bottom shell and weight" class="feature-image" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Rev 1 exploded: top frame, plate and boards, bottom shell and weight.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="two-col-grid" style="margin-top: 3rem; align-items: start;">
+          <div>
+            <h3 class="subhead-mono">Stage 02 // Rev 2, Nov 3: rebuilt in Fusion 360</h3>
+            <p>
+              The AI rebuilt the case in Fusion 360 by writing Python against Fusion's API, so the model can be regenerated
+              from scripts in the repo. Rev 2 sat at 4&deg;, with top and bottom aluminium blocks, an accent ring between
+              them, a stepped floor and a 331 g brass weight underneath.
+            </p>
+            <p>
+              Working inside Fusion showed a limit of the AI. Rolling the timeline back and forward reset every imported
+              part to the origin, and the scripts had to put them back each time.
+            </p>
+            <ul class="feature-list">
+              <li>Picked Fredoka for the weight's engraving, to match the Doghouse Boards logo on the PCB</li>
+            </ul>
+          </div>
+          <figure class="tech-figure">
+            <picture>
+              <source srcset="assets/Dachshund70/rev2-three-quarter-mobile.webp" media="(max-width: 768px)" type="image/webp">
+              <source srcset="assets/Dachshund70/rev2-three-quarter.webp" type="image/webp">
+              <img width="1600" height="900" src="assets/Dachshund70/rev2-three-quarter.jpg" alt="Case rev 2 in Fusion 360 with keycaps, the roller and the screen" class="feature-image" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Rev 2, the first case modelled in Fusion 360.</figcaption>
+          </figure>
+        </div>
+
+        <div class="two-col-grid" style="margin-top: 3rem; align-items: start;">
+          <div>
+            <h3 class="subhead-mono">Stage 03 // Rev 3, Nov 16&ndash;24: my 14-point review</h3>
+            <p>
+              After reviewing rev 2 I wrote a 14-point list of changes, and the AI worked through it in Fusion. The brass
+              weight went. The floor under the keys became one surface for 3 mm of foam, the gasket retainers moved into the
+              bottom shell and the screen window was matched to the roller opening. When both shells had picked up too many
+              leftover faces to machine cleanly, I had them rebuilt from scratch.
+            </p>
+            <ul class="feature-list">
+              <li>Plate, PCB and keycaps 2 mm lower, on a 1.2 mm floor with room for 3 mm of foam</li>
+              <li>A thinner 7 mm battery, turned and moved to the back</li>
+              <li>Eight hidden M3 countersunk screws into heat-set inserts</li>
+            </ul>
+          </div>
+          <figure class="tech-figure">
+            <picture>
+              <source srcset="assets/Dachshund70/rev3-top-a-mobile.webp" media="(max-width: 768px)" type="image/webp">
+              <source srcset="assets/Dachshund70/rev3-top-a.webp" type="image/webp">
+              <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-a.jpg" alt="Case rev 3 with top shell A" class="feature-image" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Rev 3 with top shell A: 4&deg;, lower, the accent ring at the seam, and the roller and screen in one column.</figcaption>
+          </figure>
+        </div>
+
+        <div class="two-col-grid" style="margin-top: 2rem; align-items: start;">
+          <div>
+            <h3 class="subhead-mono">Two Top Shells, One Choice</h3>
+            <p>
+              I asked for a second top shell to compare against the sloped one: shell B, with flat sides and a front thumb
+              slope. Both use the same bottom shell, plate and boards. I chose shell A for production. It also needs less
+              aluminium (131 cm&sup3; against 166 cm&sup3;), which matters on a CNC quote.
+            </p>
+          </div>
+          <figure class="tech-figure">
+            <picture>
+              <source srcset="assets/Dachshund70/rev3-top-b-mobile.webp" media="(max-width: 768px)" type="image/webp">
+              <source srcset="assets/Dachshund70/rev3-top-b.webp" type="image/webp">
+              <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-b.jpg" alt="Case rev 3 with the alternative top shell B, flat sides and a thumb slope" class="feature-image" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Shell B, the alternative I compared against: flat sides with a front thumb slope.</figcaption>
+          </figure>
+        </div>
+
+        <div class="highlight-card" style="margin-top: 3rem;">
+          <h3 class="subhead-mono subhead-mono--accent">Stage 04 // Nov 25&ndash;30: getting it ready to print</h3>
+          <p>
+            Now the case is being prepared for test prints on a Bambu Lab A1, split into halves that fit its bed. It went
+            through eleven print sets (v12 to v22) in six days, each one changed from my review of the last. The screen
+            also changed to a 2.7&Prime; touch e-paper panel with a front light. I had the 3.7&Prime; and 2.9&Prime; panels
+            tried first and dropped them: one made the case 27 mm wider and the other had no room to fold its ribbon.
+          </p>
+          <ul class="feature-list">
+            <li>Rejected a screen slot and two-screw tray that would droop and were too complex to print</li>
+            <li>Had the joint and roof over the USB hub removed, since they were the overhangs spoiling the print</li>
+            <li>Took the laptop and USB icons off the back ports as too detailed, and kept one small paw print for the port to the computer</li>
+            <li>Kept everything off the mainboard so it floats for typing feel, so the screen support screws to the bottom shell</li>
+            <li>Spotted hairline sliver faces on the accent ring and a lip of up to 0.8 mm left by an old fill, both of which the AI had missed</li>
+            <li>Asked for the plate to follow the bezel openings and for every gap around the screen and roller to match the 3.81 mm lanes between keys</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- 03: Division of labour -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 09</span>
           <h2>Who did what</h2>
         </div>
         <p class="section-lead">
@@ -242,11 +378,11 @@
       </div>
     </section>
 
-    <!-- 03: Decisions -->
-    <section class="section">
+    <!-- 04: Decisions -->
+    <section class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 09</span>
+          <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 09</span>
           <h2>Decisions I made</h2>
         </div>
         <p class="section-lead">
@@ -320,11 +456,11 @@
       </div>
     </section>
 
-    <!-- 04: What I caught -->
-    <section class="section section-alt" id="catches">
+    <!-- 05: What I caught -->
+    <section class="section" id="catches">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 09</span>
+          <span class="eyebrow"><span class="eyebrow-num">05</span> <span class="eyebrow-slash">//</span> 09</span>
           <h2>Issues I caught</h2>
         </div>
         <p class="section-lead">
@@ -432,63 +568,6 @@
       </div>
     </section>
 
-    <!-- 05: How the design changed -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">05</span> <span class="eyebrow-slash">//</span> 09</span>
-          <h2>How the design changed</h2>
-        </div>
-        <p class="section-lead">
-          The AI's first case was a parametric CadQuery script at a 7&deg; typing angle. I moved the case into Fusion 360,
-          where I can review and edit the model directly, and directed three revisions from there. Rev 3 came from a
-          14-point list I wrote after reviewing rev 2.
-        </p>
-        <div class="two-col-grid">
-          <figure class="tech-figure">
-            <picture>
-              <source srcset="assets/Dachshund70/01-front-left-mobile.webp" media="(max-width: 768px)" type="image/webp">
-              <source srcset="assets/Dachshund70/01-front-left.webp" type="image/webp">
-              <img width="1603" height="1001" src="assets/Dachshund70/01-front-left.jpg" alt="The AI's first case design, generated from a CadQuery script" class="feature-image" loading="lazy" decoding="async">
-            </picture>
-            <figcaption>Where it started: the AI's first case, generated from a script at 7&deg;.</figcaption>
-          </figure>
-          <figure class="tech-figure">
-            <picture>
-              <source srcset="assets/Dachshund70/rev3-top-a-mobile.webp" media="(max-width: 768px)" type="image/webp">
-              <source srcset="assets/Dachshund70/rev3-top-a.webp" type="image/webp">
-              <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-a.jpg" alt="Case rev 3 with top shell A" class="feature-image" loading="lazy" decoding="async">
-            </picture>
-            <figcaption>Rev 3: 4&deg;, lower, a laser-cut accent ring at the seam, and the roller and screen in one column.</figcaption>
-          </figure>
-        </div>
-        <div class="two-col-grid" style="margin-top: 2rem; align-items: start;">
-          <div>
-            <h3 class="subhead-mono">Two Top Shells, One Choice</h3>
-            <p>
-              I asked for a second top shell to compare against the sloped one: shell B, with flat sides and a front thumb
-              slope. Both use the same bottom shell, plate and boards. I chose shell A for production. It also needs less aluminium
-              (131 cm&sup3; against 166 cm&sup3;), which matters on a CNC quote.
-            </p>
-            <ul class="feature-list">
-              <li>Plate, PCB and keycaps 2 mm lower, on a 1.2 mm floor with room for 3 mm of foam</li>
-              <li>A thinner 7 mm battery, turned and moved to the back</li>
-              <li>Eight hidden M3 countersunk screws into heat-set inserts</li>
-              <li>A split PETG version of the case for test prints on a 256 mm printer bed</li>
-            </ul>
-          </div>
-          <figure class="tech-figure">
-            <picture>
-              <source srcset="assets/Dachshund70/rev3-top-b-mobile.webp" media="(max-width: 768px)" type="image/webp">
-              <source srcset="assets/Dachshund70/rev3-top-b.webp" type="image/webp">
-              <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-b.jpg" alt="Case rev 3 with the alternative top shell B, flat sides and a thumb slope" class="feature-image" loading="lazy" decoding="async">
-            </picture>
-            <figcaption>Shell B, the alternative I compared against: flat sides with a front thumb slope.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
     <!-- 06: Schedule -->
     <section class="section section-alt" id="schedule">
       <div class="container">
@@ -497,7 +576,7 @@
           <h2>Status &amp; schedule</h2>
         </div>
         <p class="section-lead">
-          The electronics and firmware are done on paper and on a PC, and I'm finishing the case and the screen now. I'm
+          The electronics and firmware are done on paper and on a PC, and the case is being prepared for test prints with a 2.7&Prime; touch e-paper screen. I'm
           also designing a wired version alongside it, with an RP2350 and a USB hub on the back. The next steps, in order:
         </p>
         <div class="highlight-card">
@@ -636,7 +715,7 @@
           <span class="eyebrow"><span class="eyebrow-num">09</span> <span class="eyebrow-slash">//</span> 09</span>
           <h2>Renders &amp; project files</h2>
         </div>
-        <p class="section-lead">Rev 3 renders from the Fusion 360 model. Nothing has been machined yet.</p>
+        <p class="section-lead">Renders from the Fusion 360 model, newest first, then the earlier designs. Nothing has been machined yet.</p>
         <div class="gallery-grid" style="margin-top: 2rem;">
           <figure class="tech-figure">
             <picture>
@@ -653,6 +732,38 @@
               <img width="1800" height="1000" src="assets/Dachshund70/rev3-bottom-shell.jpg" alt="Rev 3 bottom shell with the retainer bars and battery bay" loading="lazy" decoding="async">
             </picture>
             <figcaption>The rebuilt bottom shell: one plain cavity, retainer bars and the battery bay.</figcaption>
+          </figure>
+          <figure class="tech-figure">
+            <picture>
+              <source srcset="assets/Dachshund70/rev2-right-end-mobile.webp" media="(max-width: 768px)" type="image/webp">
+              <source srcset="assets/Dachshund70/rev2-right-end.webp" type="image/webp">
+              <img width="1600" height="900" src="assets/Dachshund70/rev2-right-end.jpg" alt="Right end of case rev 2 with the roller, the accent ring line and the keycap profiles" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Rev 2 from the right end: the roller beside the keycap rows and the accent ring at the seam.</figcaption>
+          </figure>
+          <figure class="tech-figure">
+            <picture>
+              <source srcset="assets/Dachshund70/rev2-weight-mobile.webp" media="(max-width: 768px)" type="image/webp">
+              <source srcset="assets/Dachshund70/rev2-weight.webp" type="image/webp">
+              <img width="1600" height="900" src="assets/Dachshund70/rev2-weight.jpg" alt="Brass weight on the underside of case rev 2, engraved with a dachshund and the word Dachshund70" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Rev 2 underside: the brass weight with its engraving in Fredoka. Rev 3 dropped the weight.</figcaption>
+          </figure>
+          <figure class="tech-figure">
+            <picture>
+              <source srcset="assets/Dachshund70/rev1-back-right-mobile.webp" media="(max-width: 768px)" type="image/webp">
+              <source srcset="assets/Dachshund70/rev1-back-right.webp" type="image/webp">
+              <img width="1624" height="1015" src="assets/Dachshund70/rev1-back-right.jpg" alt="Back of the rev 1 case generated by the CadQuery script, with the USB-C port and roller" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Rev 1 from the back, as the AI first generated it.</figcaption>
+          </figure>
+          <figure class="tech-figure">
+            <picture>
+              <source srcset="assets/Dachshund70/rev1-thumb-scoop-mobile.webp" media="(max-width: 768px)" type="image/webp">
+              <source srcset="assets/Dachshund70/rev1-thumb-scoop.webp" type="image/webp">
+              <img width="1800" height="1100" src="assets/Dachshund70/rev1-thumb-scoop.jpg" alt="Close-up of the rev 1 case front edge showing the thumb scoop and the bezel tongue beside the arrow keys" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Rev 1 close-up: the thumb scoop along the front and the bezel tongue that covers the plate beside the arrow keys.</figcaption>
           </figure>
         </div>
 
