@@ -131,7 +131,7 @@
     --surface: #1e2430;
     --surface-alt: #262d3b;
     --ink: #e6eaf0;
-    --ink-strong: #ffffff;
+    --ink-strong: #e6eaf0;
     --muted: #9aa3b2;
     --muted-alt: #a7afbd;
     --sage: #8bb85a;
@@ -168,7 +168,7 @@
   --surface: #1e2430;
   --surface-alt: #262d3b;
   --ink: #e6eaf0;
-  --ink-strong: #ffffff;
+  --ink-strong: #e6eaf0;
   --muted: #9aa3b2;
   --muted-alt: #a7afbd;
   --sage: #8bb85a;
@@ -3308,7 +3308,7 @@ figcaption,
   margin-top: 0.75rem;
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: #ffffff;
+  color: var(--frost);
   text-align: center;
   max-width: 700px;
   line-height: 1.4;
@@ -4225,7 +4225,7 @@ figure img[tabindex="0"]:focus-visible {
    ========================================================================== */
 .model-viewer {
   --viewer-stage-top: #ffffff;
-  --viewer-stage-bottom: #dfe4eb;
+  --viewer-stage-bottom: #e1e5eb;
   --viewer-grid: rgba(18, 22, 31, 0.06);
   position: relative;
   isolation: isolate;
@@ -4236,14 +4236,14 @@ figure img[tabindex="0"]:focus-visible {
 }
 
 :root[data-theme="dark"] .model-viewer {
-  --viewer-stage-top: #2a3242;
+  --viewer-stage-top: #262d3b;
   --viewer-stage-bottom: #171c27;
   --viewer-grid: rgba(230, 234, 240, 0.05);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .model-viewer {
-    --viewer-stage-top: #2a3242;
+    --viewer-stage-top: #262d3b;
     --viewer-stage-bottom: #171c27;
     --viewer-grid: rgba(230, 234, 240, 0.05);
   }
