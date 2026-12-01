@@ -7,7 +7,7 @@
 - [Home](https://tiamdesigns.com/): Portfolio overview, selected hardware and UX/HCI projects, education, experience, skills, and contact form.
 - [Titan65 Custom Mechanical Keyboard](https://tiamdesigns.com/Titan65.html): Gasket-mounted 65% CNC aluminum mechanical keyboard with brass weight and overseas manufacturing (450+ units shipped worldwide).
 - [Augmented Dance Education (Thesis)](https://tiamdesigns.com/thesis-project.html): Humber College Industrial Design thesis combining wearable haptic compression leggings, modular pressure-sensing floor tiles, and a mobile biofeedback UI.
-- [Dachshund60F AI-Assisted Keyboard](https://tiamdesigns.com/dachshund60f.html): Tri-mode (USB, BLE, 2.4 GHz) 60% mechanical keyboard featuring KiCad PCBs, Zephyr firmware, WebHID configurator, CNC case, and interactive 3D viewer.
+- [Dachshund70: Testing AI on Hardware Development](https://tiamdesigns.com/dachshund70.html): Tri-mode (USB, BLE, 2.4 GHz) keyboard designed with AI doing the legwork, covering Tiam's design decisions and the physical and manufacturing issues Tiam caught in the AI's work. KiCad PCBs, Zephyr firmware, WebHID configurator and a Fusion 360 CNC case (rev 3).
 - [Sample Subway Nuclear Tube Sampler](https://tiamdesigns.com/sample-subway.html): ESP32-controlled electromechanical pressure-tube sampling tool built for Canadian Nuclear Laboratories (CAD $96.19 BOM) with interactive 3D viewer and project deliverables.
 
 ## Resumes
