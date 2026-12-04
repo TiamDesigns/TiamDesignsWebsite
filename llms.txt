@@ -1,20 +1,21 @@
 # Tiam Designs
 
-> Tiam Bennett is an Industrial Design graduate (Humber College) and Electrical Engineering student (University of Ottawa) in Ottawa, ON, designing interactive hardware, user interfaces, PCBs, enclosures, and embedded firmware end to end.
+> Tiam Bennett is an Electrical Engineering student (University of Ottawa) with an Industrial Design degree (Humber College), based in Ottawa, ON. Tiam has taken hardware from CAD to 450+ units sold and is looking for summer 2027 roles in hardware product development, manufacturing, design engineering and technical program work.
 
 ## Portfolio & Case Studies
 
-- [Home](https://tiamdesigns.com/): Portfolio overview, selected hardware and UX/HCI projects, education, experience, skills, and contact form.
-- [Titan65 Custom Mechanical Keyboard](https://tiamdesigns.com/Titan65.html): Gasket-mounted 65% CNC aluminum mechanical keyboard with brass weight and overseas manufacturing (450+ units shipped worldwide).
-- [Augmented Dance Education (Thesis)](https://tiamdesigns.com/thesis-project.html): Humber College Industrial Design thesis combining wearable haptic compression leggings, modular pressure-sensing floor tiles, and a mobile biofeedback UI.
-- [Dachshund70: Testing AI on Hardware Development](https://tiamdesigns.com/dachshund70.html): Tri-mode (USB, BLE, 2.4 GHz) keyboard designed with AI doing the legwork, covering Tiam's design decisions and the physical and manufacturing issues Tiam caught in the AI's work. KiCad PCBs, Zephyr firmware, WebHID configurator and a Fusion 360 CNC case (rev 3).
+- [Home](https://tiamdesigns.com/): Portfolio overview, selected hardware projects, education, experience, skills, and contact form.
 - [Sample Subway Nuclear Tube Sampler](https://tiamdesigns.com/sample-subway.html): ESP32-controlled electromechanical pressure-tube sampling tool built for Canadian Nuclear Laboratories (CAD $96.19 BOM) with interactive 3D viewer and project deliverables.
+- [Titan65 Custom Mechanical Keyboard](https://tiamdesigns.com/Titan65.html): Gasket-mounted 65% CNC aluminum mechanical keyboard with brass weight and overseas manufacturing (450+ units sold), including the production problems Tiam fixed.
+- [LockAble Wheelchair Screen Lock](https://tiamdesigns.com/lockable.html): Clamp-on lock that keeps a power wheelchair's control screen still when pressed and releases by hand for transfers. uOttawa client project, 2026; Tiam led the team and did most of the CAD and printing.
+- [Dachshund70: Testing AI on Hardware Development](https://tiamdesigns.com/dachshund70.html): Tri-mode (USB, BLE, 2.4 GHz) keyboard designed with AI doing the legwork, covering Tiam's design decisions and the physical and manufacturing issues Tiam caught in the AI's work. KiCad PCBs, Zephyr firmware, WebHID configurator and a Fusion 360 CNC case (rev 3).
+- [Augmented Dance Education (Thesis)](https://tiamdesigns.com/thesis-project.html): Humber College Industrial Design thesis combining wearable haptic compression leggings, modular pressure-sensing floor tiles, and a mobile biofeedback UI.
 
 ## Resumes
 
-- [Hardware & Embedded Engineering Resume (PDF)](https://tiamdesigns.com/assets/TiamBennett_Resume_Hardware_Embedded.pdf): Tailored for electrical engineering, PCB layout, embedded C/C++, and lab bring-up roles.
-- [Industrial Design & Product Engineering Resume (PDF)](https://tiamdesigns.com/assets/TiamBennett_Resume_Industrial_Design.pdf): Tailored for 3D CAD, DFM/DFA, CNC manufacturing, ergonomics, and physical prototyping roles.
-- [UX, Interaction Design & HCI Resume (PDF)](https://tiamdesigns.com/assets/TiamBennett_Resume_UX_HCI.pdf): Tailored for user research, usability testing, Figma prototyping, and physical-digital systems roles.
+- [Hardware Product & Manufacturing Resume (PDF)](https://tiamdesigns.com/assets/TiamBennett_Resume_Hardware_Product.pdf): Tailored for hardware product development, NPI, manufacturing and prototyping roles.
+- [Technical Program & Project Coordination Resume (PDF)](https://tiamdesigns.com/assets/TiamBennett_Resume_Technical_Program.pdf): Tailored for technical program and project coordination roles at hardware companies.
+- [Design Engineering & Hardware UX Resume (PDF)](https://tiamdesigns.com/assets/TiamBennett_Resume_Design_Engineering.pdf): Tailored for design engineering, product design and hardware UX roles.
 
 ## Links
 

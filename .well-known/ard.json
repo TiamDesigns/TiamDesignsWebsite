@@ -11,9 +11,9 @@
       "displayName": "Tiam Designs LLM Site Summary",
       "type": "text/markdown",
       "url": "https://tiamdesigns.com/llms.txt",
-      "description": "Structured Markdown overview of Tiam Bennett's industrial design, UX/HCI, and electrical engineering portfolio, case studies, and resumes.",
+      "description": "Structured Markdown overview of Tiam Bennett's hardware product design, industrial design and electrical engineering portfolio, case studies, and resumes.",
       "representativeQueries": [
-        "summarize Tiam Bennett's hardware and UX portfolio",
+        "summarize Tiam Bennett's hardware portfolio",
         "find Tiam Designs case studies and resumes",
         "what engineering projects has Tiam Bennett built"
       ]

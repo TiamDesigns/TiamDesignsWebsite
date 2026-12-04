@@ -30,7 +30,7 @@ describe('Sample Subway Hero & Header UI', () => {
     expect(text).toContain('Eden Irwin (Chem Eng)');
     expect(text).toContain('Professor David Knox');
     expect(text).toContain('group lead');
-    expect(text).toContain('rotated responsibilities');
+    expect(text).toContain('wrote all of the firmware');
   });
 
   it('leads the hero kicker with a terracotta // and no glow (design system eyebrow)', () => {
