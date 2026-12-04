@@ -16,7 +16,7 @@ describe('Deploy build', () => {
   });
 
   it('publishes every page and the deploy config files', () => {
-    ['index.html', 'sample-subway.html', 'Titan65.html', 'thesis-project.html', 'dachshund70.html', '404.html', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', 'manifest.webmanifest', '.well-known/ard.json']
+    ['index.html', 'sample-subway.html', 'Titan65.html', 'thesis-project.html', 'dachshund70.html', 'lockable.html', '404.html', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', 'manifest.webmanifest', '.well-known/ard.json']
       .forEach(file => expect(fs.existsSync(path.join(outDir, file))).toBe(true));
   });
 
@@ -49,7 +49,7 @@ describe('Deploy build', () => {
       }
       return total;
     }
-    expect(countFiles(outDir)).toBeLessThan(220);
+    expect(countFiles(outDir)).toBeLessThan(240);
   });
 
   it('leaves tooling and tests out of the deploy', () => {
