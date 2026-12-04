@@ -34,7 +34,7 @@ describe('Notable Coursework Section & Sample Subway Accuracy', () => {
       document.documentElement.innerHTML = subwayHtml;
 
       // Spec detail
-      expect(subwayHtml).toContain('ESP32-WROOM-C3 Microcontroller (Arduino Firmware)');
+      expect(subwayHtml).toContain('ESP32-C3-WROOM Microcontroller (Arduino Firmware)');
 
       // Firmware section title and intro
       const firmwareSection = document.getElementById('firmware');
