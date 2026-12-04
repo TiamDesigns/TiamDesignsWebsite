@@ -6,9 +6,17 @@ const os = require('os');
 const { execFileSync } = require('child_process');
 
 const root = path.join(__dirname, '..');
-const assetsDir = path.join(root, 'assets');
+// Site copies go to assets/ and never include a phone number. For a private copy to send
+// employers, run with RESUME_PHONE="..." RESUME_OUT_DIR="<folder outside the repo>".
+const PHONE = process.env.RESUME_PHONE || '';
+const assetsDir = process.env.RESUME_OUT_DIR || path.join(root, 'assets');
+if (PHONE && !process.env.RESUME_OUT_DIR) {
+  throw new Error('RESUME_PHONE needs RESUME_OUT_DIR so the phone number stays off the public site.');
+}
 
 const BROWSER_CANDIDATES = [
+  process.env.CHROME_PATH,
+  '/opt/pw-browsers/chromium',
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
@@ -17,7 +25,7 @@ const BROWSER_CANDIDATES = [
 
 function findBrowser() {
   for (const candidate of BROWSER_CANDIDATES) {
-    if (fs.existsSync(candidate)) return candidate;
+    if (candidate && fs.existsSync(candidate)) return candidate;
   }
   throw new Error('Could not find Chrome or Edge executable for PDF generation.');
 }
@@ -66,334 +74,234 @@ const AWARDS = [
 
 const LANGUAGES = 'English (native), Mandarin (intermediate)';
 
+// Shared entries, reused across the three tracks so every version states the same facts.
+const MAKERLABS = {
+  title: 'Project Manager',
+  dates: 'Sept 2025 – June 2026',
+  org: 'University of Ottawa MakerLabs',
+  location: 'Ottawa, ON',
+};
+const STAPLES = {
+  title: 'Floor Lead / Computer Technician',
+  dates: 'Feb 2023 – July 2024',
+  org: 'Staples · Cranbrook, BC',
+};
+const PHASE = {
+  title: 'Co-Founder and Product Lead',
+  dates: 'Jan 2019 – July 2022',
+  org: 'Phase Studio',
+  location: 'Toronto, ON',
+};
+const APMA = {
+  title: 'Freelance 3D Designer',
+  dates: 'Apr 2022 – July 2022',
+  org: 'Automotive Parts Manufacturers’ Association (APMA)',
+  location: 'Toronto, ON',
+};
+const HUMBER_RESEARCH = {
+  title: 'Design Researcher',
+  dates: 'Nov 2021 – May 2022',
+  org: 'Humber College',
+  location: 'Toronto, ON',
+};
+
+const LOCKABLE = {
+  title: 'LockAble — Wheelchair Control Screen Lock',
+  dates: '2026',
+  org: 'University of Ottawa (GNG2101) · Client project · Lead, CAD & printing',
+  linkText: 'tiamdesigns.com/lockable',
+  linkUrl: 'https://tiamdesigns.com/lockable.html',
+};
+const SUBWAY = {
+  title: 'Sample Subway — Nuclear Pressure Tube Sampler',
+  dates: '2025',
+  org: 'University of Ottawa / Canadian Nuclear Laboratories · Group Lead',
+  linkText: 'tiamdesigns.com/sample-subway',
+  linkUrl: 'https://tiamdesigns.com/sample-subway.html',
+};
+const DACHSHUND = {
+  title: 'Dachshund70 — Testing AI on Hardware Development',
+  dates: '2026 – Present',
+  org: 'Personal project · AI-assisted',
+  linkText: 'tiamdesigns.com/dachshund70',
+  linkUrl: 'https://tiamdesigns.com/dachshund70.html',
+};
+
 const RESUMES = [
   {
-    filename: 'TiamBennett_Resume_Hardware_Embedded.pdf',
+    filename: 'TiamBennett_Resume_Hardware_Product.pdf',
     alsoCopyTo: 'TiamBennett_Resume.pdf',
-    roleTag: 'Hardware & Embedded Engineering',
+    roleTag: 'Hardware Product & Manufacturing',
     summary:
-      'Electrical Engineering student at the University of Ottawa with a completed Bachelor of Industrial Design. Co-founded Phase Studio and took the Titan65 keyboard from prototype to 450+ units shipped worldwide. Seeking hardware, embedded systems, and validation internships.',
+      'Electrical Engineering student at the University of Ottawa with a completed Bachelor of Industrial Design. Co-founded Phase Studio and took the Titan65 keyboard from prototype to 450+ units sold, running sourcing, QC and production fixes with overseas suppliers. Seeking summer 2027 internships in hardware product development, NPI and manufacturing.',
     education: [
-      {
-        ...EDUCATION_BASE[0],
-        note: 'Coursework: Computer Architecture (RISC-V processor design), Digital Logic, Circuit Theory, Engineering Design',
-      },
+      { ...EDUCATION_BASE[0], note: 'Coursework: Engineering Design, Circuit Theory, Computer Architecture (embedded C)' },
       EDUCATION_BASE[1],
     ],
     experience: [
       {
-        title: 'Project Manager',
-        dates: 'Sept 2025 – June 2026',
-        org: 'University of Ottawa MakerLabs',
-        location: 'Ottawa, ON',
+        ...MAKERLABS,
         bullets: [
-          'Mentored 40+ students across two labs in microcontroller prototyping, hardware testing, Onshape CAD, 3D printing, and laser cutting.',
-          'Reviewed student client projects for technical execution, testability, and lab safety; debugged circuits, firmware, and lab equipment.',
+          'Taught and mentored 40+ students across two labs in Arduino, hardware testing, Onshape CAD, 3D printing and laser cutting.',
+          'Reviewed student client projects for technical execution, testability and lab safety; helped debug circuits and code.',
+        ],
+      },
+      { ...STAPLES, compact: 'Diagnosed and repaired customer computer hardware and software faults; trained store staff.' },
+      {
+        ...PHASE,
+        bullets: [
+          'Took the Titan65 keyboard from prototype to 450+ units sold worldwide ($225,000+ single-month revenue).',
+          'Fixed production defects: designed drain plugs for tapped holes to stop finish drips, and halved adhesive-feet cost while consolidating suppliers.',
+          'Diagnosed a shorting reset switch in KiCad; avoided a proposed plate rework by sending customers stabilizers, at 65% less cost.',
+          'Ran QC and shipping to overseas fulfilment with a factory I sourced in China; supported 400+ customers on Discord.',
         ],
       },
       {
-        title: 'Floor Lead / Computer Technician',
-        dates: 'Feb 2023 – July 2024',
-        org: 'Staples · Cranbrook, BC',
-        compact: 'Diagnosed and repaired customer computer hardware and software faults; trained store staff.',
-      },
-      {
-        title: 'Co-Founder and Product Lead',
-        dates: 'Jan 2019 – July 2022',
-        org: 'Phase Studio',
-        location: 'Toronto, ON',
-        bullets: [
-          'Took the Titan65 keyboard from prototype to 450+ units shipped worldwide ($225,000+ single-month revenue).',
-          'Resolved mid-production PCB defects with substitute components, avoiding full board rework and cutting fix cost by 65%.',
-          'Managed DFM, sourcing, and QC across CNC and PCBA suppliers in China; supported 400+ customers via Discord.',
-        ],
-      },
-      {
-        title: 'Freelance 3D Designer',
-        dates: 'Apr 2022 – July 2022',
-        org: 'Automotive Parts Manufacturers’ Association (APMA)',
-        location: 'Toronto, ON',
-        bullets: [
-          'Modeled 3D product assets in SolidWorks and Fusion 360 for CES 2023 demos; built UI/UX prototypes in Figma.',
-          'Relayed technical requirements between international engineering teams and the CTO.',
-        ],
-      },
-      {
-        title: 'Design Researcher',
-        dates: 'Nov 2021 – May 2022',
-        org: 'Humber College',
-        location: 'Toronto, ON',
-        bullets: [
-          'Built CAD models and functional prototypes to evaluate manufacturing feasibility; ran cross-faculty design workshops.',
-        ],
+        ...APMA,
+        bullets: ['Modeled 3D product assets in SolidWorks and Fusion 360 for CES 2023 demos; built UI/UX prototypes in Figma.'],
       },
     ],
     projects: [
       {
-        title: 'Sample Subway — Nuclear Pressure Tube Sampler',
-        dates: '2025',
-        org: 'University of Ottawa / Canadian Nuclear Laboratories · Group Lead',
-        linkText: 'tiamdesigns.com/sample-subway',
-        linkUrl: 'https://tiamdesigns.com/sample-subway.html',
+        ...LOCKABLE,
         bullets: [
-          'Led a four-person multidisciplinary team building a remote CANDU pressure-tube sampler ($96 delivered on a $100 budget).',
-          'Designed wireless microcontroller electronics with a load-cell ADC amplifier, 3S Li-ion BMS, buck regulator, and H-bridge drivers.',
-          'Wrote embedded C++ firmware for load-cell readings and motor control, plus a Python host script for wireless telemetry.',
+          'Led a five-person team designing a clamp-on lock for a power wheelchair’s control screen; did most of the CAD and FDM printing.',
+          'Tested to spec: held 3.3 kg, under 5 N knob force, 0.2 mm assembly tolerance; moved PLA to PETG with a TPU grip insert.',
         ],
       },
       {
-        title: 'Dachshund70 — AI-Assisted Hardware Development Workflow',
-        dates: '2026 – Present',
-        org: 'Personal Project · AI-Augmented Engineering',
-        linkText: 'tiamdesigns.com/dachshund60f',
-        linkUrl: 'https://tiamdesigns.com/dachshund60f.html',
+        ...SUBWAY,
         bullets: [
-          'Testing AI-augmented hardware workflows on a tri-mode wireless keyboard (multi-board KiCad PCBs, RTOS firmware, CNC enclosure).',
-          'Direct AI tooling across architecture, schematics, and firmware while applying engineering fundamentals to catch CAD and circuit errors.',
+          'Led a four-person team building a remote CANDU pressure-tube sampler for CNL ($96 delivered on a $100 budget).',
+          'Built the wireless microcontroller electronics (load cell ADC, 3S Li-ion BMS, buck regulator, H-bridge); wrote the Arduino firmware and did most of the CAD.',
         ],
+      },
+      {
+        ...DACHSHUND,
+        bullets: ['Directing AI through a tri-mode keyboard (six KiCad boards, Zephyr firmware, CNC case); I make the calls and catch its CAD errors.'],
       },
     ],
     skills: [
-      {
-        label: 'Hardware & Lab',
-        value: 'KiCad, PCB layout, SMD/THT soldering, oscilloscopes, logic analyzers, multimeters, SystemVerilog, Vivado, Quartus',
-      },
-      {
-        label: 'Embedded & Code',
-        value: 'Embedded C/C++, Python, Zephyr RTOS, ARM/RISC-V/Xtensa/AVR, USB, BLE, SPI, I2C, UART, CAN, MATLAB, Git, JS',
-      },
-      {
-        label: 'CAD & Fabrication',
-        value: 'SolidWorks, Fusion 360, Onshape, AutoCAD, Blender, 3D printing, laser cutting, DFM/DFA',
-      },
-      {
-        label: 'Design & UX',
-        value: 'Figma, user research, usability testing, KeyShot, Adobe Photoshop, Illustrator, After Effects, Premiere',
-      },
+      { label: 'Product & Mfg', value: 'DFM/DFA, tolerancing, CNC machining, incoming QC, BOM costing, supplier management' },
+      { label: 'CAD & Fab', value: 'Onshape, Fusion 360, SolidWorks, AutoCAD, KeyShot; FDM printing (PLA, PETG, TPU), laser cutting' },
+      { label: 'Electronics & Lab', value: 'KiCad, soldering, oscilloscopes, logic analyzers, multimeters; C on ARM microcontrollers (coursework), Arduino C++' },
+      { label: 'Design & Docs', value: 'Industrial design, ergonomics, Figma, Adobe Photoshop and Illustrator, technical reports, user manuals' },
     ],
   },
   {
-    filename: 'TiamBennett_Resume_Industrial_Design.pdf',
-    roleTag: 'Industrial Design & Product Engineering',
+    filename: 'TiamBennett_Resume_Technical_Program.pdf',
+    roleTag: 'Technical Program & Project Coordination',
     summary:
-      'Industrial Design graduate (Humber College) pursuing a B.A.Sc. in Electrical Engineering at the University of Ottawa. Co-founded Phase Studio and took the Titan65 keyboard from concept and CAD to 450+ units manufactured and shipped worldwide. Seeking industrial design, product engineering, and DFM roles.',
+      'Electrical Engineering student at the University of Ottawa with a completed Bachelor of Industrial Design. Kept a factory, overseas vendors and their fulfilment agency on one schedule to ship 450+ Titan65 keyboards, and has led student client teams and taught 40+ students. Seeking technical program and project coordination roles at hardware companies.',
+    education: [EDUCATION_BASE[0], EDUCATION_BASE[1]],
+    experience: [
+      {
+        ...MAKERLABS,
+        bullets: [
+          'Taught and mentored 40+ students across two labs in Arduino, hardware testing, Onshape CAD, 3D printing and laser cutting.',
+          'Reviewed student client projects for concept development, testability and lab safety.',
+        ],
+      },
+      { ...STAPLES, compact: 'Supervised the floor, trained staff, managed high-value inventory, and diagnosed customer computer faults.' },
+      {
+        ...PHASE,
+        bullets: [
+          'Took the Titan65 keyboard from prototype to 450+ units sold worldwide ($225,000+ single-month revenue).',
+          'Coordinated a factory in China, regional vendors and their overseas fulfilment agency through COVID-era pricing changes.',
+          'Set pricing jointly with vendors and ran QC and shipping; fixed production defects at lower cost, including halving adhesive-feet cost.',
+          'Supported 400+ customers on Discord through mid-run issues and replacement parts.',
+        ],
+      },
+      {
+        ...APMA,
+        bullets: [
+          'Relayed technical requirements between international engineering teams and the CTO for CES 2023 demos.',
+          'Coordinated weekly UI/UX deliverables in Figma and modeled 3D product assets in SolidWorks and Fusion 360.',
+        ],
+      },
+      {
+        ...HUMBER_RESEARCH,
+        bullets: ['Ran cross-faculty design workshops and built CAD models and prototypes to assess manufacturing feasibility.'],
+      },
+    ],
+    projects: [
+      {
+        ...SUBWAY,
+        bullets: [
+          'Led a four-person team through a 13-week client schedule for CNL: interviews, weighted concept selection, five staged prototypes.',
+          'Delivered for $96 on a $100 budget; won 1st place in the uOttawa/CNL Life Cycle Analysis competition.',
+        ],
+      },
+      {
+        ...LOCKABLE,
+        bullets: ['Led a five-person team from client needs to a tested clamp-on screen lock, with user manual and cost model.'],
+      },
+      {
+        ...DACHSHUND,
+        bullets: ['Running a multi-board keyboard build with AI doing the drafting: a decisions log, CI on every change and a public schedule.'],
+      },
+    ],
+    skills: [
+      { label: 'Coordination', value: 'Schedules, supplier and vendor management, client reviews, QC, BOM costing, technical reports and manuals' },
+      { label: 'Engineering', value: 'DFM/DFA, CNC and FDM prototyping, KiCad, oscilloscopes, C on ARM microcontrollers, Arduino C++' },
+      { label: 'CAD & Design', value: 'Onshape, Fusion 360, SolidWorks, AutoCAD, Figma, KeyShot, Adobe Photoshop and Illustrator' },
+    ],
+  },
+  {
+    filename: 'TiamBennett_Resume_Design_Engineering.pdf',
+    roleTag: 'Design Engineering & Hardware UX',
+    summary:
+      'Industrial Design graduate (Humber College) studying Electrical Engineering at the University of Ottawa. Designs hardware from user needs through CAD, printed prototypes and electronics, and took the Titan65 keyboard to 450+ units sold. Seeking design engineering, product design and hardware UX roles.',
     education: [
       EDUCATION_BASE[0],
-      {
-        ...EDUCATION_BASE[1],
-        note: 'Focus: Ergonomics, DFM/DFA, Industrial Design Studios, Soft Goods, UX & Interaction Design',
-      },
+      { ...EDUCATION_BASE[1], note: 'Focus: Ergonomics, DFM/DFA, Industrial Design Studios, UX & Interaction Design' },
     ],
     experience: [
       {
-        title: 'Project Manager',
-        dates: 'Sept 2025 – June 2026',
-        org: 'University of Ottawa MakerLabs',
-        location: 'Ottawa, ON',
+        ...MAKERLABS,
+        bullets: ['Taught and mentored 40+ students in Onshape CAD, 3D printing, laser cutting and Arduino; reviewed client projects.'],
+      },
+      { ...STAPLES, compact: 'Diagnosed hardware and software faults and explained repairs in plain language; trained store staff.' },      {
+        ...PHASE,
         bullets: [
-          'Mentored 40+ students across two fabrication labs in Onshape CAD, FDM 3D printing, laser cutting, and prototyping.',
-          'Reviewed student client projects for concept development, manufacturability, testability, and workshop safety.',
+          'Co-designed the Titan65 CNC aluminum case and took it to 450+ units sold ($225,000+ single-month revenue).',
+          'Designed drain plugs for tapped holes to stop finish defects; ran QC with the factory and supported 400+ customers.',
         ],
       },
       {
-        title: 'Floor Lead / Computer Technician',
-        dates: 'Feb 2023 – July 2024',
-        org: 'Staples · Cranbrook, BC',
-        compact: 'Diagnosed and repaired customer computer hardware and software issues; trained store staff.',
-      },
-      {
-        title: 'Co-Founder and Product Lead',
-        dates: 'Jan 2019 – July 2022',
-        org: 'Phase Studio',
-        location: 'Toronto, ON',
+        ...APMA,
+        title: 'Freelance 3D & UI/UX Designer',
         bullets: [
-          'Designed and took the Titan65 CNC aluminum keyboard from prototype to 450+ units shipped ($225,000+ single-month revenue).',
-          'Managed DFM, tolerance stack-up, and QC across CNC, gasket, and PCBA suppliers in China; prevented a recurring finish defect.',
-          'Resolved mid-production PCB defects via substitute parts, cutting rework cost by 65%; supported 400+ customers on Discord.',
-        ],
-      },
-      {
-        title: 'Freelance 3D Designer',
-        dates: 'Apr 2022 – July 2022',
-        org: 'Automotive Parts Manufacturers’ Association (APMA)',
-        location: 'Toronto, ON',
-        bullets: [
-          'Modeled 3D product assets in SolidWorks and Fusion 360 for CES 2023 demos; built UI/UX prototypes in Figma.',
-          'Coordinated technical requirements between international engineering teams and the CTO.',
-        ],
-      },
-      {
-        title: 'Design Researcher',
-        dates: 'Nov 2021 – May 2022',
-        org: 'Humber College',
-        location: 'Toronto, ON',
-        bullets: [
-          'Built CAD models and functional prototypes to evaluate manufacturing feasibility; led cross-faculty design workshops.',
+          'Built wireframes, interactive prototypes and micro-interactions in Figma and After Effects for CES 2023 demos.',
+          'Modeled 3D product assets in SolidWorks and Fusion 360; relayed requirements between engineering teams and the CTO.',
         ],
       },
     ],
     projects: [
+      {
+        ...LOCKABLE,
+        bullets: [
+          'Designed a clamp-on lock that keeps a wheelchair control screen still when pressed and releases by hand for transfers.',
+          'Did most of the CAD and printing; tested to 3.3 kg held with under 5 N knob force and wrote the user manual.',
+        ],
+      },
+      {
+        ...DACHSHUND,
+        bullets: ['Directing AI through a tri-mode keyboard; my reviews caught printability, assembly and ergonomic issues it missed.'],
+      },
       {
         title: 'Augmented Dance Education — Wearable & Smart Floor System',
         dates: '2022',
         org: 'Humber College · Industrial Design Graduation Thesis',
         linkText: 'tiamdesigns.com/thesis-project',
         linkUrl: 'https://tiamdesigns.com/thesis-project.html',
-        bullets: [
-          'Designed a biofeedback system (haptic leggings, modular pressure-sensing floor, mobile UI) to curb solo practice injuries.',
-          'Translated dancer interviews and journey mapping into soft-goods patterns (CLO3D), enclosure CAD (Fusion 360), and study models.',
-        ],
-      },
-      {
-        title: 'Sample Subway — Nuclear Pressure Tube Sampler',
-        dates: '2025',
-        org: 'University of Ottawa / Canadian Nuclear Laboratories · Group Lead',
-        linkText: 'tiamdesigns.com/sample-subway',
-        linkUrl: 'https://tiamdesigns.com/sample-subway.html',
-        bullets: [
-          'Led a four-person team designing a compact remote sampling mechanism and 3D-printed enclosure in Onshape ($96 on a $100 budget).',
-        ],
-      },
-      {
-        title: 'Dachshund70 — AI-Assisted Hardware & Enclosure Workflow',
-        dates: '2026 – Present',
-        org: 'Personal Project · AI-Augmented Design',
-        linkText: 'tiamdesigns.com/dachshund60f',
-        linkUrl: 'https://tiamdesigns.com/dachshund60f.html',
-        bullets: [
-          'Testing AI-augmented hardware workflows on a CNC tri-mode keyboard; directing architecture and catching ergonomic, CAD, and PCB errors.',
-        ],
+        bullets: ['Turned dancer interviews and journey mapping into haptic leggings, a pressure-sensing floor and a mobile UI.'],
       },
     ],
     skills: [
-      {
-        label: '3D CAD & Soft Goods',
-        value: 'SolidWorks, Fusion 360, Onshape, AutoCAD, CLO3D, Blender',
-      },
-      {
-        label: 'Manufacturing & Fab',
-        value: 'DFM/DFA, tolerance stack-up, CNC & gasket fitment, FDM 3D printing, laser cutting, physical model making, KeyShot',
-      },
-      {
-        label: 'UX & Visual Design',
-        value: 'Figma, user research, ergonomics, usability testing, Adobe Photoshop, Illustrator, After Effects, Premiere',
-      },
-      {
-        label: 'Hardware & Embedded',
-        value: 'KiCad, PCB layout, embedded C/C++, Python, wireless microcontrollers, oscilloscopes, soldering',
-      },
-    ],
-  },
-  {
-    filename: 'TiamBennett_Resume_UX_HCI.pdf',
-    roleTag: 'UX, Interaction Design & HCI',
-    summary:
-      'Human-centred designer and Electrical Engineering student bridging user research, interaction design, and physical computing. Completed a Bachelor of Industrial Design (Humber College) and Google UX Design Certificate, turning research insights into interactive interfaces, prototypes, and shipped hardware products. Seeking UX, IxD, and HCI roles.',
-    education: [
-      EDUCATION_BASE[0],
-      {
-        ...EDUCATION_BASE[1],
-        note: 'Focus: UX & Interaction Design, User Research, Usability Testing, Ergonomics, Visual Communication',
-      },
-    ],
-    experience: [
-      {
-        title: 'Project Manager',
-        dates: 'Sept 2025 – June 2026',
-        org: 'University of Ottawa MakerLabs',
-        location: 'Ottawa, ON',
-        bullets: [
-          'Mentored 40+ students across two labs in prototyping, CAD, and hardware-software integration.',
-          'Reviewed student client projects on concept development, usability, testability, and technical execution.',
-        ],
-      },
-      {
-        title: 'Floor Lead / Computer Technician',
-        dates: 'Feb 2023 – July 2024',
-        org: 'Staples · Cranbrook, BC',
-        compact: 'Diagnosed hardware/software faults, translated technical repairs into plain language, and trained store staff.',
-      },
-      {
-        title: 'Freelance 3D & UI/UX Designer',
-        dates: 'Apr 2022 – July 2022',
-        org: 'Automotive Parts Manufacturers’ Association (APMA)',
-        location: 'Toronto, ON',
-        bullets: [
-          'Built wireframes, interactive prototypes, and motion micro-interactions in Figma and After Effects for CES 2023 demos.',
-          'Coordinated weekly UI/UX deliverables and technical requirements between international engineering teams and the CTO.',
-        ],
-      },
-      {
-        title: 'Co-Founder and Product Lead',
-        dates: 'Jan 2019 – July 2022',
-        org: 'Phase Studio',
-        location: 'Toronto, ON',
-        bullets: [
-          'Led product experience for the Titan65 keyboard from ergonomic/acoustic tuning to 450+ units shipped ($225k+ single-month revenue).',
-          'Ran direct technical support and user feedback loops for 400+ customers on Discord while managing overseas manufacturing QC.',
-        ],
-      },
-      {
-        title: 'Design Researcher',
-        dates: 'Nov 2021 – May 2022',
-        org: 'Humber College',
-        location: 'Toronto, ON',
-        bullets: [
-          'Facilitated cross-faculty design workshops and built functional prototypes to validate product feasibility and interaction.',
-        ],
-      },
-    ],
-    projects: [
-      {
-        title: 'Augmented Dance Education — Haptic Biofeedback & Mobile UI',
-        dates: '2022',
-        org: 'Humber College · Industrial Design Graduation Thesis',
-        linkText: 'tiamdesigns.com/thesis-project',
-        linkUrl: 'https://tiamdesigns.com/thesis-project.html',
-        bullets: [
-          'Conducted dancer interviews, journey mapping, and affinity analysis to identify injury risks during solo practice.',
-          'Designed an integrated physical-digital system pairing haptic wearables, a pressure-sensing floor, and a companion mobile dashboard.',
-        ],
-      },
-      {
-        title: 'Sample Subway — Operator UI & Remote Sampling Tool',
-        dates: '2025',
-        org: 'University of Ottawa / Canadian Nuclear Laboratories · Group Lead',
-        linkText: 'tiamdesigns.com/sample-subway',
-        linkUrl: 'https://tiamdesigns.com/sample-subway.html',
-        bullets: [
-          'Led a four-person team designing a tablet operator UI (Figma) and remote CANDU tube sampler ($96 on a $100 budget).',
-          'Paired wireless telemetry and embedded control firmware with a clear operator workflow for 30–80 mg sample extraction.',
-        ],
-      },
-      {
-        title: 'Dachshund70 — AI-Assisted Hardware & Web Configurator Workflow',
-        dates: '2026 – Present',
-        org: 'Personal Project · AI-Augmented Design',
-        linkText: 'tiamdesigns.com/dachshund60f',
-        linkUrl: 'https://tiamdesigns.com/dachshund60f.html',
-        bullets: [
-          'Testing AI-augmented workflows across a tri-mode keyboard, firmware, and browser configurator; catching ergonomic, UX, and CAD errors.',
-        ],
-      },
-    ],
-    skills: [
-      {
-        label: 'UX Research & HCI',
-        value: 'User interviews, usability testing, journey & affinity mapping, personas, ergonomics, haptic & physical-digital UX',
-      },
-      {
-        label: 'Interface & Motion',
-        value: 'Figma, wireframing, interactive prototyping, design systems, After Effects, Photoshop, Illustrator, Premiere',
-      },
-      {
-        label: 'Product & 3D CAD',
-        value: 'Fusion 360, SolidWorks, Onshape, CLO3D, Blender, KeyShot, 3D printing, laser cutting, DFM/DFA',
-      },
-      {
-        label: 'Engineering & Code',
-        value: 'Embedded C/C++, Python, JavaScript/WebHID, Git, KiCad, ARM/RISC-V/Xtensa/AVR microcontroller architectures',
-      },
+      { label: 'Design', value: 'Industrial design, ergonomics, user research, usability testing, Figma, After Effects' },
+      { label: 'CAD & Fab', value: 'Onshape, Fusion 360, SolidWorks, AutoCAD, CLO3D, KeyShot, Blender; FDM printing, laser cutting, DFM/DFA' },
+      { label: 'Electronics', value: 'KiCad, soldering, oscilloscopes; C on ARM microcontrollers (coursework), Arduino C++; IMU and ToF sensors' },
     ],
   },
 ];
@@ -750,7 +658,9 @@ function renderResumeHtml(resume) {
       <span>${escapeHtml(CONTACT.location)}</span>
       <span class="dot">&middot;</span>
       <a href="mailto:${escapeHtml(CONTACT.email)}">${escapeHtml(CONTACT.email)}</a>
-      <span class="dot">&middot;</span>
+      <span class="dot">&middot;</span>${PHONE ? `
+      <span>${escapeHtml(PHONE)}</span>
+      <span class="dot">&middot;</span>` : ''}
       <a href="https://${escapeHtml(CONTACT.website)}">${escapeHtml(CONTACT.website)}</a>
       <span class="dot">&middot;</span>
       <a href="https://${escapeHtml(CONTACT.github)}">${escapeHtml(CONTACT.github)}</a>

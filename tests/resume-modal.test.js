@@ -22,9 +22,9 @@ describe('Resume picker modal and tailored PDFs', () => {
   it('ships all tailored resume PDF files in assets/', () => {
     const expectedFiles = [
       'TiamBennett_Resume.pdf',
-      'TiamBennett_Resume_Hardware_Embedded.pdf',
-      'TiamBennett_Resume_Industrial_Design.pdf',
-      'TiamBennett_Resume_UX_HCI.pdf',
+      'TiamBennett_Resume_Hardware_Product.pdf',
+      'TiamBennett_Resume_Technical_Program.pdf',
+      'TiamBennett_Resume_Design_Engineering.pdf',
     ];
     for (const file of expectedFiles) {
       const fullPath = path.join(root, 'assets', file);
@@ -85,9 +85,9 @@ describe('Resume picker modal and tailored PDFs', () => {
     const hrefs = Array.from(modal.querySelectorAll('.resume-option a')).map((a) =>
       a.getAttribute('href')
     );
-    expect(hrefs).toContain('assets/TiamBennett_Resume_Hardware_Embedded.pdf');
-    expect(hrefs).toContain('assets/TiamBennett_Resume_Industrial_Design.pdf');
-    expect(hrefs).toContain('assets/TiamBennett_Resume_UX_HCI.pdf');
+    expect(hrefs).toContain('assets/TiamBennett_Resume_Hardware_Product.pdf');
+    expect(hrefs).toContain('assets/TiamBennett_Resume_Technical_Program.pdf');
+    expect(hrefs).toContain('assets/TiamBennett_Resume_Design_Engineering.pdf');
 
     const downloads = modal.querySelectorAll('.resume-option a[download]');
     expect(downloads.length).toBe(3);
