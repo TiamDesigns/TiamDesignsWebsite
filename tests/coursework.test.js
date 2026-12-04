@@ -43,7 +43,7 @@ describe('Notable Coursework Section & Sample Subway Accuracy', () => {
       expect(firmwareHeading.textContent).toContain('Arduino firmware');
       const firmwareEyebrow = firmwareSection.querySelector('.section-head .eyebrow');
       expect(firmwareEyebrow.textContent).toContain('06 //');
-      expect(firmwareSection.textContent).toContain('Custom Arduino firmware and Python data logging toolchain');
+      expect(firmwareSection.textContent).toContain('I wrote the firmware in the Arduino framework on the ESP32');
 
       // No bare-metal claims
       expect(subwayHtml.toLowerCase()).not.toContain('bare-metal');

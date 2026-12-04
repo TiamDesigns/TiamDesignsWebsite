@@ -226,7 +226,7 @@
           <p class="hero-subtitle">A remote ESP32 tool built for Canadian Nuclear Laboratories (CNL) to extract and weigh 30–80 mg metal samples inside 4-inch, 15-foot CANDU pressure tubes.</p>
           <div class="hero-team-credits">
             <span class="team-label">// TEAM &amp; ACADEMIC CONTEXT</span>
-            <p>Built with <strong>Isaac Pinarski (Civil Eng Student)</strong>, <strong>Radhe Pandey (Civil Eng Student)</strong>, and <strong>Eden Irwin (Chem Eng)</strong> in Professor David Knox's class. I served as group lead while we rotated responsibilities.</p>
+            <p>Built with <strong>Isaac Pinarski (Civil Eng Student)</strong>, <strong>Radhe Pandey (Civil Eng Student)</strong>, and <strong>Eden Irwin (Chem Eng)</strong> in Professor David Knox's class. I was group lead, wrote all of the firmware, and did almost all of the CAD.</p>
             <p><strong>Design &rarr; Engineering:</strong> a pneumatic crawler scored highest unweighted, but needed custom airtight bladders and valves. Factoring manufacturability selected the electromechanical build delivered for CAD&nbsp;$96.19.</p>
           </div>
           <div class="hero-actions">
@@ -402,11 +402,152 @@
       </div>
     </section>
 
-    <!-- SECTION 02: REQUIREMENTS & TRADE-OFFS -->
-    <section class="section section-alt" id="methodology">
+    <!-- SECTION 02: SCHEDULE & TEST PLAN -->
+    <section class="section section-alt" id="project-plan">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">02</span> <span class="eyebrow-slash">//</span> 11</span>
+          <h2 class="section-title">Schedule &amp; test plan</h2>
+        </div>
+
+        <h3 class="subhead-mono">// 01. 13-WEEK MILESTONE SCHEDULE</h3>
+        <div class="table-frame" style="margin-bottom: 2.5rem;">
+          <div class="table-container">
+            <table class="decision-table">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">Phase / Milestone</th>
+                  <th style="width: 12%; text-align: center;">Timeline</th>
+                  <th style="width: 40%;">Deliverables</th>
+                  <th style="width: 16%;">Tooling</th>
+                  <th style="width: 10%; text-align: center;">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong style="color: var(--text-bright);">01: Requirements</strong></td>
+                  <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 1–3</td>
+                  <td>CNL client interviews, needs weighting, 30–80 mg and &lt;$100 CAD target specs.</td>
+                  <td>Docs, Sheets</td>
+                  <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
+                </tr>
+                <tr>
+                  <td><strong style="color: var(--text-bright);">02: Concept Selection</strong></td>
+                  <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 4–6</td>
+                  <td>Four candidate architectures scored with weighted feasibility matrix.</td>
+                  <td>Onshape, Miro</td>
+                  <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
+                </tr>
+                <tr>
+                  <td><strong style="color: var(--text-bright);">03: CAD &amp; Schematics</strong></td>
+                  <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 7–8</td>
+                  <td>3D chassis, cutting arc geometry, and dual-voltage power schematic.</td>
+                  <td>Onshape, KiCad</td>
+                  <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
+                </tr>
+                <tr>
+                  <td><strong style="color: var(--text-bright);">04: Subsystem Builds</strong></td>
+                  <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 9–11</td>
+                  <td>Five progressive prototypes across load-cell DSP, scraping, containment, and drive.</td>
+                  <td>Bambu A1, Arduino IDE</td>
+                  <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
+                </tr>
+                <tr>
+                  <td><strong style="color: var(--text-bright);">05: Integration &amp; Demo</strong></td>
+                  <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 12–13</td>
+                  <td>Full 15 ft pipe test, Bluetooth telemetry, Figma operator UI, and CNL client review.</td>
+                  <td>KeyShot, Figma</td>
+                  <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="subhead-mono">// 02. STAGED PROTOTYPE TEST MATRIX</h3>
+        <div class="table-frame" style="margin-bottom: 2.5rem;">
+          <div class="table-container">
+            <table class="decision-table">
+              <thead>
+                <tr>
+                  <th style="width: 14%;">Stage</th>
+                  <th style="width: 18%;">Subsystem</th>
+                  <th style="width: 16%;">Scope</th>
+                  <th style="width: 24%;">Stopping Criteria</th>
+                  <th style="width: 28%;">Results &amp; Iterations</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong style="color: var(--text-bright);">Prototype I</strong></td>
+                  <td><strong>Load Cell &amp; ADC</strong></td>
+                  <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">100g Cell + HX711</span></td>
+                  <td>±1 mg resolution; noise floor &lt;10 mg over 5 runs.</td>
+                  <td>Reduced raw ±100 mg noise to ±9.5 mg via 100-sample moving average and auto-tare.</td>
+                </tr>
+                <tr>
+                  <td><strong style="color: var(--text-bright);">Prototype II</strong></td>
+                  <td><strong>Scraping Armature</strong></td>
+                  <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">JGB37 + Lathe Bit</span></td>
+                  <td>Extract 30–80 mg shavings without binding or stalling.</td>
+                  <td>Validated cutting arc at ~65 mg yield within motor current limits.</td>
+                </tr>
+                <tr>
+                  <td><strong style="color: var(--text-bright);">Prototype III</strong></td>
+                  <td><strong>Containment Vessel</strong></td>
+                  <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">Spring Sliding Lid</span></td>
+                  <td>100% automatic closure on extraction over 5 cycles.</td>
+                  <td>Replaced magnetic latch (interfered with load cell) with dual-rail 3-spring closure.</td>
+                </tr>
+                <tr>
+                  <td><strong style="color: var(--text-bright);">Prototype IV</strong></td>
+                  <td><strong>Locomotion</strong></td>
+                  <td>Focused Lo-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">Dual N20 Drive</span></td>
+                  <td>Traverse 15 ft in &lt;2 min; resist scraping counter-torque.</td>
+                  <td>Steel bearings slipped ➔ TPU slipped ➔ compressible rubber traction bands passed.</td>
+                </tr>
+                <tr>
+                  <td><strong style="color: var(--text-bright);">Prototype V</strong></td>
+                  <td><strong>Full System &amp; UX</strong></td>
+                  <td>Comprehensive<br><span style="color: var(--muted); font-size: 0.78rem;">Chassis + Firmware + UI</span></td>
+                  <td>&lt;10 min cycle, live BT telemetry, tether retrieval, &le;$100 BOM.</td>
+                  <td>Delivered complete assembly at $96.19 CAD with verified wireless mass telemetry.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="subhead-mono">// 03. LAB EQUIPMENT &amp; SOFTWARE STACK</h3>
+        <div class="cards-grid-2">
+          <div class="engineering-card">
+            <span class="eng-card-badge">HARDWARE TOOLCHAIN</span>
+            <h3>Fabrication &amp; Test</h3>
+            <ul class="feature-list">
+              <li><strong>Bambu Lab A1:</strong> PETG/PLA chassis, wheel mounts, and sliding lid.</li>
+              <li><strong>Soldering &amp; Spot Welder:</strong> High-current motor harness and 3S1P Molicel 21700 battery pack.</li>
+              <li><strong>Digital Multimeter:</strong> Excitation voltage checks, rail droop, and stall current profiling.</li>
+            </ul>
+          </div>
+
+          <div class="engineering-card">
+            <span class="eng-card-badge">SOFTWARE TOOLCHAIN</span>
+            <h3>CAD, Firmware &amp; UI</h3>
+            <ul class="feature-list">
+              <li><strong>Onshape &amp; KiCad:</strong> Parametric chassis assembly and dual-rail power schematic.</li>
+              <li><strong>Arduino IDE:</strong> ESP32 sensor filtering, PWM drive control, and BT telemetry.</li>
+              <li><strong>Figma &amp; KeyShot:</strong> Tablet operator UI prototype and CAD renders.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: REQUIREMENTS & TRADE-OFFS -->
+    <section class="section" id="methodology">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 11</span>
           <h2 class="section-title">Requirements &amp; trade-offs</h2>
         </div>
 
@@ -573,11 +714,11 @@
       </div>
     </section>
 
-    <!-- SECTION 03: MECHANICAL SUBSYSTEMS -->
-    <section class="section" id="mechanical">
+    <!-- SECTION 04: MECHANICAL SUBSYSTEMS -->
+    <section class="section section-alt" id="mechanical">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 11</span>
+          <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 11</span>
           <h2 class="section-title">Mechanical subsystems</h2>
         </div>
 
@@ -641,147 +782,6 @@
       </div>
     </section>
 
-    <!-- SECTION 04: SCHEDULE & TEST PLAN -->
-    <section class="section section-alt" id="project-plan">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Schedule &amp; test plan</h2>
-        </div>
-
-        <h3 class="subhead-mono">// 01. 13-WEEK MILESTONE SCHEDULE</h3>
-        <div class="table-frame" style="margin-bottom: 2.5rem;">
-          <div class="table-container">
-            <table class="decision-table">
-              <thead>
-                <tr>
-                  <th style="width: 22%;">Phase / Milestone</th>
-                  <th style="width: 12%; text-align: center;">Timeline</th>
-                  <th style="width: 40%;">Deliverables</th>
-                  <th style="width: 16%;">Tooling</th>
-                  <th style="width: 10%; text-align: center;">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong style="color: var(--text-bright);">01: Requirements</strong></td>
-                  <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 1–3</td>
-                  <td>CNL client interviews, needs weighting, 30–80 mg and &lt;$100 CAD target specs.</td>
-                  <td>Docs, Sheets</td>
-                  <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: var(--text-bright);">02: Concept Selection</strong></td>
-                  <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 4–6</td>
-                  <td>Four candidate architectures scored with weighted feasibility matrix.</td>
-                  <td>Onshape, Miro</td>
-                  <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: var(--text-bright);">03: CAD &amp; Schematics</strong></td>
-                  <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 7–8</td>
-                  <td>3D chassis, cutting arc geometry, and dual-voltage power schematic.</td>
-                  <td>Onshape, KiCad</td>
-                  <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: var(--text-bright);">04: Subsystem Builds</strong></td>
-                  <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 9–11</td>
-                  <td>Five progressive prototypes across load-cell DSP, scraping, containment, and drive.</td>
-                  <td>Bambu A1, Arduino IDE</td>
-                  <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: var(--text-bright);">05: Integration &amp; Demo</strong></td>
-                  <td style="text-align: center; font-family: var(--font-mono); font-size: 0.82rem;">Weeks 12–13</td>
-                  <td>Full 15 ft pipe test, Bluetooth telemetry, Figma operator UI, and CNL client review.</td>
-                  <td>KeyShot, Figma</td>
-                  <td style="text-align: center;"><span class="tag-selected">DONE</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <h3 class="subhead-mono">// 02. STAGED PROTOTYPE TEST MATRIX</h3>
-        <div class="table-frame" style="margin-bottom: 2.5rem;">
-          <div class="table-container">
-            <table class="decision-table">
-              <thead>
-                <tr>
-                  <th style="width: 14%;">Stage</th>
-                  <th style="width: 18%;">Subsystem</th>
-                  <th style="width: 16%;">Scope</th>
-                  <th style="width: 24%;">Stopping Criteria</th>
-                  <th style="width: 28%;">Results &amp; Iterations</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong style="color: var(--text-bright);">Prototype I</strong></td>
-                  <td><strong>Load Cell &amp; ADC</strong></td>
-                  <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">100g Cell + HX711</span></td>
-                  <td>±1 mg resolution; noise floor &lt;10 mg over 5 runs.</td>
-                  <td>Reduced raw ±100 mg noise to ±9.5 mg via 100-sample moving average and auto-tare.</td>
-                </tr>
-                <tr>
-                  <td><strong style="color: var(--text-bright);">Prototype II</strong></td>
-                  <td><strong>Scraping Armature</strong></td>
-                  <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">JGB37 + Lathe Bit</span></td>
-                  <td>Extract 30–80 mg shavings without binding or stalling.</td>
-                  <td>Validated cutting arc at ~65 mg yield within motor current limits.</td>
-                </tr>
-                <tr>
-                  <td><strong style="color: var(--text-bright);">Prototype III</strong></td>
-                  <td><strong>Containment Vessel</strong></td>
-                  <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">Spring Sliding Lid</span></td>
-                  <td>100% automatic closure on extraction over 5 cycles.</td>
-                  <td>Replaced magnetic latch (interfered with load cell) with dual-rail 3-spring closure.</td>
-                </tr>
-                <tr>
-                  <td><strong style="color: var(--text-bright);">Prototype IV</strong></td>
-                  <td><strong>Locomotion</strong></td>
-                  <td>Focused Lo-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">Dual N20 Drive</span></td>
-                  <td>Traverse 15 ft in &lt;2 min; resist scraping counter-torque.</td>
-                  <td>Steel bearings slipped ➔ TPU slipped ➔ compressible rubber traction bands passed.</td>
-                </tr>
-                <tr>
-                  <td><strong style="color: var(--text-bright);">Prototype V</strong></td>
-                  <td><strong>Full System &amp; UX</strong></td>
-                  <td>Comprehensive<br><span style="color: var(--muted); font-size: 0.78rem;">Chassis + Firmware + UI</span></td>
-                  <td>&lt;10 min cycle, live BT telemetry, tether retrieval, &le;$100 BOM.</td>
-                  <td>Delivered complete assembly at $96.19 CAD with verified wireless mass telemetry.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <h3 class="subhead-mono">// 03. LAB EQUIPMENT &amp; SOFTWARE STACK</h3>
-        <div class="cards-grid-2">
-          <div class="engineering-card">
-            <span class="eng-card-badge">HARDWARE TOOLCHAIN</span>
-            <h3>Fabrication &amp; Test</h3>
-            <ul class="feature-list">
-              <li><strong>Bambu Lab A1:</strong> PETG/PLA chassis, wheel mounts, and sliding lid.</li>
-              <li><strong>Soldering &amp; Spot Welder:</strong> High-current motor harness and 3S1P Molicel 21700 battery pack.</li>
-              <li><strong>Digital Multimeter:</strong> Excitation voltage checks, rail droop, and stall current profiling.</li>
-            </ul>
-          </div>
-
-          <div class="engineering-card">
-            <span class="eng-card-badge">SOFTWARE TOOLCHAIN</span>
-            <h3>CAD, Firmware &amp; UI</h3>
-            <ul class="feature-list">
-              <li><strong>Onshape &amp; KiCad:</strong> Parametric chassis assembly and dual-rail power schematic.</li>
-              <li><strong>Arduino IDE:</strong> ESP32 sensor filtering, PWM drive control, and BT telemetry.</li>
-              <li><strong>Figma &amp; KeyShot:</strong> Tablet operator UI prototype and CAD renders.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- SECTION 05: POWER & CIRCUITRY -->
     <section class="section" id="electronics">
       <div class="container">
@@ -828,122 +828,16 @@
           <h2 class="section-title">Arduino firmware</h2>
         </div>
         <p class="section-lead">
-          Custom Arduino firmware and Python data logging toolchain developed for load-cell DSP, motor PWM control, and Bluetooth serial telemetry—removing wired slip-ring umbilical complexity to stay under budget.
+          I wrote the firmware in the Arduino framework on the ESP32, using its libraries for the HX711 load cell and Bluetooth serial, plus a short Python script that logged the readings on a laptop. Sending data over Bluetooth meant no cable running down the tube, which kept the build under budget.
         </p>
-
-        <div class="cards-grid-2">
-          <div class="firmware-card">
-            <div>
-              <span class="firmware-badge">MODULE 01 // SENSOR FILTERING</span>
-              <h3>100-Sample Moving Average</h3>
-              <p>Cuts raw load-cell jitter from <span class="tech-metric">[ ±100 mg ]</span> to <span class="tech-metric">[ ±9.5 mg ]</span>.</p>
-            </div>
-            <pre class="ide-code-block"><code><span class="syn-keyword">float</span> <span class="syn-fn">applyMovingAverage</span>(<span class="syn-keyword">float</span> <span class="syn-var">sample</span>) {
-  <span class="syn-var">sum</span> -= <span class="syn-var">samples</span>[<span class="syn-var">index</span>];
-  <span class="syn-var">samples</span>[<span class="syn-var">index</span>] = <span class="syn-var">sample</span>;
-  <span class="syn-var">sum</span> += <span class="syn-var">sample</span>;
-  <span class="syn-var">index</span> = (<span class="syn-var">index</span> + <span class="syn-num">1</span>) % <span class="syn-num">100</span>;
-  <span class="syn-keyword">return</span> <span class="syn-var">sum</span> / <span class="syn-num">100.0f</span>; <span class="syn-comment">// ±9.5mg noise</span>
-}</code></pre>
-          </div>
-
-          <div class="firmware-card">
-            <div>
-              <span class="firmware-badge">MODULE 02 // CALIBRATION</span>
-              <h3>Dynamic Creep Auto-Tare</h3>
-              <p>Tracks 30 s drift and auto-tares when baseline wander stays below <span class="tech-metric">[ 10 mg ]</span>.</p>
-            </div>
-            <pre class="ide-code-block"><code><span class="syn-keyword">long</span> <span class="syn-fn">correctCreep</span>(<span class="syn-keyword">long</span> <span class="syn-var">weight_mg</span>) {
-  <span class="syn-keyword">unsigned long</span> <span class="syn-var">curr</span> = <span class="syn-fn">millis</span>();
-  <span class="syn-keyword">if</span> (<span class="syn-var">curr</span> - <span class="syn-var">lastCreep</span> &gt;= <span class="syn-num">30000</span>) {
-    <span class="syn-keyword">float</span> <span class="syn-var">offset</span> = <span class="syn-var">weight_mg</span> - <span class="syn-var">prevWt</span>;
-    <span class="syn-keyword">if</span> (<span class="syn-fn">abs</span>(<span class="syn-var">offset</span>) &lt; <span class="syn-num">10.0f</span>) {
-      <span class="syn-var">scale</span>.<span class="syn-fn">tare</span>(); <span class="syn-comment">// Auto-tare drift</span>
-      <span class="syn-var">prevWt</span> = <span class="syn-num">0</span>; <span class="syn-keyword">return</span> <span class="syn-num">0</span>;
-    }
-    <span class="syn-var">prevWt</span> = <span class="syn-var">weight_mg</span>; <span class="syn-var">lastCreep</span> = <span class="syn-var">curr</span>;
-  }
-  <span class="syn-keyword">return</span> <span class="syn-var">weight_mg</span>;
-}</code></pre>
-          </div>
-
-          <div class="firmware-card">
-            <div>
-              <span class="firmware-badge">MODULE 03 // MOTOR ACTUATION</span>
-              <h3>BTS7960 PWM Scraping Control</h3>
-              <p>Drives the JGB37-520 at 50% forward cutting duty and 75% reverse clear to avoid BMS trips.</p>
-            </div>
-            <pre class="ide-code-block"><code><span class="syn-keyword">void</span> <span class="syn-fn">executeScrapingCycle</span>() {
-  <span class="syn-fn">digitalWrite</span>(<span class="syn-var">REN</span>, <span class="syn-var">HIGH</span>); <span class="syn-fn">digitalWrite</span>(<span class="syn-var">LEN</span>, <span class="syn-var">HIGH</span>);
-  <span class="syn-fn">analogWrite</span>(<span class="syn-var">RPWM</span>, <span class="syn-num">127</span>); <span class="syn-comment">// 50% cutting torque</span>
-  <span class="syn-fn">analogWrite</span>(<span class="syn-var">LPWM</span>, <span class="syn-num">0</span>);
-  <span class="syn-fn">delay</span>(<span class="syn-num">3000</span>);            <span class="syn-comment">// 3-second cutting arc</span>
-  <span class="syn-fn">analogWrite</span>(<span class="syn-var">RPWM</span>, <span class="syn-num">0</span>);   <span class="syn-comment">// Spindle halt</span>
-  <span class="syn-fn">delay</span>(<span class="syn-num">1000</span>);
-  <span class="syn-fn">analogWrite</span>(<span class="syn-var">LPWM</span>, <span class="syn-num">191</span>); <span class="syn-comment">// 75% reverse clear</span>
-  <span class="syn-fn">delay</span>(<span class="syn-num">3000</span>);
-  <span class="syn-fn">analogWrite</span>(<span class="syn-var">LPWM</span>, <span class="syn-num">0</span>);
-}</code></pre>
-          </div>
-
-          <div class="firmware-card">
-            <div>
-              <span class="firmware-badge">MODULE 04 // LOCOMOTION</span>
-              <h3>Dual N20 Directional Drive</h3>
-              <p>Timed directional drive pulses across 15 ft pressure tube segments.</p>
-            </div>
-            <pre class="ide-code-block"><code><span class="syn-keyword">void</span> <span class="syn-fn">traversePipe</span>(<span class="syn-keyword">int</span> <span class="syn-var">direction</span>, <span class="syn-keyword">int</span> <span class="syn-var">durationMs</span>) {
-  <span class="syn-fn">analogWrite</span>(<span class="syn-var">ENA</span>, <span class="syn-num">255</span>); <span class="syn-comment">// 100% drive duty</span>
-  <span class="syn-keyword">if</span> (<span class="syn-var">direction</span> == <span class="syn-num">1</span>) {  <span class="syn-comment">// Forward locomotion</span>
-    <span class="syn-fn">digitalWrite</span>(<span class="syn-var">IN1</span>, <span class="syn-var">HIGH</span>); <span class="syn-fn">digitalWrite</span>(<span class="syn-var">IN2</span>, <span class="syn-var">LOW</span>);
-  } <span class="syn-keyword">else</span> {               <span class="syn-comment">// Reverse locomotion</span>
-    <span class="syn-fn">digitalWrite</span>(<span class="syn-var">IN1</span>, <span class="syn-var">LOW</span>);  <span class="syn-fn">digitalWrite</span>(<span class="syn-var">IN2</span>, <span class="syn-var">HIGH</span>);
-  }
-  <span class="syn-fn">delay</span>(<span class="syn-var">durationMs</span>);
-  <span class="syn-fn">digitalWrite</span>(<span class="syn-var">IN1</span>, <span class="syn-var">LOW</span>);  <span class="syn-fn">digitalWrite</span>(<span class="syn-var">IN2</span>, <span class="syn-var">LOW</span>);
-}</code></pre>
-          </div>
-
-          <div class="firmware-card">
-            <div>
-              <span class="firmware-badge">MODULE 05 // BLUETOOTH SERIAL</span>
-              <h3>Bluetooth Serial Telemetry</h3>
-              <p>Streams 9600-baud timestamped mass readings over ESP32 RFCOMM without umbilical cables.</p>
-            </div>
-            <pre class="ide-code-block"><code><span class="syn-keyword">void</span> <span class="syn-fn">setupTelemetry</span>() {
-  <span class="syn-var">SerialBT</span>.<span class="syn-fn">begin</span>(<span class="syn-str">"ESP32_BT_Logger"</span>, <span class="syn-keyword">true</span>);
-  <span class="syn-var">SerialBT</span>.<span class="syn-fn">setPin</span>(<span class="syn-str">"1234"</span>); <span class="syn-comment">// Secure PIN pair</span>
-  <span class="syn-var">SerialBT</span>.<span class="syn-fn">println</span>(<span class="syn-str">"START"</span>);
-}
-
-<span class="syn-keyword">void</span> <span class="syn-fn">broadcastSample</span>(<span class="syn-keyword">unsigned long</span> <span class="syn-var">t</span>, <span class="syn-keyword">long</span> <span class="syn-var">mg</span>) {
-  <span class="syn-var">SerialBT</span>.<span class="syn-fn">printf</span>(<span class="syn-str">"DATA,%lu,%ld\n"</span>, <span class="syn-var">t</span>, <span class="syn-var">mg</span>);
-  <span class="syn-var">Serial</span>.<span class="syn-fn">printf</span>(<span class="syn-str">"%lu,%ld\n"</span>, <span class="syn-var">t</span>, <span class="syn-var">mg</span>);
-}</code></pre>
-          </div>
-
-          <div class="firmware-card">
-            <div>
-              <span class="firmware-badge">MODULE 06 // DATA LOGGING</span>
-              <h3>Python CSV Logger</h3>
-              <p>Logs live filtered Bluetooth telemetry packets directly to <code>scale_data.csv</code>.</p>
-            </div>
-            <pre class="ide-code-block"><code><span class="syn-keyword">import</span> <span class="syn-var">serial</span>, <span class="syn-var">time</span>
-
-<span class="syn-var">ser</span> = <span class="syn-var">serial</span>.<span class="syn-fn">Serial</span>(<span class="syn-str">"COM9"</span>, <span class="syn-num">9600</span>, <span class="syn-var">timeout</span>=<span class="syn-num">5</span>)
-<span class="syn-keyword">with</span> <span class="syn-fn">open</span>(<span class="syn-str">"scale_data.csv"</span>, <span class="syn-str">"w"</span>) <span class="syn-keyword">as</span> <span class="syn-var">f</span>:
-    <span class="syn-var">f</span>.<span class="syn-fn">write</span>(<span class="syn-str">"Time(ms),Weight(mg)\n"</span>)
-    <span class="syn-keyword">while</span> <span class="syn-keyword">True</span>:
-        <span class="syn-var">line</span> = <span class="syn-var">ser</span>.<span class="syn-fn">readline</span>().<span class="syn-fn">decode</span>(<span class="syn-str">"utf-8"</span>, <span class="syn-var">errors</span>=<span class="syn-str">"ignore"</span>).<span class="syn-fn">strip</span>()
-        <span class="syn-keyword">if</span> <span class="syn-var">line</span>.<span class="syn-fn">startswith</span>(<span class="syn-str">"DATA,"</span>):
-            <span class="syn-var">data</span> = <span class="syn-var">line</span>.<span class="syn-fn">replace</span>(<span class="syn-str">"DATA,"</span>, <span class="syn-str">""</span>)
-            <span class="syn-var">f</span>.<span class="syn-fn">write</span>(<span class="syn-var">data</span> + <span class="syn-str">"\n"</span>)
-            <span class="syn-fn">print</span>(<span class="syn-str">f"Logged: {data}"</span>)</code></pre>
-          </div>
-        </div>
+        <ul class="feature-list">
+          <li><strong>Load cell filtering:</strong> a 100-sample moving average cut raw jitter from &plusmn;100&nbsp;mg to &plusmn;9.5&nbsp;mg, with automatic re-zeroing when the reading drifted less than 10&nbsp;mg over 30&nbsp;s.</li>
+          <li><strong>Scraper control:</strong> PWM through the BTS7960 H-bridge, at 50% duty for cutting and 75% in reverse to clear, sized to stay under the BMS current limit.</li>
+          <li><strong>Drive:</strong> timed forward and reverse runs of the two N20 motors along the 15&nbsp;ft tube.</li>
+          <li><strong>Telemetry:</strong> timestamped mass readings streamed over Bluetooth serial and saved to CSV by the Python logger.</li>
+        </ul>
       </div>
     </section>
-
     <!-- SECTION 07: OPERATOR UI/UX -->
     <section class="section" id="uiux">
       <div class="container">
@@ -1268,17 +1162,17 @@
     <section class="section project-pager-section">
       <div class="container">
         <nav class="project-pager" aria-label="Case study navigation">
-          <a href="dachshund70.html" class="project-pager-card">
+          <a href="lockable.html" class="project-pager-card">
             <span class="project-pager-eyebrow">&larr; Previous Project</span>
-            <span class="project-pager-title">Dachshund70 &ndash; Testing AI on Hardware Development</span>
+            <span class="project-pager-title">LockAble &ndash; Wheelchair Screen Lock</span>
           </a>
           <a href="index.html#projects" class="project-pager-card project-pager-card--center">
             <span class="project-pager-eyebrow">Index</span>
             <span class="project-pager-title">All Selected Projects</span>
           </a>
-          <a href="Titan65.html" class="project-pager-card project-pager-card--next">
+          <a href="thesis-project.html" class="project-pager-card project-pager-card--next">
             <span class="project-pager-eyebrow">Next Project &rarr;</span>
-            <span class="project-pager-title">Titan65 Custom Keyboard</span>
+            <span class="project-pager-title">Augmented Dance Education</span>
           </a>
         </nav>
       </div>
