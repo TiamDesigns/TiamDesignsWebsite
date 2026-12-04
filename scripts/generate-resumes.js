@@ -282,7 +282,7 @@ const RESUMES = [
         ...LOCKABLE,
         bullets: [
           'Designed a clamp-on lock that keeps a wheelchair control screen still when pressed and releases by hand for transfers.',
-          'Did most of the CAD and printing; tested to 3.3 kg held with under 5 N knob force and wrote the user manual.',
+          'Did most of the CAD and printing; tested to 3.3 kg held with under 5 N knob force; co-wrote the user manual.',
         ],
       },
       {
