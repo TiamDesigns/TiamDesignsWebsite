@@ -5,11 +5,11 @@
 ## Portfolio & Case Studies
 
 - [Home](https://tiamdesigns.com/): Portfolio overview, selected hardware projects, education, experience, skills, and contact form.
-- [Titan65 Custom Mechanical Keyboard](https://tiamdesigns.com/Titan65.html): Gasket-mounted 65% CNC aluminum mechanical keyboard with brass weight and overseas manufacturing (450+ units sold), including the production problems Tiam fixed.
-- [Augmented Dance Education (Thesis)](https://tiamdesigns.com/thesis-project.html): Humber College Industrial Design thesis combining wearable haptic compression leggings, modular pressure-sensing floor tiles, and a mobile biofeedback UI.
-- [Dachshund70: Testing AI on Hardware Development](https://tiamdesigns.com/dachshund70.html): Tri-mode (USB, BLE, 2.4 GHz) keyboard designed with AI doing the legwork, covering Tiam's design decisions and the physical and manufacturing issues Tiam caught in the AI's work. KiCad PCBs, Zephyr firmware, WebHID configurator and a Fusion 360 CNC case (rev 3).
-- [LockAble Wheelchair Screen Lock](https://tiamdesigns.com/lockable.html): Clamp-on lock that keeps a power wheelchair's control screen still when pressed and releases by hand for transfers. uOttawa client project, 2026; Tiam led the team and did most of the CAD and printing.
 - [Sample Subway Nuclear Tube Sampler](https://tiamdesigns.com/sample-subway.html): ESP32-controlled electromechanical pressure-tube sampling tool built for Canadian Nuclear Laboratories (CAD $96.19 BOM) with interactive 3D viewer and project deliverables.
+- [Titan65 Custom Mechanical Keyboard](https://tiamdesigns.com/Titan65.html): Gasket-mounted 65% CNC aluminum mechanical keyboard with brass weight and overseas manufacturing (450+ units sold), including the production problems Tiam fixed.
+- [LockAble Wheelchair Screen Lock](https://tiamdesigns.com/lockable.html): Clamp-on lock that keeps a power wheelchair's control screen still when pressed and releases by hand for transfers. uOttawa client project, 2026; Tiam led the team and did most of the CAD and printing.
+- [Dachshund70: Testing AI on Hardware Development](https://tiamdesigns.com/dachshund70.html): Tri-mode (USB, BLE, 2.4 GHz) keyboard designed with AI doing the legwork, covering Tiam's design decisions and the physical and manufacturing issues Tiam caught in the AI's work. KiCad PCBs, Zephyr firmware, WebHID configurator and a Fusion 360 CNC case (rev 3).
+- [Augmented Dance Education (Thesis)](https://tiamdesigns.com/thesis-project.html): Humber College Industrial Design thesis combining wearable haptic compression leggings, modular pressure-sensing floor tiles, and a mobile biofeedback UI.
 
 ## Resumes
 
