@@ -52,7 +52,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.6.1">
+  <link rel="stylesheet" href="assets/styles.css?v=3.6.2">
 </head>
 
 <body id="top">
@@ -99,31 +99,31 @@
         </div>
         <div class="hero-visual">
           <div class="hero-work">
-            <a href="Titan65.html" class="hero-work-item hero-work-main">
-              <span class="hero-work-body">
-                <picture>
-                  <source srcset="assets/Titan65/Titan65hero_DSC07053-mobile.webp" media="(max-width: 768px)" type="image/webp">
-                  <img src="assets/Titan65/Titan65hero_DSC07053.webp" alt="Titan65 keyboard, 450+ units sold" width="800" height="533" fetchpriority="high">
-                </picture>
-                <span class="hero-work-label">Titan65 · 450+ units sold</span>
-              </span>
-            </a>
-            <a href="sample-subway.html" class="hero-work-item">
+            <a href="sample-subway.html" class="hero-work-item hero-work-main">
               <span class="hero-work-body">
                 <picture class="img-matte">
                   <source srcset="assets/SampleSubway/Hero%20Shot%20Render-mobile.webp" media="(max-width: 768px)" type="image/webp">
-                  <img src="assets/SampleSubway/Hero%20Shot%20Render.webp" alt="Sample Subway sampling tool render" width="800" height="533" loading="lazy" decoding="async">
+                  <img src="assets/SampleSubway/Hero%20Shot%20Render.webp" alt="Sample Subway sampling tool render" width="800" height="533" fetchpriority="high">
                 </picture>
                 <span class="hero-work-label">Sample Subway · CNL</span>
               </span>
             </a>
-            <a href="dachshund70.html" class="hero-work-item">
+            <a href="Titan65.html" class="hero-work-item">
               <span class="hero-work-body">
                 <picture>
-                  <source srcset="assets/Dachshund70/card-thumb-mobile.webp" media="(max-width: 768px)" type="image/webp">
-                  <img src="assets/Dachshund70/card-thumb.webp" alt="Dachshund70 rev 3 keyboard case render" width="1280" height="720" loading="lazy" decoding="async">
+                  <source srcset="assets/Titan65/Titan65hero_DSC07053-mobile.webp" media="(max-width: 768px)" type="image/webp">
+                  <img src="assets/Titan65/Titan65hero_DSC07053.webp" alt="Titan65 keyboard, 450+ units sold" width="800" height="533" loading="lazy" decoding="async">
                 </picture>
-                <span class="hero-work-label">Dachshund70 · AI in hardware</span>
+                <span class="hero-work-label">Titan65 · 450+ units sold</span>
+              </span>
+            </a>
+            <a href="lockable.html" class="hero-work-item">
+              <span class="hero-work-body">
+                <picture>
+                  <source srcset="assets/LockAble/card-prototype-mobile.webp" media="(max-width: 768px)" type="image/webp">
+                  <img src="assets/LockAble/card-prototype.webp" alt="Finished LockAble prototype on a test bench" width="1200" height="800" loading="lazy" decoding="async">
+                </picture>
+                <span class="hero-work-label">LockAble · Client project</span>
               </span>
             </a>
           </div>
@@ -219,7 +219,27 @@
         </div>
 
         <div class="projects-grid">
-          <!-- Project 1 (Titan65) -->
+          <!-- Project 1 (Sample Subway) -->
+          <article class="project-card sample-subway" data-category="hardware product">
+            <a href="sample-subway.html" class="card-link-wrapper">
+              <div class="project-hero">
+                <picture class="img-matte">
+                  <source srcset="assets/BWSampleSubway-mobile.webp 800w, assets/BWSampleSubway.webp 2560w" sizes="(max-width: 900px) 92vw, 570px" type="image/webp">
+                  <img src="assets/BWSampleSubway.png" alt="Sample Subway sampling system" loading="lazy" decoding="async" width="600"
+                    height="400" />
+                </picture>
+              </div>
+              <p class="project-tag">Embedded hardware · CAD · uOttawa 2025</p>
+              <h3>Sample Subway &ndash; Nuclear Tube Sampler</h3>
+              <p>
+                A remote ESP32 tool with my own Arduino firmware and a tablet operator UI to extract and weigh 30–80&nbsp;mg samples from CANDU pressure tubes. <strong>Delivered for CAD $96 against a $100&nbsp;budget.</strong>
+              </p>
+              <p class="project-credit">Team of 4 · Client: Canadian Nuclear Laboratories · Group lead, CAD &amp; firmware</p>
+              <p class="project-stack">ESP32 <span class="stack-sep" aria-hidden="true">·</span> Arduino <span class="stack-sep" aria-hidden="true">·</span> Figma <span class="stack-sep" aria-hidden="true">·</span> Onshape</p>
+            </a>
+          </article>
+
+          <!-- Project 2 (Titan65) -->
           <article class="project-card enceladus65" data-category="product hardware">
             <a href="Titan65.html" class="card-link-wrapper">
               <div class="project-hero">
@@ -238,7 +258,26 @@
             </a>
           </article>
 
-          <!-- Project 2 (Dachshund70) -->
+          <!-- Project 3 (LockAble) -->
+          <article class="project-card lockable" data-category="product hardware">
+            <a href="lockable.html" class="card-link-wrapper">
+              <div class="project-hero">
+                <picture>
+                  <source srcset="assets/LockAble/card-prototype-mobile.webp" media="(max-width: 768px)" type="image/webp">
+                  <img src="assets/LockAble/card-prototype.webp" alt="Finished LockAble prototype on a test bench with a stand-in screen" loading="lazy" decoding="async" width="1200" height="800" />
+                </picture>
+              </div>
+              <p class="project-tag">Assistive hardware · DFM · uOttawa 2026</p>
+              <h3>LockAble &ndash; Wheelchair Screen Lock</h3>
+              <p>
+                A clamp-on brace that stops a power wheelchair's control screen from swinging away when it's pressed, and releases by hand for transfers. <strong>Held 3.3&nbsp;kg with under 5&nbsp;N of knob&nbsp;force.</strong>
+              </p>
+              <p class="project-credit">Team of 5 · Client project, GNG2101 · Lead, CAD &amp; printing</p>
+              <p class="project-stack">Onshape <span class="stack-sep" aria-hidden="true">·</span> FDM (PETG, TPU) <span class="stack-sep" aria-hidden="true">·</span> DFM/DFA <span class="stack-sep" aria-hidden="true">·</span> Load testing</p>
+            </a>
+          </article>
+
+          <!-- Project 4 (Dachshund70) -->
           <article class="project-card dachshund70" data-category="hardware product ux">
             <a href="dachshund70.html" class="card-link-wrapper">
               <div class="project-hero">
@@ -257,45 +296,6 @@
               </p>
               <p class="project-credit">Solo · Personal project · Direction, design review &amp; industrial design</p>
               <p class="project-stack">KiCad 10 <span class="stack-sep" aria-hidden="true">·</span> Fusion 360 <span class="stack-sep" aria-hidden="true">·</span> Zephyr <span class="stack-sep" aria-hidden="true">·</span> WebHID UI</p>
-            </a>
-          </article>
-
-          <!-- Project 3 (LockAble) -->
-          <article class="project-card lockable" data-category="product hardware">
-            <a href="lockable.html" class="card-link-wrapper">
-              <div class="project-hero">
-                <picture>
-                  <source srcset="assets/LockAble/card-thumb-mobile.webp" media="(max-width: 768px)" type="image/webp">
-                  <img src="assets/LockAble/card-thumb.webp" alt="Finished LockAble prototype on a test bench with a stand-in screen" loading="lazy" decoding="async" width="1200" height="800" />
-                </picture>
-              </div>
-              <p class="project-tag">Assistive hardware · DFM · uOttawa 2026</p>
-              <h3>LockAble &ndash; Wheelchair Screen Lock</h3>
-              <p>
-                A clamp-on brace that stops a power wheelchair's control screen from swinging away when it's pressed, and releases by hand for transfers. <strong>Held 3.3&nbsp;kg with under 5&nbsp;N of knob&nbsp;force.</strong>
-              </p>
-              <p class="project-credit">Team of 5 · Client project, GNG2101 · Lead, CAD &amp; printing</p>
-              <p class="project-stack">Onshape <span class="stack-sep" aria-hidden="true">·</span> FDM (PETG, TPU) <span class="stack-sep" aria-hidden="true">·</span> DFM/DFA <span class="stack-sep" aria-hidden="true">·</span> Load testing</p>
-            </a>
-          </article>
-
-          <!-- Project 4 (Sample Subway) -->
-          <article class="project-card sample-subway" data-category="hardware product">
-            <a href="sample-subway.html" class="card-link-wrapper">
-              <div class="project-hero">
-                <picture>
-                  <source srcset="assets/BWSampleSubway-mobile.webp 800w, assets/BWSampleSubway.webp 2560w" sizes="(max-width: 900px) 92vw, 570px" type="image/webp">
-                  <img src="assets/BWSampleSubway.png" alt="Sample Subway sampling system" loading="lazy" decoding="async" width="600"
-                    height="400" />
-                </picture>
-              </div>
-              <p class="project-tag">Embedded hardware · CAD · uOttawa 2025</p>
-              <h3>Sample Subway &ndash; Nuclear Tube Sampler</h3>
-              <p>
-                A remote ESP32 tool with my own Arduino firmware and a tablet operator UI to extract and weigh 30–80&nbsp;mg samples from CANDU pressure tubes. <strong>Delivered for CAD $96 against a $100&nbsp;budget.</strong>
-              </p>
-              <p class="project-credit">Team of 4 · Client: Canadian Nuclear Laboratories · Group lead, CAD &amp; firmware</p>
-              <p class="project-stack">ESP32 <span class="stack-sep" aria-hidden="true">·</span> Arduino <span class="stack-sep" aria-hidden="true">·</span> Figma <span class="stack-sep" aria-hidden="true">·</span> Onshape</p>
             </a>
           </article>
 
