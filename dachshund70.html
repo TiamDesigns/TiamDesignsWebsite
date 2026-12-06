@@ -60,7 +60,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.6.2">
+  <link rel="stylesheet" href="assets/styles.css?v=3.6.3">
 </head>
 
 <body id="top">
@@ -96,12 +96,12 @@
       <div class="container hero-grid">
         <div class="hero-content hero-text">
           <p class="hero-kicker">PHYSICAL IXD · AI EXPERIMENT · IN DEVELOPMENT</p>
-          <h1>Dachshund70 &ndash; Testing AI on Real Hardware Development</h1>
-          <p class="hero-subtitle">A wireless keyboard I'm designing from scratch to find out how much of a hardware product an AI can build: PCBs, a switch plate, a machined case, firmware, a configuration protocol, a driver and a desktop app. Claude Code does most of the drafting, routing, coding and CAD. I set the direction, make the calls and review every result, and I keep a record of where my judgement changed the design.</p>
+          <h1>Dachshund70 &ndash; Testing AI on Real Hardware&nbsp;Development</h1>
+          <p class="hero-subtitle">A wireless keyboard I'm designing from scratch to find out how much of a hardware product an AI can build: PCBs, a switch plate, a machined case, firmware, a configuration protocol, a driver and a desktop app. Claude Code does most of the drafting, routing, coding and CAD. I set the direction, make the calls and review every result, and I keep a record of where my judgment changed the&nbsp;design.</p>
           <div class="hero-team-credits">
             <span class="team-label">// STATUS: PRE-PCB ORDER</span>
-            <p>The boards are designed, the firmware is built and tested on a PC and in CI, and the case is on its third revision. <strong>No PCBs have been ordered yet</strong>, so nothing has run on real hardware. The schedule is in <a href="#schedule">section 06</a>.</p>
-            <p><strong>Design &rarr; Engineering:</strong> every one of the AI's designs passed its own checks. The problems I caught were about how a part is pressed, printed, assembled or machined, which is where my industrial design training does the work.</p>
+            <p>The boards are designed, the firmware is built and tested on a PC and in CI, and the case is on its third revision. <strong>No PCBs have been ordered yet</strong>, so nothing has run on real hardware. The schedule is in <a href="#schedule">section&nbsp;06</a>.</p>
+            <p><strong>Design &rarr; Engineering:</strong> every one of the AI's designs passed its own checks. The problems I caught were about how a part is pressed, printed, assembled or machined, which is where my industrial design training does the&nbsp;work.</p>
           </div>
           <div class="hero-actions">
             <a href="#catches" class="btn primary"><span class="btn-text">What I Caught</span></a>
@@ -122,10 +122,10 @@
               <h3>Dachshund70</h3>
             </div>
             <ul class="tech-list">
-              <li><strong class="tech-title">MCU</strong><span class="tech-desc">nRF52840 (Raytac MDBT50Q-P1MV2 module), plus a second one in the 2.4 GHz dongle</span></li>
-              <li><strong class="tech-title">Connectivity</strong><span class="tech-desc">USB, Bluetooth LE and a 1 kHz 2.4 GHz dongle</span></li>
-              <li><strong class="tech-title">Case</strong><span class="tech-desc">CNC aluminium at 4&deg;, laser-cut accent ring, gasket-mounted FR4 plate</span></li>
-              <li><strong class="tech-title">My role</strong><span class="tech-desc">Solo: direction, decisions, design review and industrial design</span></li>
+              <li><strong class="tech-title">MCU</strong><span class="tech-desc">nRF52840 (Raytac MDBT50Q-P1MV2 module), plus a second one in the 2.4&nbsp;GHz&nbsp;dongle</span></li>
+              <li><strong class="tech-title">Connectivity</strong><span class="tech-desc">USB, Bluetooth LE and a 1&nbsp;kHz 2.4&nbsp;GHz&nbsp;dongle</span></li>
+              <li><strong class="tech-title">Case</strong><span class="tech-desc">CNC aluminum at 4&deg;, laser-cut accent ring, gasket-mounted FR4&nbsp;plate</span></li>
+              <li><strong class="tech-title">My role</strong><span class="tech-desc">Solo: direction, decisions, design review and industrial&nbsp;design</span></li>
             </ul>
           </div>
         </div>
@@ -138,53 +138,55 @@
 
     <!-- 01: The experiment -->
     <section class="section" id="details">
-      <div class="container section-grid">
-        <div class="content">
-          <div class="section-head">
-            <span class="eyebrow"><span class="eyebrow-num">01</span> <span class="eyebrow-slash">//</span> 09</span>
-            <h2>The experiment</h2>
-          </div>
-          <p>
-            AI tools are starting to do work that engineers have always done. I wanted first-hand evidence of how far that
-            goes in hardware, where a mistake costs a board order or a machined part. So I picked a product big enough to
-            test it properly: a tri-mode keyboard with its own electronics, firmware, software and enclosure.
-          </p>
-          <p>
-            I set up the project so the results would be honest. <strong>Claude Code does the legwork, and I make every
-            decision that has more than one reasonable answer.</strong> Each change goes through a pull request with CI, the
-            repository logs which calls were mine, and I review the CAD and PCBs myself in Fusion 360 and KiCad before
-            anything is kept. Where I can, I check the design physically with printed test parts.
-          </p>
-          <p>
-            The project was called the Dachshund60F until November 2026, when I renamed it the Dachshund70.
-          </p>
-
-          <h3 class="subhead-mono">// THE BOARD</h3>
-          <ul class="feature-list">
-            <li><strong>Layout:</strong> 60% with an F-row, hot-swap switches and screw-in stabilisers</li>
-            <li><strong>Input:</strong> a Bourns PEC12R encoder on its own module, used as a roller that turns like a mouse wheel</li>
-            <li><strong>Mount:</strong> FR4 plate on six gasket points with silicone socks, between a top and bottom shell</li>
-            <li><strong>Power:</strong> 1S LiPo, MCP73831 charger with a load-sharing power path</li>
-            <li><strong>Status:</strong> five indicator LEDs and a status screen (touch e-paper is the current direction)</li>
-            <li><strong>Boards:</strong> mainboard, USB-C daughterboard, encoder module, screen board, dongle and plate, all in KiCad 10</li>
-          </ul>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-num">01</span> <span class="eyebrow-slash">//</span> 09</span>
+          <h2>The&nbsp;experiment</h2>
         </div>
-        <div class="overview-media">
-          <figure class="tech-figure contain-figure">
-            <picture>
-              <source srcset="assets/Dachshund70/rev3-side-mobile.webp" media="(max-width: 768px)" type="image/webp">
-              <source srcset="assets/Dachshund70/rev3-side.webp" type="image/webp">
-              <img width="1800" height="600" src="assets/Dachshund70/rev3-side.jpg" alt="Side profile of case rev 3 at its 4 degree typing angle with the amber accent ring" class="feature-image" loading="lazy" decoding="async">
-            </picture>
-            <figcaption>Case rev 3 in profile at 4&deg;, rendered from the Fusion 360 model.</figcaption>
-          </figure>
-          <figure class="tech-figure contain-figure tech-figure--spaced">
-            <picture>
-              <source srcset="assets/Dachshund70/keyboard-layout.webp" type="image/webp">
-              <img width="884" height="357" src="assets/Dachshund70/keyboard-layout.jpg" alt="Dachshund70 key layout" class="feature-image" loading="lazy" decoding="async">
-            </picture>
-            <figcaption>The layout I defined in Keyboard Layout Editor, the starting point for every board file.</figcaption>
-          </figure>
+        <div class="section-grid">
+          <div class="content">
+            <p>
+              AI tools are starting to do work that engineers have always done. I wanted first-hand evidence of how far that
+              goes in hardware, where a mistake costs a board order or a machined part. So I picked a product big enough to
+              test it properly: a tri-mode keyboard with its own electronics, firmware, software and&nbsp;enclosure.
+            </p>
+            <p>
+              I set up the project so the results would be honest. <strong>Claude Code does the legwork, and I make every
+              decision that has more than one reasonable answer.</strong> Each change goes through a pull request with CI, the
+              repository logs which calls were mine, and I review the CAD and PCBs myself in Fusion 360 and KiCad before
+              anything is kept. Where I can, I check the design physically with printed test&nbsp;parts.
+            </p>
+            <p>
+              The project was called the Dachshund60F until November 2026, when I renamed it the&nbsp;Dachshund70.
+            </p>
+
+            <h3 class="subhead-mono">// THE BOARD</h3>
+            <ul class="feature-list">
+              <li><strong>Layout:</strong> 60% with an F-row, hot-swap switches and screw-in&nbsp;stabilizers</li>
+              <li><strong>Input:</strong> a Bourns PEC12R encoder on its own module, used as a roller that turns like a mouse&nbsp;wheel</li>
+              <li><strong>Mount:</strong> FR4 plate on six gasket points with silicone socks, between a top and bottom&nbsp;shell</li>
+              <li><strong>Power:</strong> 1S LiPo, MCP73831 charger with a load-sharing power&nbsp;path</li>
+              <li><strong>Status:</strong> five indicator LEDs and a status screen (touch e-paper is the current&nbsp;direction)</li>
+              <li><strong>Boards:</strong> mainboard, USB-C daughterboard, encoder module, screen board, dongle and plate, all in KiCad&nbsp;10</li>
+            </ul>
+          </div>
+          <div class="overview-media">
+            <figure class="tech-figure contain-figure">
+              <picture>
+                <source srcset="assets/Dachshund70/rev3-side-mobile.webp" media="(max-width: 768px)" type="image/webp">
+                <source srcset="assets/Dachshund70/rev3-side.webp" type="image/webp">
+                <img width="1800" height="600" src="assets/Dachshund70/rev3-side.jpg" alt="Side profile of case rev 3 at its 4 degree typing angle with the amber accent ring" class="feature-image" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Case rev 3 in profile at 4&deg;, rendered from the Fusion 360&nbsp;model.</figcaption>
+            </figure>
+            <figure class="tech-figure contain-figure">
+              <picture>
+                <source srcset="assets/Dachshund70/keyboard-layout.webp" type="image/webp">
+                <img width="884" height="357" src="assets/Dachshund70/keyboard-layout.jpg" alt="Dachshund70 key layout" class="feature-image" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>The layout I defined in Keyboard Layout Editor, the starting point for every board&nbsp;file.</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -194,62 +196,62 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">02</span> <span class="eyebrow-slash">//</span> 09</span>
-          <h2>How the design evolved</h2>
+          <h2>How the design&nbsp;evolved</h2>
         </div>
         <p class="section-lead">
           The case has gone through four stages in five weeks. At each one the AI built the geometry and I reviewed it,
           wrote the list of changes and made the calls. The older renders stay here so you can see what the AI produced
-          on its own and where my direction took it.
+          on its own and where my direction took&nbsp;it.
         </p>
 
-        <div class="two-col-grid" style="margin-top: 2rem; align-items: start;">
+        <div class="two-col-grid stage-block" style="align-items: start;">
           <div>
             <h3 class="subhead-mono">Stage 01 // Rev 1, Oct 27&ndash;29: generated from a script</h3>
             <p>
               The AI wrote a CadQuery script that built the whole case from parameters and from the plate's own outline:
-              top and bottom shells at a 7&deg; typing angle, a brass weight shaped like a dog bone and eight gasket socks.
+              top and bottom shells at a 7&deg; typing angle, a brass weight shaped like a dog bone and eight gasket&nbsp;socks.
             </p>
-            <p>I reviewed every export in Fusion 360 and sent the changes back:</p>
+            <p>I reviewed every export in Fusion 360 and sent the changes&nbsp;back:</p>
             <ul class="feature-list">
-              <li>Caught the roller encoder mounted the wrong way, and a roller push switch nobody could press</li>
-              <li>Pointed out the uncovered screen, the plate showing beside the arrow keys and the exposed 510 g weight</li>
-              <li>Dropped the script and moved the case into Fusion 360, where I can review and edit the model directly</li>
+              <li>Caught the roller encoder mounted the wrong way, and a roller push switch nobody could&nbsp;press</li>
+              <li>Pointed out the uncovered screen, the plate showing beside the arrow keys and the exposed 510&nbsp;g&nbsp;weight</li>
+              <li>Dropped the script and moved the case into Fusion 360, where I can review and edit the model&nbsp;directly</li>
             </ul>
           </div>
-          <div>
+          <div class="media-stack">
             <figure class="tech-figure">
               <picture>
                 <source srcset="assets/Dachshund70/01-front-left-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/01-front-left.webp" type="image/webp">
                 <img width="1603" height="1001" src="assets/Dachshund70/01-front-left.jpg" alt="The AI's first case design, generated from a CadQuery script" class="feature-image" loading="lazy" decoding="async">
               </picture>
-              <figcaption>Rev 1 as the script generated it, at 7&deg;.</figcaption>
+              <figcaption>Rev 1 as the script generated it, at&nbsp;7&deg;.</figcaption>
             </figure>
-            <figure class="tech-figure tech-figure--spaced" style="margin-top: 1.5rem;">
+            <figure class="tech-figure">
               <picture>
                 <source srcset="assets/Dachshund70/rev1-exploded-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/rev1-exploded.webp" type="image/webp">
                 <img width="1325" height="828" src="assets/Dachshund70/rev1-exploded.jpg" alt="Exploded view of the rev 1 case: top frame, plate and PCB, bottom shell and weight" class="feature-image" loading="lazy" decoding="async">
               </picture>
-              <figcaption>Rev 1 exploded: top frame, plate and boards, bottom shell and weight.</figcaption>
+              <figcaption>Rev 1 exploded: top frame, plate and boards, bottom shell and&nbsp;weight.</figcaption>
             </figure>
           </div>
         </div>
 
-        <div class="two-col-grid" style="margin-top: 3rem; align-items: start;">
+        <div class="two-col-grid stage-block" style="align-items: start;">
           <div>
             <h3 class="subhead-mono">Stage 02 // Rev 2, Nov 3: rebuilt in Fusion 360</h3>
             <p>
               The AI rebuilt the case in Fusion 360 by writing Python against Fusion's API, so the model can be regenerated
-              from scripts in the repo. Rev 2 sat at 4&deg;, with top and bottom aluminium blocks, an accent ring between
-              them, a stepped floor and a 331 g brass weight underneath.
+              from scripts in the repo. Rev 2 sat at 4&deg;, with top and bottom aluminum blocks, an accent ring between
+              them, a stepped floor and a 331&nbsp;g brass weight&nbsp;underneath.
             </p>
             <p>
               Working inside Fusion showed a limit of the AI. Rolling the timeline back and forward reset every imported
-              part to the origin, and the scripts had to put them back each time.
+              part to the origin, and the scripts had to put them back each&nbsp;time.
             </p>
             <ul class="feature-list">
-              <li>Picked Fredoka for the weight's engraving, to match the Doghouse Boards logo on the PCB</li>
+              <li>Picked Fredoka for the weight's engraving, to match the Doghouse Boards logo on the&nbsp;PCB</li>
             </ul>
           </div>
           <figure class="tech-figure">
@@ -258,23 +260,23 @@
               <source srcset="assets/Dachshund70/rev2-three-quarter.webp" type="image/webp">
               <img width="1600" height="900" src="assets/Dachshund70/rev2-three-quarter.jpg" alt="Case rev 2 in Fusion 360 with keycaps, the roller and the screen" class="feature-image" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Rev 2, the first case modelled in Fusion 360.</figcaption>
+            <figcaption>Rev 2, the first case modeled in Fusion&nbsp;360.</figcaption>
           </figure>
         </div>
 
-        <div class="two-col-grid" style="margin-top: 3rem; align-items: start;">
+        <div class="two-col-grid stage-block" style="align-items: start;">
           <div>
             <h3 class="subhead-mono">Stage 03 // Rev 3, Nov 16&ndash;24: my 14-point review</h3>
             <p>
               After reviewing rev 2 I wrote a 14-point list of changes, and the AI worked through it in Fusion. The brass
-              weight went. The floor under the keys became one surface for 3 mm of foam, the gasket retainers moved into the
+              weight went. The floor under the keys became one surface for 3&nbsp;mm of foam, the gasket retainers moved into the
               bottom shell and the screen window was matched to the roller opening. When both shells had picked up too many
-              leftover faces to machine cleanly, I had them rebuilt from scratch.
+              leftover faces to machine cleanly, I had them rebuilt from&nbsp;scratch.
             </p>
             <ul class="feature-list">
-              <li>Plate, PCB and keycaps 2 mm lower, on a 1.2 mm floor with room for 3 mm of foam</li>
-              <li>A thinner 7 mm battery, turned and moved to the back</li>
-              <li>Eight hidden M3 countersunk screws into heat-set inserts</li>
+              <li>Plate, PCB and keycaps 2&nbsp;mm lower, on a 1.2&nbsp;mm floor with room for 3&nbsp;mm of&nbsp;foam</li>
+              <li>A thinner 7&nbsp;mm battery, turned and moved to the&nbsp;back</li>
+              <li>Eight hidden M3 countersunk screws into heat-set&nbsp;inserts</li>
             </ul>
           </div>
           <figure class="tech-figure">
@@ -283,17 +285,17 @@
               <source srcset="assets/Dachshund70/rev3-top-a.webp" type="image/webp">
               <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-a.jpg" alt="Case rev 3 with top shell A" class="feature-image" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Rev 3 with top shell A: 4&deg;, lower, the accent ring at the seam, and the roller and screen in one column.</figcaption>
+            <figcaption>Rev 3 with top shell A: 4&deg;, lower, the accent ring at the seam, and the roller and screen in one&nbsp;column.</figcaption>
           </figure>
         </div>
 
-        <div class="two-col-grid" style="margin-top: 2rem; align-items: start;">
+        <div class="two-col-grid stage-block" style="align-items: start;">
           <div>
             <h3 class="subhead-mono">Two Top Shells, One Choice</h3>
             <p>
               I asked for a second top shell to compare against the sloped one: shell B, with flat sides and a front thumb
               slope. Both use the same bottom shell, plate and boards. I chose shell A for production. It also needs less
-              aluminium (131 cm&sup3; against 166 cm&sup3;), which matters on a CNC quote.
+              aluminum (131&nbsp;cm&sup3; against 166&nbsp;cm&sup3;), which matters on a CNC&nbsp;quote.
             </p>
           </div>
           <figure class="tech-figure">
@@ -302,25 +304,25 @@
               <source srcset="assets/Dachshund70/rev3-top-b.webp" type="image/webp">
               <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-b.jpg" alt="Case rev 3 with the alternative top shell B, flat sides and a thumb slope" class="feature-image" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Shell B, the alternative I compared against: flat sides with a front thumb slope.</figcaption>
+            <figcaption>Shell B, the alternative I compared against: flat sides with a front thumb&nbsp;slope.</figcaption>
           </figure>
         </div>
 
-        <div class="highlight-card" style="margin-top: 3rem;">
+        <div class="highlight-card stage-block">
           <h3 class="subhead-mono subhead-mono--accent">Stage 04 // Nov 25&ndash;30: getting it ready to print</h3>
           <p>
             Now the case is being prepared for test prints on a Bambu Lab A1, split into halves that fit its bed. It went
             through eleven print sets (v12 to v22) in six days, each one changed from my review of the last. The screen
             also changed to a 2.7&Prime; touch e-paper panel with a front light. I had the 3.7&Prime; and 2.9&Prime; panels
-            tried first and dropped them: one made the case 27 mm wider and the other had no room to fold its ribbon.
+            tried first and dropped them: one made the case 27&nbsp;mm wider and the other had no room to fold its&nbsp;ribbon.
           </p>
           <ul class="feature-list">
-            <li>Rejected a screen slot and two-screw tray that would droop and were too complex to print</li>
-            <li>Had the joint and roof over the USB hub removed, since they were the overhangs spoiling the print</li>
-            <li>Took the laptop and USB icons off the back ports as too detailed, and kept one small paw print for the port to the computer</li>
-            <li>Kept everything off the mainboard so it floats for typing feel, so the screen support screws to the bottom shell</li>
-            <li>Spotted hairline sliver faces on the accent ring and a lip of up to 0.8 mm left by an old fill, both of which the AI had missed</li>
-            <li>Asked for the plate to follow the bezel openings and for every gap around the screen and roller to match the 3.81 mm lanes between keys</li>
+            <li>Rejected a screen slot and two-screw tray that would droop and were too complex to&nbsp;print</li>
+            <li>Had the joint and roof over the USB hub removed, since they were the overhangs spoiling the&nbsp;print</li>
+            <li>Took the laptop and USB icons off the back ports as too detailed, and kept one small paw print for the port to the&nbsp;computer</li>
+            <li>Kept everything off the mainboard so it floats for typing feel, so the screen support screws to the bottom&nbsp;shell</li>
+            <li>Spotted hairline sliver faces on the accent ring and a lip of up to 0.8&nbsp;mm left by an old fill, both of which the AI had&nbsp;missed</li>
+            <li>Asked for the plate to follow the bezel openings and for every gap around the screen and roller to match the 3.81&nbsp;mm lanes between&nbsp;keys</li>
           </ul>
         </div>
       </div>
@@ -330,10 +332,10 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 09</span>
-          <h2>Who did what</h2>
+          <h2>Who did&nbsp;what</h2>
         </div>
         <p class="section-lead">
-          Claude Code produced most of the files. I made the decisions, reviewed the results and sent work back when it was wrong.
+          Claude Code produced most of the files. I made the decisions, reviewed the results and sent work back when it was&nbsp;wrong.
         </p>
         <div class="two-col-grid">
           <div class="highlight-card">
@@ -341,19 +343,19 @@
             <ul class="tech-list">
               <li>
                 <strong class="tech-title">PCB Work</strong>
-                <span class="tech-desc">Schematic entry, routing passes, footprint checks, DRC and ERC runs and STEP exports across six KiCad projects.</span>
+                <span class="tech-desc">Schematic entry, routing passes, footprint checks, DRC and ERC runs and STEP exports across six KiCad&nbsp;projects.</span>
               </li>
               <li>
                 <strong class="tech-title">Firmware &amp; Tests</strong>
-                <span class="tech-desc">Zephyr firmware over 15 phases, a hardware-free keymap engine with host unit tests, and a fuzzed protocol parser.</span>
+                <span class="tech-desc">Zephyr firmware over 15 phases, a hardware-free keymap engine with host unit tests, and a fuzzed protocol&nbsp;parser.</span>
               </li>
               <li>
                 <strong class="tech-title">Software Stack</strong>
-                <span class="tech-desc">A protocol code generator, a TypeScript host library, and the Doghouse configurator with desktop packaging.</span>
+                <span class="tech-desc">A protocol code generator, a TypeScript host library, and the Doghouse configurator with desktop&nbsp;packaging.</span>
               </li>
               <li>
                 <strong class="tech-title">Case CAD &amp; Docs</strong>
-                <span class="tech-desc">Python scripts that build and export the Fusion 360 case, the renders on this page, CI, a bring-up test plan and a detailed progress log.</span>
+                <span class="tech-desc">Python scripts that build and export the Fusion 360 case, the renders on this page, CI, a bring-up test plan and a detailed progress&nbsp;log.</span>
               </li>
             </ul>
           </div>
@@ -362,19 +364,19 @@
             <ul class="tech-list">
               <li>
                 <strong class="tech-title">Scope &amp; Architecture</strong>
-                <span class="tech-desc">Chose the MCU, the wired-first build order, custom firmware over a QMK or ZMK fork, and a driverless HID design.</span>
+                <span class="tech-desc">Chose the MCU, the wired-first build order, custom firmware over a QMK or ZMK fork, and a driverless HID&nbsp;design.</span>
               </li>
               <li>
                 <strong class="tech-title">Engineering Trade-offs</strong>
-                <span class="tech-desc">Picked between workable options for the power path, charge current, LED logic levels, polling rate, encoder and screen.</span>
+                <span class="tech-desc">Picked between workable options for the power path, charge current, LED logic levels, polling rate, encoder and&nbsp;screen.</span>
               </li>
               <li>
                 <strong class="tech-title">Design Review</strong>
-                <span class="tech-desc">Reviewed every board and case revision as a product someone will press, assemble and machine. Most of the AI's serious mistakes turned up here (section 04).</span>
+                <span class="tech-desc">Reviewed every board and case revision as a product someone will press, assemble and machine. Most of the AI's serious mistakes turned up here (section&nbsp;05).</span>
               </li>
               <li>
                 <strong class="tech-title">Industrial Design</strong>
-                <span class="tech-desc">Set the case form, materials, gasket mount, accent ring, the roller's look and feel, and which top shell goes to production.</span>
+                <span class="tech-desc">Set the case form, materials, gasket mount, accent ring, the roller's look and feel, and which top shell goes to&nbsp;production.</span>
               </li>
             </ul>
           </div>
@@ -387,10 +389,10 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 09</span>
-          <h2>Decisions I made</h2>
+          <h2>Decisions I&nbsp;made</h2>
         </div>
         <p class="section-lead">
-          A selection from the decision log in the repository. Each one had more than one reasonable answer.
+          A selection from the decision log in the repository. Each one had more than one reasonable&nbsp;answer.
         </p>
         <div class="table-frame" style="margin: 0.5rem 0 1rem 0;">
           <div class="table-container">
@@ -465,81 +467,81 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">05</span> <span class="eyebrow-slash">//</span> 09</span>
-          <h2>Issues I caught</h2>
+          <h2>Issues I&nbsp;caught</h2>
         </div>
         <p class="section-lead">
           The AI's work passed its own checks: DRC was clean and the tests were green. The serious problems were physical
           ones, about how a part moves under a finger, how a gasket seats or how a case gets made. I found them by
-          reviewing the design as an object someone will use, which is what my industrial design training taught me to do.
+          reviewing the design as an object someone will use, which is what my industrial design training taught me to&nbsp;do.
         </p>
         <div class="two-col-grid">
-          <div>
+          <div class="col-media-card">
             <h3 class="subhead-mono">Catch 01: Wrong Encoder Orientation</h3>
             <p>
               The roller needs an encoder whose shaft runs <strong>parallel</strong> to the board, so it turns like a mouse wheel.
               The AI put the <strong>PEC12R-4220F</strong> in the BOM: Bourns' axial part, whose shaft points straight up like a
               volume knob. Its own cross-check had the two part families backwards, and the footprint was right, so nothing
-              automated flagged it. I caught the mismatch and moved it to the radial PEC12R-22xxF family.
+              automated flagged it. I caught the mismatch and moved it to the radial PEC12R-22xxF&nbsp;family.
             </p>
-            <figure class="tech-figure tech-figure--spaced">
+            <figure class="tech-figure">
               <picture>
                 <source srcset="assets/Dachshund70/16-section-encoder-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/16-section-encoder.webp" type="image/webp">
                 <img width="1760" height="1100" src="assets/Dachshund70/16-section-encoder.jpg" alt="Section through the roller encoder along its shaft" class="feature-image" loading="lazy" decoding="async">
               </picture>
-              <figcaption>Section along the corrected encoder in the first case: shaft parallel to the board.</figcaption>
+              <figcaption>Section along the corrected encoder in the first case: shaft parallel to the&nbsp;board.</figcaption>
             </figure>
           </div>
-          <div>
+          <div class="col-media-card">
             <h3 class="subhead-mono">Catch 02: A Button You Couldn't Press</h3>
             <p>
               The AI treated the encoder's click as a press <strong>down</strong> on the wheel. On this part the switch is
-              pressed <strong>along the shaft</strong> (0.5 mm of travel), and the end of the wheel was buried inside the case
+              pressed <strong>along the shaft</strong> (0.5&nbsp;mm of travel), and the end of the wheel was buried inside the case
               wall. The model looked fine, and nobody could have used the button. I had the wheel brought out through the end
-              wall so a finger can push its end in.
+              wall so a finger can push its end&nbsp;in.
             </p>
-            <figure class="tech-figure tech-figure--spaced">
+            <figure class="tech-figure">
               <picture>
                 <source srcset="assets/Dachshund70/19-roller-end-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/19-roller-end.webp" type="image/webp">
                 <img width="1800" height="1100" src="assets/Dachshund70/19-roller-end.jpg" alt="Close-up of the roller wheel end with its push cap" class="feature-image" loading="lazy" decoding="async">
               </picture>
-              <figcaption>The reworked wheel end in the first case, exposed so the push switch can be pressed.</figcaption>
+              <figcaption>The reworked wheel end in the first case, exposed so the push switch can be&nbsp;pressed.</figcaption>
             </figure>
           </div>
         </div>
         <div class="two-col-grid" style="margin-top: 2rem;">
-          <div>
+          <div class="col-media-card">
             <h3 class="subhead-mono">Catch 03: Gaskets Facing the Wrong Way</h3>
             <p>
-              The AI misread my description of the plate's gasket tabs, then modelled the gaskets pointing out toward the case wall,
+              The AI misread my description of the plate's gasket tabs, then modeled the gaskets pointing out toward the case wall,
               where they couldn't seat under the bezel. I had the tabs redrawn as branched nubs with the silicone socks lying
               along the plate edge. In rev 3 the retainers screw up into the top shell, so the shell, plate, socks and
-              retainers come out as one sub-assembly.
+              retainers come out as one&nbsp;sub-assembly.
             </p>
-            <figure class="tech-figure tech-figure--spaced">
+            <figure class="tech-figure">
               <picture>
                 <source srcset="assets/Dachshund70/rev3-gasket-retainers-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/rev3-gasket-retainers.webp" type="image/webp">
                 <img width="1800" height="1100" src="assets/Dachshund70/rev3-gasket-retainers.jpg" alt="Plate sitting in the rev 3 bottom shell with silicone gasket socks on the plate edge" class="feature-image" loading="lazy" decoding="async">
               </picture>
-              <figcaption>Rev 3: the plate in the case, with the gasket socks lying along its edge.</figcaption>
+              <figcaption>Rev 3: the plate in the case, with the gasket socks lying along its&nbsp;edge.</figcaption>
             </figure>
           </div>
-          <div>
+          <div class="col-media-card">
             <h3 class="subhead-mono">Catch 04: A Case You Couldn't Machine</h3>
             <p>
               After many rounds of edits, the AI's top shell was full of leftovers: stray holes, thin slivers, patched faces and
               cylinder stubs that read as holes from outside. None of it failed a check, and all of it would cost money on a
-              CNC quote. I had shell A rebuilt as one clean outer skin with a single underside pocket and consistent corner radii.
+              CNC quote. I had shell A rebuilt as one clean outer skin with a single underside pocket and consistent corner&nbsp;radii.
             </p>
-            <figure class="tech-figure tech-figure--spaced">
+            <figure class="tech-figure">
               <picture>
                 <source srcset="assets/Dachshund70/rev3-top-a-shell-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/rev3-top-a-shell.webp" type="image/webp">
                 <img width="1800" height="1012" src="assets/Dachshund70/rev3-top-a-shell.jpg" alt="Rev 3 top shell A without the plate or keycaps, showing clean pockets" class="feature-image" loading="lazy" decoding="async">
               </picture>
-              <figcaption>Top shell A after the rebuild: clean pockets for the gaskets, screen and roller.</figcaption>
+              <figcaption>Top shell A after the rebuild: clean pockets for the gaskets, screen and&nbsp;roller.</figcaption>
             </figure>
           </div>
         </div>
@@ -549,23 +551,23 @@
           <ul class="tech-list">
             <li>
               <strong class="tech-title">Screw Heads Standing Proud</strong>
-              <span class="tech-desc">I printed a test case, and the bottom screw heads stood out of the surface. The AI had cut the countersinks at about &Oslash;5.8 mm, too small for a DIN 7991 M3 head. They're now &Oslash;6.6 mm at 90&deg;, with the heads 0.3 mm below the face to leave room for anodising.</span>
+              <span class="tech-desc">I printed a test case, and the bottom screw heads stood out of the surface. The AI had cut the countersinks at about &Oslash;5.8&nbsp;mm, too small for a DIN 7991 M3 head. They're now &Oslash;6.6&nbsp;mm at 90&deg;, with the heads 0.3&nbsp;mm below the face to leave room for&nbsp;anodizing.</span>
             </li>
             <li>
               <strong class="tech-title">Bare Patches in the Ground Pour</strong>
-              <span class="tech-desc">I spotted gaps in the back copper pour around several switches. They were pockets fully boxed in by tracks, which KiCad strips as unconnected islands. Each one big enough now has a ground via.</span>
+              <span class="tech-desc">I spotted gaps in the back copper pour around several switches. They were pockets fully boxed in by tracks, which KiCad strips as unconnected islands. Each one big enough now has a ground&nbsp;via.</span>
             </li>
             <li>
               <strong class="tech-title">A Header in the Way of the Battery</strong>
-              <span class="tech-desc">The SWD debug header sat in front of the battery connector, so the plug couldn't go in. It moved to the back of the board.</span>
+              <span class="tech-desc">The SWD debug header sat in front of the battery connector, so the plug couldn't go in. It moved to the back of the&nbsp;board.</span>
             </li>
             <li>
               <strong class="tech-title">Connectors on the Wrong Side</strong>
-              <span class="tech-desc">Two connectors were on the front of the mainboard, which ruled out single-sided assembly at JLCPCB. Every part is now on the back, and the scattered ground vias went from 199 to 91.</span>
+              <span class="tech-desc">Two connectors were on the front of the mainboard, which ruled out single-sided assembly at JLCPCB. Every part is now on the back, and the scattered ground vias went from 199 to&nbsp;91.</span>
             </li>
             <li>
               <strong class="tech-title">An Open, Unfinished First Case</strong>
-              <span class="tech-desc">The AI's first case left the screen uncovered, showed the plate beside the arrow keys, and had a 510 g brass weight exposed through the bottom with its screws facing the wrong way.</span>
+              <span class="tech-desc">The AI's first case left the screen uncovered, showed the plate beside the arrow keys, and had a 510&nbsp;g brass weight exposed through the bottom with its screws facing the wrong&nbsp;way.</span>
             </li>
           </ul>
         </div>
@@ -577,29 +579,29 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">06</span> <span class="eyebrow-slash">//</span> 09</span>
-          <h2>Status &amp; schedule</h2>
+          <h2>Status &amp;&nbsp;schedule</h2>
         </div>
         <p class="section-lead">
           The electronics and firmware are done on paper and on a PC, and the case is being prepared for test prints with a 2.7&Prime; touch e-paper screen. I'm
-          also designing a wired version alongside it, with an RP2350 and a USB hub on the back. The next steps, in order:
+          also designing a wired version alongside it, with an RP2350 and a USB hub on the back. The next steps, in&nbsp;order:
         </p>
         <div class="highlight-card">
           <div class="stack-list">
             <div class="lifecycle-step step-deploy">
               <span class="step-num">01</span>
-              <div class="step-text"><strong class="step-label">Order PCBs:</strong> the mainboard, USB-C daughterboard, encoder module, screen board, dongle and FR4 plate, with assembly at JLCPCB. The roller encoders have a 16-week lead time, so they get ordered first.</div>
+              <div class="step-text"><strong class="step-label">Order PCBs:</strong> the mainboard, USB-C daughterboard, encoder module, screen board, dongle and FR4 plate, with assembly at JLCPCB. The roller encoders have a 16-week lead time, so they get ordered&nbsp;first.</div>
             </div>
             <div class="lifecycle-step step-sample">
               <span class="step-num">02</span>
-              <div class="step-text"><strong class="step-label">Bring-up &amp; testing:</strong> flash the bootloader and firmware, then work through the bring-up plan: rail voltages, current draw in every power state, scan rate, latency and radio range. Fix what the real boards show.</div>
+              <div class="step-text"><strong class="step-label">Bring-up &amp; testing:</strong> flash the bootloader and firmware, then work through the bring-up plan: rail voltages, current draw in every power state, scan rate, latency and radio range. Fix what the real boards&nbsp;show.</div>
             </div>
             <div class="lifecycle-step step-contain">
               <span class="step-num">03</span>
-              <div class="step-text"><strong class="step-label">Order the case:</strong> test-fit a printed PETG case around the real boards, then order the CNC aluminium shells and the laser-cut accent ring.</div>
+              <div class="step-text"><strong class="step-label">Order the case:</strong> test-fit a printed PETG case around the real boards, then order the CNC aluminum shells and the laser-cut accent&nbsp;ring.</div>
             </div>
             <div class="lifecycle-step step-retract">
               <span class="step-num">04</span>
-              <div class="step-text"><strong class="step-label">Final assembly:</strong> fit the switches, stabilisers, gaskets and battery, then test the finished keyboard over USB, Bluetooth and the dongle with Doghouse.</div>
+              <div class="step-text"><strong class="step-label">Final assembly:</strong> fit the switches, stabilizers, gaskets and battery, then test the finished keyboard over USB, Bluetooth and the dongle with&nbsp;Doghouse.</div>
             </div>
           </div>
         </div>
@@ -611,68 +613,68 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">07</span> <span class="eyebrow-slash">//</span> 09</span>
-          <h2>The software side</h2>
+          <h2>The software&nbsp;side</h2>
         </div>
         <div class="two-col-grid">
-          <div>
+          <div class="col-media-card">
             <h3 class="subhead-mono">Firmware, Protocol &amp; Driver</h3>
             <p>
               The firmware is written from scratch on Zephyr / nRF Connect SDK. The keymap logic is plain C with no hardware
               dependencies, so it runs as unit tests on a PC. One YAML file defines the configuration protocol, and the C and
-              TypeScript code for both ends is generated from it.
+              TypeScript code for both ends is generated from&nbsp;it.
             </p>
             <ul class="feature-list">
-              <li><strong>USB:</strong> NKRO with boot-protocol fallback, media keys, suspend and remote wakeup.</li>
-              <li><strong>Advanced keys:</strong> tap-hold, combos, tap dance, macros, Caps Word, Auto Shift, Leader, mouse keys.</li>
-              <li><strong>Wireless:</strong> BLE HID with multiple hosts, and a 1 kHz 2.4 GHz link through the dongle.</li>
-              <li><strong>Safety:</strong> every index and length from the host is checked, and the parser is fuzzed. A configuration channel that can write macros could otherwise make the keyboard type commands.</li>
-              <li><strong>Process:</strong> one PR per phase, CI on every change, and versioned, CRC-checked settings in flash.</li>
+              <li><strong>USB:</strong> NKRO with boot-protocol fallback, media keys, suspend and remote&nbsp;wakeup.</li>
+              <li><strong>Advanced keys:</strong> tap-hold, combos, tap dance, macros, Caps Word, Auto Shift, Leader, mouse&nbsp;keys.</li>
+              <li><strong>Wireless:</strong> BLE HID with multiple hosts, and a 1&nbsp;kHz 2.4&nbsp;GHz link through the&nbsp;dongle.</li>
+              <li><strong>Safety:</strong> every index and length from the host is checked, and the parser is fuzzed. A configuration channel that can write macros could otherwise make the keyboard type&nbsp;commands.</li>
+              <li><strong>Process:</strong> one PR per phase, CI on every change, and versioned, CRC-checked settings in&nbsp;flash.</li>
             </ul>
           </div>
-          <div>
+          <div class="col-media-card">
             <h3 class="subhead-mono">Doghouse Configurator</h3>
             <p>
               Doghouse edits keymaps, advanced keys, macros and settings, and installs firmware updates. It runs in Chrome or
               Edge over WebHID, or as a desktop app for Windows, macOS and Linux that updates itself. The boards are named
-              after dogs, which is where the name comes from.
+              after dogs, which is where the name comes&nbsp;from.
             </p>
-            <figure class="tech-figure contain-figure tech-figure--spaced">
+            <figure class="tech-figure contain-figure">
               <picture>
                 <source srcset="assets/Dachshund70/doghouse-configurator-mobile.webp" media="(max-width: 768px)" type="image/webp">
                 <source srcset="assets/Dachshund70/doghouse-configurator.webp" type="image/webp">
                 <img width="1800" height="1125" src="assets/Dachshund70/doghouse-configurator.jpg" alt="Doghouse configurator showing the keymap editor" class="feature-image" loading="lazy" decoding="async">
               </picture>
-              <figcaption>Doghouse in demo mode, editing the base layer of a simulated board.</figcaption>
+              <figcaption>Doghouse in demo mode, editing the base layer of a simulated&nbsp;board.</figcaption>
             </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 08: What I've learnt -->
+    <!-- 08: What I learned -->
     <section class="section section-alt">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">08</span> <span class="eyebrow-slash">//</span> 09</span>
-          <h2>What I've learnt about AI in hardware</h2>
+          <h2>What I&nbsp;learned</h2>
         </div>
         <div class="highlight-card" style="margin-bottom: 2rem;">
           <ul class="tech-list">
             <li>
               <strong class="tech-title">Where It Helps</strong>
-              <span class="tech-desc">Routing passes, boilerplate, tests, documentation and CAD iterations come quickly and in large amounts.</span>
+              <span class="tech-desc">Routing passes, boilerplate, tests, documentation and CAD iterations come quickly and in large&nbsp;amounts.</span>
             </li>
             <li>
               <strong class="tech-title">Where I'm Needed</strong>
-              <span class="tech-desc">Decisions with several workable answers, and anything about how a part moves, fits, feels or gets made. Every catch in section 04 passed the AI's own checks first.</span>
+              <span class="tech-desc">Decisions with several workable answers, and anything about how a part moves, fits, feels or gets made. Every catch in section&nbsp;05 passed the AI's own checks&nbsp;first.</span>
             </li>
             <li>
               <strong class="tech-title">CAD Drifts</strong>
-              <span class="tech-desc">After many small edits, the AI's models collect leftover geometry it doesn't see. I now ask for clean rebuilds at each milestone and check the model myself in Fusion 360.</span>
+              <span class="tech-desc">After many small edits, the AI's models collect leftover geometry it doesn't see. I now ask for clean rebuilds at each milestone and check the model myself in Fusion&nbsp;360.</span>
             </li>
             <li>
               <strong class="tech-title">How I Keep It Honest</strong>
-              <span class="tech-desc">Checks I can trust: DRC and ERC, tests that compare the pin map against the PCB, CI on every change, printed test parts, and a bring-up plan with measured numbers.</span>
+              <span class="tech-desc">Checks I can trust: DRC and ERC, tests that compare the pin map against the PCB, CI on every change, printed test parts, and a bring-up plan with measured&nbsp;numbers.</span>
             </li>
           </ul>
         </div>
@@ -681,32 +683,32 @@
           SPI and I2C displays, addressable LEDs, flash storage and power management. I needed to understand each well enough
           to judge whether the AI's work was right. I'm taking <strong>Computer Architecture II (CEG3136)</strong> at uOttawa
           while building this and using it directly: flash memory maps, timers and interrupts for matrix scanning, and SPI and
-          I2C display drivers.
+          I2C display&nbsp;drivers.
         </p>
         <div class="skills-grid" style="margin-top: 1.5rem;">
           <div class="skill-group">
             <h3>USB</h3>
-            <p>Descriptors, interfaces and report IDs; boot protocol vs NKRO for BIOS and KVM support; the 1 kHz polling ceiling of full-speed USB; USB-C sink design with CC pull-downs, ESD clamping and a PTC fuse.</p>
+            <p>Descriptors, interfaces and report IDs; boot protocol vs NKRO for BIOS and KVM support; the 1&nbsp;kHz polling ceiling of full-speed USB; USB-C sink design with CC pull-downs, ESD clamping and a PTC&nbsp;fuse.</p>
           </div>
           <div class="skill-group">
             <h3>Radio &amp; Wireless</h3>
-            <p>Antenna keep-outs on a module design, Bluetooth LE HID with bonding and multiple hosts, and Nordic's ESB protocol for a dongle link with a latency budget of about 1 ms.</p>
+            <p>Antenna keep-outs on a module design, Bluetooth LE HID with bonding and multiple hosts, and Nordic's ESB protocol for a dongle link with a latency budget of about 1&nbsp;ms.</p>
           </div>
           <div class="skill-group">
             <h3>Power</h3>
-            <p>Load sharing between the charger and the system, keeping charge current inside a 500 mA USB budget, logic-level margins for SK6812 LEDs, and LiPo charging and safety.</p>
+            <p>Load sharing between the charger and the system, keeping charge current inside a 500&nbsp;mA USB budget, logic-level margins for SK6812 LEDs, and LiPo charging and&nbsp;safety.</p>
           </div>
           <div class="skill-group">
             <h3>PCB Design</h3>
-            <p>KiCad 10 end to end with custom design rules, matched USB differential pairs, ground pours, single-sided assembly, and where an autorouter falls short.</p>
+            <p>KiCad 10 end to end with custom design rules, matched USB differential pairs, ground pours, single-sided assembly, and where an autorouter falls&nbsp;short.</p>
           </div>
           <div class="skill-group">
             <h3>Mechanical</h3>
-            <p>Gasket mounts, heat-set inserts, countersink sizing, tolerances for printed and machined parts, and designing a shell for 3-axis CNC.</p>
+            <p>Gasket mounts, heat-set inserts, countersink sizing, tolerances for printed and machined parts, and designing a shell for 3-axis&nbsp;CNC.</p>
           </div>
           <div class="skill-group">
             <h3>Firmware &amp; Protocols</h3>
-            <p>Zephyr and devicetree, debounce algorithms, wear-levelled settings storage, protocol versioning and code generation, and fuzzing a parser.</p>
+            <p>Zephyr and devicetree, debounce algorithms, wear-leveled settings storage, protocol versioning and code generation, and fuzzing a&nbsp;parser.</p>
           </div>
         </div>
       </div>
@@ -717,9 +719,9 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">09</span> <span class="eyebrow-slash">//</span> 09</span>
-          <h2>Renders &amp; project files</h2>
+          <h2>Renders &amp; project&nbsp;files</h2>
         </div>
-        <p class="section-lead">Renders from the Fusion 360 model, newest first, then the earlier designs. Nothing has been machined yet.</p>
+        <p class="section-lead">Renders from the Fusion 360 model, newest first, then the earlier designs. Nothing has been machined&nbsp;yet.</p>
         <div class="gallery-grid" style="margin-top: 2rem;">
           <figure class="tech-figure">
             <picture>
@@ -727,7 +729,7 @@
               <source srcset="assets/Dachshund70/rev3-plate-in-case.webp" type="image/webp">
               <img width="1800" height="1012" src="assets/Dachshund70/rev3-plate-in-case.jpg" alt="Rev 3 bottom shell with the plate, gasket retainers, roller and screen in place" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Inside rev 3: the plate on its gaskets, the roller module and the screen tray.</figcaption>
+            <figcaption>Inside rev 3: the plate on its gaskets, the roller module and the screen&nbsp;tray.</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
@@ -735,7 +737,7 @@
               <source srcset="assets/Dachshund70/rev3-bottom-shell.webp" type="image/webp">
               <img width="1800" height="1000" src="assets/Dachshund70/rev3-bottom-shell.jpg" alt="Rev 3 bottom shell with the retainer bars and battery bay" loading="lazy" decoding="async">
             </picture>
-            <figcaption>The rebuilt bottom shell: one plain cavity, retainer bars and the battery bay.</figcaption>
+            <figcaption>The rebuilt bottom shell: one plain cavity, retainer bars and the battery&nbsp;bay.</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
@@ -743,7 +745,7 @@
               <source srcset="assets/Dachshund70/rev2-right-end.webp" type="image/webp">
               <img width="1600" height="900" src="assets/Dachshund70/rev2-right-end.jpg" alt="Right end of case rev 2 with the roller, the accent ring line and the keycap profiles" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Rev 2 from the right end: the roller beside the keycap rows and the accent ring at the seam.</figcaption>
+            <figcaption>Rev 2 from the right end: the roller beside the keycap rows and the accent ring at the&nbsp;seam.</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
@@ -751,7 +753,7 @@
               <source srcset="assets/Dachshund70/rev2-weight.webp" type="image/webp">
               <img width="1600" height="900" src="assets/Dachshund70/rev2-weight.jpg" alt="Brass weight on the underside of case rev 2, engraved with a dachshund and the word Dachshund70" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Rev 2 underside: the brass weight with its engraving in Fredoka. Rev 3 dropped the weight.</figcaption>
+            <figcaption>Rev 2 underside: the brass weight with its engraving in Fredoka. Rev 3 dropped the&nbsp;weight.</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
@@ -759,7 +761,7 @@
               <source srcset="assets/Dachshund70/rev1-back-right.webp" type="image/webp">
               <img width="1624" height="1015" src="assets/Dachshund70/rev1-back-right.jpg" alt="Back of the rev 1 case generated by the CadQuery script, with the USB-C port and roller" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Rev 1 from the back, as the AI first generated it.</figcaption>
+            <figcaption>Rev 1 from the back, as the AI first generated&nbsp;it.</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
@@ -767,33 +769,33 @@
               <source srcset="assets/Dachshund70/rev1-thumb-scoop.webp" type="image/webp">
               <img width="1800" height="1100" src="assets/Dachshund70/rev1-thumb-scoop.jpg" alt="Close-up of the rev 1 case front edge showing the thumb scoop and the bezel tongue beside the arrow keys" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Rev 1 close-up: the thumb scoop along the front and the bezel tongue that covers the plate beside the arrow keys.</figcaption>
+            <figcaption>Rev 1 close-up: the thumb scoop along the front and the bezel tongue that covers the plate beside the arrow&nbsp;keys.</figcaption>
           </figure>
         </div>
 
         <div class="highlight-card" style="margin-top: 2rem;">
           <h3 class="subhead-mono subhead-mono--accent">Dig Into the Files</h3>
-          <p>Everything is public and open source. Critique is welcome.</p>
+          <p>Everything is public and open source. Critique is&nbsp;welcome.</p>
           <ul class="tech-list">
             <li>
               <strong class="tech-title"><a href="https://github.com/TiamDesigns/Dachshund70/tree/main/hardware" target="_blank" rel="noopener noreferrer">PCBs &amp; STEP models</a></strong>
-              <span class="tech-desc">KiCad 10 projects for every board, fab exports and STEP files.</span>
+              <span class="tech-desc">KiCad 10 projects for every board, fab exports and STEP&nbsp;files.</span>
             </li>
             <li>
               <strong class="tech-title"><a href="https://github.com/TiamDesigns/Dachshund70/tree/main/hardware/case" target="_blank" rel="noopener noreferrer">Case CAD</a></strong>
-              <span class="tech-desc">The Fusion 360 archive, STEP and DXF exports, and the BOM.</span>
+              <span class="tech-desc">The Fusion 360 archive, STEP and DXF exports, and the&nbsp;BOM.</span>
             </li>
             <li>
               <strong class="tech-title"><a href="https://github.com/TiamDesigns/Dachshund70/blob/main/docs/design-decisions.md" target="_blank" rel="noopener noreferrer">Decision log</a></strong>
-              <span class="tech-desc">Every call I made myself, with the options I passed on.</span>
+              <span class="tech-desc">Every call I made myself, with the options I passed&nbsp;on.</span>
             </li>
             <li>
               <strong class="tech-title"><a href="https://github.com/TiamDesigns/Dachshund70/blob/main/PROGRESS.md" target="_blank" rel="noopener noreferrer">Progress log</a></strong>
-              <span class="tech-desc">What changed in each revision, what's tested and the known issues.</span>
+              <span class="tech-desc">What changed in each revision, what's tested and the known&nbsp;issues.</span>
             </li>
             <li>
               <strong class="tech-title"><a href="https://github.com/TiamDesigns/Dachshund70/blob/main/docs/bringup-test-plan.md" target="_blank" rel="noopener noreferrer">Bring-up test plan</a></strong>
-              <span class="tech-desc">The measurements I'll take when the boards arrive.</span>
+              <span class="tech-desc">The measurements I'll take when the boards&nbsp;arrive.</span>
             </li>
           </ul>
         </div>

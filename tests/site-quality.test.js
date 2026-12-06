@@ -99,4 +99,16 @@ describe('Site quality guards', () => {
     expect(stylesCss).not.toMatch(/--scrollbar:\s*var\(--scrollbar\)/);
     expect(stylesCss).not.toMatch(/--overlay:\s*var\(--overlay\)/);
   });
+
+  it('omits role timeline phrasing like summer 2027 from index.html and llms.txt', () => {
+    const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const llmsTxt = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
+    expect(indexHtml).not.toMatch(/summer\s+2027/i);
+    expect(llmsTxt).not.toMatch(/summer\s+2027/i);
+  });
+
+  it('spaces stacked media figures via flex gap and specific tech-figure--spaced rules', () => {
+    expect(stylesCss).toMatch(/\.overview-media[\s\S]*?display:\s*flex;[\s\S]*?gap:\s*1\.75rem;/);
+    expect(stylesCss).toMatch(/\.overview-media\s+figure\.tech-figure--spaced/);
+  });
 });

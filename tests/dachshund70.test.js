@@ -63,4 +63,14 @@ describe('Dachshund70 Project Page', () => {
       expect(fs.existsSync(path.join(__dirname, '..', ref))).toBe(true);
     });
   });
+
+  it('places the section 01 heading full-width above section-grid and points catches references to section 05', () => {
+    document.documentElement.innerHTML = pageHtml;
+    const head = document.querySelector('#details > .container > .section-head');
+    const grid = document.querySelector('#details > .container > .section-grid');
+    expect(head).not.toBeNull();
+    expect(grid).not.toBeNull();
+    expect(pageHtml).not.toMatch(/section(?:\s|&nbsp;)04/i);
+    expect(pageHtml).toMatch(/section(?:\s|&nbsp;)05/i);
+  });
 });

@@ -61,7 +61,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.6.2">
+  <link rel="stylesheet" href="assets/styles.css?v=3.6.3">
 
   <style>
     .tech-metric,
@@ -174,7 +174,7 @@
     .sub-grid-start {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
+      gap: 2.5rem;
       align-items: start;
       margin-bottom: 2.5rem;
     }
@@ -182,7 +182,7 @@
     .sub-grid-center {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
+      gap: 2.5rem;
       align-items: center;
     }
   </style>
@@ -222,11 +222,11 @@
       <div class="container hero-grid">
         <div class="hero-content hero-text">
           <p class="hero-kicker">EMBEDDED HARDWARE · UX &amp; CAD · CNL</p>
-          <h1>Sample Subway – Nuclear Tube Sampler</h1>
-          <p class="hero-subtitle">A remote ESP32 tool built for Canadian Nuclear Laboratories (CNL) to extract and weigh 30–80 mg metal samples inside 4-inch, 15-foot CANDU pressure tubes.</p>
+          <h1>Sample Subway &ndash; Nuclear Tube&nbsp;Sampler</h1>
+          <p class="hero-subtitle">A remote ESP32 tool built for Canadian Nuclear Laboratories (CNL) to extract and weigh 30&ndash;80&nbsp;mg metal samples inside 4-inch, 15-foot CANDU pressure&nbsp;tubes.</p>
           <div class="hero-team-credits">
             <span class="team-label">// TEAM &amp; ACADEMIC CONTEXT</span>
-            <p>Built with <strong>Isaac Pinarski (Civil Eng Student)</strong>, <strong>Radhe Pandey (Civil Eng Student)</strong>, and <strong>Eden Irwin (Chem Eng)</strong> in Professor David Knox's class. I was group lead, wrote all of the firmware, and did almost all of the CAD.</p>
+            <p>Built with <strong>Isaac Pinarski (Civil Eng Student)</strong>, <strong>Radhe Pandey (Civil Eng Student)</strong>, and <strong>Eden Irwin (Chem Eng)</strong> in Professor David Knox's class. I was group lead, wrote all of the firmware, and did almost all of the&nbsp;CAD.</p>
             <p><strong>Design &rarr; Engineering:</strong> a pneumatic crawler scored highest unweighted, but needed custom airtight bladders and valves. Factoring manufacturability selected the electromechanical build delivered for CAD&nbsp;$96.19.</p>
           </div>
           <div class="hero-actions">
@@ -283,19 +283,19 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">01</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">System overview</h2>
+          <h2 class="section-title">System&nbsp;overview</h2>
         </div>
 
         <div class="sub-grid-start">
           <div class="overview-text">
             <h3 class="subhead-mono subhead-mono--accent">// PROJECT SCOPE &amp; CLIENT GOAL</h3>
             <p>
-              CNL needs <span class="tech-metric">[ 30–80 mg ]</span> shavings from inside 4-inch ID, 15-foot CANDU pressure tubes for hydrogen-embrittlement testing. Their lead engineer asked for a self-contained electromechanical concept rather than an off-the-shelf tool.
+              CNL needed <span class="tech-metric">[ 30&ndash;80&nbsp;mg ]</span> shavings from inside 4-inch ID, 15-foot CANDU pressure tubes for hydrogen-embrittlement testing. Their lead engineer asked us for a self-contained electromechanical concept rather than an off-the-shelf&nbsp;tool.
             </p>
 
             <h3 class="subhead-mono subhead-mono--accent" style="margin-top: 1.5rem;">// HARD CONSTRAINTS</h3>
             <p>
-              <strong>$100 CAD budget</strong>, solo technician setup with zero radiation contact, horizontal/vertical operation, 100% tether retrieval, onboard battery power, and under-10-minute cycle time.
+              We had a <strong>$100 CAD budget</strong>, a 10-minute cycle limit, and strict rules: one technician had to run it with zero radiation contact, in horizontal or vertical tubes, on battery power, with a mechanical tether that guaranteed&nbsp;retrieval.
             </p>
           </div>
 
@@ -305,7 +305,7 @@
                 <source srcset="assets/SampleSubway/Hero%20Shot%20Render.webp" type="image/webp">
                 <img src="assets/SampleSubway/Hero%20Shot%20Render.jpg" alt="Sample Subway CAD Render" width="900" height="600" loading="lazy" decoding="async">
               </picture>
-              <figcaption>Complete Sample Subway electromechanical assembly.</figcaption>
+              <figcaption>Complete Sample Subway electromechanical&nbsp;assembly.</figcaption>
             </figure>
           </div>
         </div>
@@ -407,7 +407,7 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">02</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Schedule &amp; test plan</h2>
+          <h2 class="section-title">Schedule &amp; test&nbsp;plan</h2>
         </div>
 
         <h3 class="subhead-mono">// 01. 13-WEEK MILESTONE SCHEDULE</h3>
@@ -524,9 +524,9 @@
             <span class="eng-card-badge">HARDWARE TOOLCHAIN</span>
             <h3>Fabrication &amp; Test</h3>
             <ul class="feature-list">
-              <li><strong>Bambu Lab A1:</strong> PETG/PLA chassis, wheel mounts, and sliding lid.</li>
-              <li><strong>Soldering &amp; Spot Welder:</strong> High-current motor harness and 3S1P Molicel 21700 battery pack.</li>
-              <li><strong>Digital Multimeter:</strong> Excitation voltage checks, rail droop, and stall current profiling.</li>
+              <li><strong>Bambu Lab A1:</strong> PETG/PLA chassis, wheel mounts, and sliding&nbsp;lid.</li>
+              <li><strong>Soldering &amp; Spot Welder:</strong> High-current motor harness and 3S1P Molicel 21700 battery&nbsp;pack.</li>
+              <li><strong>Digital Multimeter:</strong> Excitation voltage checks, rail droop, and stall current&nbsp;profiling.</li>
             </ul>
           </div>
 
@@ -534,9 +534,9 @@
             <span class="eng-card-badge">SOFTWARE TOOLCHAIN</span>
             <h3>CAD, Firmware &amp; UI</h3>
             <ul class="feature-list">
-              <li><strong>Onshape &amp; KiCad:</strong> Parametric chassis assembly and dual-rail power schematic.</li>
-              <li><strong>Arduino IDE:</strong> ESP32 sensor filtering, PWM drive control, and BT telemetry.</li>
-              <li><strong>Figma &amp; KeyShot:</strong> Tablet operator UI prototype and CAD renders.</li>
+              <li><strong>Onshape &amp; KiCad:</strong> Parametric chassis assembly and dual-rail power&nbsp;schematic.</li>
+              <li><strong>Arduino IDE:</strong> ESP32 sensor filtering, PWM drive control, and BT&nbsp;telemetry.</li>
+              <li><strong>Figma &amp; KeyShot:</strong> Tablet operator UI prototype and CAD&nbsp;renders.</li>
             </ul>
           </div>
         </div>
@@ -548,21 +548,21 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Requirements &amp; trade-offs</h2>
+          <h2 class="section-title">Requirements &amp;&nbsp;trade-offs</h2>
         </div>
 
         <div class="cards-grid-2" style="margin-bottom: 1.5rem;">
           <div class="engineering-card">
             <span class="eng-card-badge">USER REQUIREMENTS</span>
             <h3>Needs Prioritization</h3>
-            <p>Weighted client criteria translated from CNL interviews:</p>
+            <p>What CNL cared about most, ranked from our client&nbsp;interviews:</p>
             <ol style="padding-left: 1.25rem; margin: 0; line-height: 1.65; font-size: 0.9rem; color: var(--muted);">
-              <li><strong style="color: var(--ink);">Containment:</strong> Self-sealing vessel; zero direct radiation touch.</li>
-              <li><strong style="color: var(--ink);">Solo Operation:</strong> Single technician deployment and recovery.</li>
-              <li><strong style="color: var(--ink);">Budget:</strong> Total BOM capped at <span class="tech-metric">[ $100 CAD ]</span>.</li>
-              <li><strong style="color: var(--ink);">Failsafe:</strong> Mechanical tether guaranteeing 100% retrieval.</li>
-              <li><strong style="color: var(--ink);">Payload &amp; Telemetry:</strong> <span class="tech-metric">[ 30–80 mg ]</span> verified wirelessly over Bluetooth.</li>
-              <li><strong style="color: var(--ink);">Envelope &amp; Cycle:</strong> &lt;4 in diameter, &lt;4 ft long, &lt;10 min cycle.</li>
+              <li><strong style="color: var(--ink);">Containment:</strong> a self-sealing sample cup so nobody touches irradiated&nbsp;metal.</li>
+              <li><strong style="color: var(--ink);">Solo Operation:</strong> one technician can set up and retrieve it&nbsp;alone.</li>
+              <li><strong style="color: var(--ink);">Budget:</strong> total prototype BOM under <span class="tech-metric">[ $100&nbsp;CAD ]</span>.</li>
+              <li><strong style="color: var(--ink);">Failsafe:</strong> a physical tether so the tool always comes back&nbsp;out.</li>
+              <li><strong style="color: var(--ink);">Payload &amp; Telemetry:</strong> <span class="tech-metric">[ 30&ndash;80&nbsp;mg ]</span> confirmed wirelessly over&nbsp;Bluetooth.</li>
+              <li><strong style="color: var(--ink);">Envelope &amp; Cycle:</strong> under 4&nbsp;in wide, under 4&nbsp;ft long, and under 10&nbsp;min per&nbsp;run.</li>
             </ol>
           </div>
 
@@ -571,15 +571,15 @@
             <h3>Functional &amp; Physical Limits</h3>
             <h4 class="subhead-mono subhead-mono--accent">Targets</h4>
             <ul class="feature-list" style="margin-top: 0; margin-bottom: 1rem;">
-              <li><strong>Single Operator:</strong> Solo setup, remote run, and sealed sample retrieval</li>
-              <li><strong>Sample Mass:</strong> 30–80 mg confirmed onboard before retracting</li>
-              <li><strong>Reach &amp; Time:</strong> 15 ft horizontal/vertical pipe run in &lt;10 min</li>
+              <li><strong>Single Operator:</strong> set up, run remotely, and pull back a sealed&nbsp;sample</li>
+              <li><strong>Sample Mass:</strong> confirm 30&ndash;80&nbsp;mg onboard before&nbsp;retracting</li>
+              <li><strong>Reach &amp; Time:</strong> reach 15&nbsp;ft in horizontal or vertical tubes in under 10&nbsp;min</li>
             </ul>
             <h4 class="subhead-mono subhead-mono--accent">Hard Boundaries</h4>
             <ul class="feature-list" style="margin-top: 0;">
-              <li><strong>Cost &amp; Mass:</strong> &le; $100 CAD prototype BOM; &lt; 5.0 kg portable mass</li>
-              <li><strong>Bore Fit:</strong> Outer chassis &lt; 4.0 in diameter for 4.05 in ID tubes</li>
-              <li><strong>Exposure:</strong> Zero manual contact with internal cutting hardware</li>
+              <li><strong>Cost &amp; Mass:</strong> &le;&nbsp;$100&nbsp;CAD BOM; under 5.0&nbsp;kg total&nbsp;weight</li>
+              <li><strong>Bore Fit:</strong> outer chassis under 4.0&nbsp;in for 4.05&nbsp;in ID&nbsp;tubes</li>
+              <li><strong>Exposure:</strong> no direct hand contact with cutting&nbsp;hardware</li>
             </ul>
           </div>
         </div>
@@ -588,7 +588,7 @@
           <span class="eng-card-badge">CONCEPT COMPARISON</span>
           <h3>Trade-off Analysis</h3>
           <p>
-            We scored four concepts—<em>Sample Subway</em>, <em>Pipe Worm</em>, <em>Pneumatic Tool</em>, and <em>Flywheel Flinger</em>—against CNL criteria and feasibility under a $100 budget.
+            We sketched four concepts&mdash;<em>Sample Subway</em>, <em>Pipe Worm</em>, <em>Pneumatic Tool</em>, and <em>Flywheel Flinger</em>&mdash;and scored them against CNL's criteria and what we could actually build for&nbsp;$100.
           </p>
 
           <h4 class="subhead-mono">// TABLE 01: CONCEPT SUBSYSTEM ARCHITECTURE</h4>
@@ -708,7 +708,7 @@
 
           <div class="callout-box">
             <strong style="color: var(--ink); font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 0.35rem;">// SELECTION RATIONALE</strong>
-            Although Concept 3 scored highest raw (19/21), custom inflatable bladders and valves could not be fabricated inside our $100 budget and 13-week schedule. Weighting for feasibility put <strong>Sample Subway</strong> on top at 16.0 (delivered at $96.19 actual BOM).
+            Although Concept&nbsp;3 scored highest unweighted (19/21), we couldn't build custom airtight bladders and valves inside our $100 budget and 13-week schedule. Weighting for feasibility put <strong>Sample Subway</strong> on top at 16.0, and we built it for&nbsp;$96.19.
           </div>
         </div>
       </div>
@@ -719,32 +719,32 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Mechanical subsystems</h2>
+          <h2 class="section-title">Mechanical&nbsp;subsystems</h2>
         </div>
 
         <div class="stack-list">
           <div class="engineering-card">
             <span class="eng-card-badge">SUBSYSTEM 01 // SAMPLING TOOLING</span>
             <h3>Lathe Bit &amp; Scraping Arc</h3>
-            <p>A 12V 7 RPM JGB37-520 gearmotor drives an MGEHR1212 lathe bit through a BTS7960 H-bridge. Onshape cross-sections of the 4.05-inch bore set the cutting arc to yield ~<span class="tech-metric">[ 65 mg ]</span> shavings without over-penetrating or stalling.</p>
+            <p>A 12V 7&nbsp;RPM JGB37-520 gearmotor swings an MGEHR1212 lathe bit through a BTS7960 H-bridge. I used cross-sections in Onshape to size the cutting arc for roughly <span class="tech-metric">[ 65&nbsp;mg ]</span> of shavings without stalling the&nbsp;motor.</p>
           </div>
 
           <div class="engineering-card">
             <span class="eng-card-badge">SUBSYSTEM 02 // CONTAINMENT</span>
             <h3>Self-Sealing Sample Vessel</h3>
-            <p>A 3D-printed sliding container snaps open against a retention lip under the bit during scraping. Removing the vessel releases dual compression springs that shut the lid automatically, isolating the sample from operator hands.</p>
+            <p>A 3D-printed sliding cup catches against a lip under the cutter during scraping. Once you pull the cup out, dual compression springs snap the lid shut so the technician never touches the&nbsp;shavings.</p>
           </div>
 
           <div class="engineering-card">
             <span class="eng-card-badge">SUBSYSTEM 03 // LOCOMOTION</span>
             <h3>Bi-Directional Drive &amp; Traction</h3>
-            <p>Dual 12V N20 200 RPM gearmotors drive spring-loaded wheel pods. We iterated from steel 608 bearings (slipped) to TPU sleeves to compressible rubber bands to hold normal wall force against scraping counter-torque.</p>
+            <p>Dual 12V N20 200&nbsp;RPM gearmotors drive spring-loaded wheel pods. We tried steel 608 bearings first (slipped), then TPU sleeves (still slipped), and settled on compressible rubber bands to hold traction against cutting&nbsp;torque.</p>
           </div>
 
           <div class="engineering-card">
             <span class="eng-card-badge">SUBSYSTEM 04 // RECOVERY</span>
             <h3>550 Paracord Tether Failsafe</h3>
-            <p>A rear tow eyelet anchors a spooled 550 paracord line so a technician can pull the tool and sealed sample back manually in case of battery cutoff or motor stall.</p>
+            <p>A rear eyelet ties to a spooled 550 paracord line, so an operator can always pull the tool and sealed sample back out by hand if the battery cuts out or a motor&nbsp;stalls.</p>
           </div>
         </div>
 
@@ -755,28 +755,28 @@
               <source srcset="assets/SampleSubway/web_images/Concept%20Drawing.webp" type="image/webp">
               <img src="assets/SampleSubway/web_images/Concept%20Drawing.png" alt="Inflatable Pipe Crawler Concept" width="1400" height="876" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Pneumatic crawler concept (Concept 3).</figcaption>
+            <figcaption>Pneumatic crawler concept (Concept&nbsp;3).</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/web_images/Concept%20Drawing%202.webp" type="image/webp">
               <img src="assets/SampleSubway/web_images/Concept%20Drawing%202.png" alt="Flywheel Launcher Concept" width="1400" height="876" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Flywheel launcher concept (Concept 4).</figcaption>
+            <figcaption>Flywheel launcher concept (Concept&nbsp;4).</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/Sample%20Container%20Diagram.webp" type="image/webp">
               <img src="assets/SampleSubway/Sample%20Container%20Diagram.png" alt="Spring Loaded Container CAD" width="1389" height="856" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Spring-loaded containment vessel CAD.</figcaption>
+            <figcaption>Spring-loaded containment vessel&nbsp;CAD.</figcaption>
           </figure>
           <figure class="tech-figure">
             <picture>
               <source srcset="assets/SampleSubway/Side%20View%20Cartoon%20Render.webp" type="image/webp">
               <img src="assets/SampleSubway/Side%20View%20Cartoon%20Render.jpg" alt="Side View of Sample Subway CAD" width="1400" height="719" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Side elevation of the Sample Subway chassis.</figcaption>
+            <figcaption>Side elevation of the Sample Subway&nbsp;chassis.</figcaption>
           </figure>
         </div>
       </div>
@@ -787,7 +787,7 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">05</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Power &amp; circuitry</h2>
+          <h2 class="section-title">Power &amp;&nbsp;circuitry</h2>
         </div>
 
         <div class="cards-grid-2">
@@ -796,7 +796,7 @@
               <span class="arch-tag">VOLTAGE REGULATION</span>
               <h3>Dual-Voltage Power Tree</h3>
             </div>
-            <p>Unregulated 12V feeds the BTS7960 and N20 drivers directly; an LM2596 buck converter steps down to 5V VIN for the ESP32 and 3.3V logic.</p>
+            <p>Unregulated 12V goes straight to the BTS7960 and N20 motor drivers; an LM2596 buck converter drops it to 5V for the ESP32 and 3.3V&nbsp;logic.</p>
             <div class="callout-box callout-box--mono">
               <div style="color: var(--accent-orange); font-weight: bold;">[ 3S1P Li-Ion Pack: 11.1V / 4500mAh ]</div>
               <div>├── Unregulated 12V Bus ➔ BTS7960 &amp; N20 Motors</div>
@@ -809,7 +809,7 @@
               <span class="arch-tag">ANALOG INSTRUMENTATION</span>
               <h3>Load Cell &amp; 24-Bit ADC</h3>
             </div>
-            <p>A 100g Wheatstone bridge load cell feeds an HX711 24-bit ADC over twisted-pair leads to reject DC motor EMI inside the tight 4-inch chassis.</p>
+            <p>We ran twisted-pair leads from the 100g load cell to the HX711 24-bit ADC to keep DC motor noise out of the signal inside the 4-inch&nbsp;shell.</p>
             <div class="callout-box callout-box--mono">
               <div style="color: var(--accent-lime); font-weight: bold;">[ 100g Strain Gauge Wheatstone Bridge ]</div>
               <div>└── Twisted-Pair Differential Wiring (EMI Rejection)</div>
@@ -828,13 +828,13 @@
           <h2 class="section-title">Arduino firmware</h2>
         </div>
         <p class="section-lead">
-          I wrote the firmware in the Arduino framework on the ESP32, using its libraries for the HX711 load cell and Bluetooth serial, plus a short Python script that logged the readings on a laptop. Sending data over Bluetooth meant no cable running down the tube, which kept the build under budget.
+          I wrote the firmware in the Arduino framework on the ESP32, using its libraries for the HX711 load cell and Bluetooth serial, plus a short Python script that logged the readings on a laptop. Sending data over Bluetooth meant no cable running down the tube, which kept the build under&nbsp;budget.
         </p>
         <ul class="feature-list">
           <li><strong>Load cell filtering:</strong> a 100-sample moving average cut raw jitter from &plusmn;100&nbsp;mg to &plusmn;9.5&nbsp;mg, with automatic re-zeroing when the reading drifted less than 10&nbsp;mg over 30&nbsp;s.</li>
-          <li><strong>Scraper control:</strong> PWM through the BTS7960 H-bridge, at 50% duty for cutting and 75% in reverse to clear, sized to stay under the BMS current limit.</li>
-          <li><strong>Drive:</strong> timed forward and reverse runs of the two N20 motors along the 15&nbsp;ft tube.</li>
-          <li><strong>Telemetry:</strong> timestamped mass readings streamed over Bluetooth serial and saved to CSV by the Python logger.</li>
+          <li><strong>Scraper control:</strong> PWM through the BTS7960 H-bridge, at 50% duty for cutting and 75% in reverse to clear, sized to stay under the BMS current&nbsp;limit.</li>
+          <li><strong>Drive:</strong> timed forward and reverse runs of the two N20 motors along the 15&nbsp;ft&nbsp;tube.</li>
+          <li><strong>Telemetry:</strong> timestamped mass readings streamed over Bluetooth serial and saved to CSV by the Python&nbsp;logger.</li>
         </ul>
       </div>
     </section>
@@ -843,20 +843,20 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">07</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Operator UI/UX</h2>
+          <h2 class="section-title">Operator&nbsp;UI/UX</h2>
         </div>
 
         <div class="sub-grid-center">
           <div class="uiux-info">
             <h3 class="subhead-mono subhead-mono--accent">Tablet Operator Interface</h3>
-            <p>Figma prototype designed for single-technician operation outside vault radiation zones.</p>
+            <p>I prototyped the tablet app in Figma so one technician can run a sampling pass from outside the radiation&nbsp;zone.</p>
 
             <h4 class="subhead-mono">Core Workflow Features</h4>
             <div class="stack-list">
-              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Channel Grid Map:</strong> Reactor fuel channel selector and run log.</div></div>
-              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Orientation Toggle:</strong> Switches drive profiles between horizontal and vertical tubes.</div></div>
-              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Target Mass Cutoff:</strong> Configurable <span class="tech-metric">[ 65 mg ]</span> target within 30–80 mg bounds.</div></div>
-              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>4-Stage State Readout:</strong> Live progress from <code>Deployment</code> to <code>Retracted</code> + CSV export.</div></div>
+              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Channel Grid Map:</strong> pick a reactor fuel channel and check past&nbsp;runs.</div></div>
+              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Orientation Toggle:</strong> switch drive speed between horizontal and vertical&nbsp;tubes.</div></div>
+              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>Target Mass Cutoff:</strong> set a <span class="tech-metric">[ 65&nbsp;mg ]</span> target inside the 30&ndash;80&nbsp;mg&nbsp;window.</div></div>
+              <div class="check-item"><span class="check-icon">[✓]</span> <div><strong>4-Stage State Readout:</strong> live progress from <code>Deployment</code> to <code>Retracted</code> with CSV&nbsp;export.</div></div>
             </div>
           </div>
 
@@ -865,19 +865,19 @@
             <div class="stack-list">
               <div class="lifecycle-step step-deploy">
                 <span class="step-num">01</span>
-                <div class="step-text"><strong class="step-label">Deployment:</strong> Drive motors / winch position tool inside target pressure tube.</div>
+                <div class="step-text"><strong class="step-label">Deployment:</strong> drive motors move the tool to position inside the pressure&nbsp;tube.</div>
               </div>
               <div class="lifecycle-step step-sample">
                 <span class="step-num">02</span>
-                <div class="step-text"><strong class="step-label">Sampling:</strong> JGB37-520 runs scraping pass while HX711 monitors mass gain.</div>
+                <div class="step-text"><strong class="step-label">Sampling:</strong> the JGB37-520 runs the scraping pass while the HX711 tracks sample&nbsp;mass.</div>
               </div>
               <div class="lifecycle-step step-contain">
                 <span class="step-num">03</span>
-                <div class="step-text"><strong class="step-label">Contained:</strong> Retention lip releases; springs seal the <span class="tech-metric">[ 65 mg ]</span> sample vessel.</div>
+                <div class="step-text"><strong class="step-label">Contained:</strong> the retention lip releases and springs seal the <span class="tech-metric">[ 65&nbsp;mg ]</span>&nbsp;cup.</div>
               </div>
               <div class="lifecycle-step step-retract">
                 <span class="step-num">04</span>
-                <div class="step-text"><strong class="step-label">Retracted:</strong> Tether winch extracts tool cleanly to channel breach.</div>
+                <div class="step-text"><strong class="step-label">Retracted:</strong> the tether pulls the sealed tool back out to the channel&nbsp;face.</div>
               </div>
             </div>
           </div>
@@ -890,26 +890,26 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">08</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Post-mortem &amp; roadmap</h2>
+          <h2 class="section-title">Post-mortem &amp;&nbsp;roadmap</h2>
         </div>
 
         <div class="cards-grid-3">
           <div class="pm-card pm-orange">
             <div class="pm-number">01</div>
             <h3>BMS Stall Trips</h3>
-            <p>Peak scraping torque occasionally tripped the 3S BMS overcurrent cutoff, resetting power mid-pass.</p>
+            <p>When the cutter bit caught, peak torque could trip the 3S BMS and drop power&nbsp;mid-pass.</p>
           </div>
 
           <div class="pm-card pm-cyan">
             <div class="pm-number">02</div>
             <h3>2-Layer Custom PCB</h3>
-            <p>Next revision replaces breakout wiring with a dedicated 2-layer PCB separating high-current motor traces from load-cell analog signals.</p>
+            <p>For a next revision, I'd replace the breakout wiring with a 2-layer PCB to keep high-current motor traces away from the load-cell&nbsp;lines.</p>
           </div>
 
           <div class="pm-card pm-sage">
             <div class="pm-number">03</div>
             <h3>Mechanical Shear Fuse</h3>
-            <p>Adding a calibrated shear notch to the bit holder lets a jammed cutter release cleanly before stalling the motor or BMS.</p>
+            <p>I'd also add a shear notch to the bit holder so a jammed cutter gives way before stalling the motor or tripping the&nbsp;BMS.</p>
           </div>
         </div>
       </div>
@@ -920,10 +920,10 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">09</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Bill of materials</h2>
+          <h2 class="section-title">Bill of&nbsp;materials</h2>
         </div>
         <p class="section-lead">
-          Full prototype BOM totaling <strong>CAD $96.19</strong> against our $100 ceiling. Subsystem codes (<code>PD</code>, <code>CL</code>, <code>SC</code>) standardized team sourcing alongside M3/M4 fasteners and heat-set brass inserts.
+          The whole prototype came in at <strong>CAD&nbsp;$96.19</strong> against our $100 cap. We tagged parts by subsystem (<code>PD</code>, <code>CL</code>, <code>SC</code>) to split up ordering across the&nbsp;team.
         </p>
 
         <div class="table-frame">
@@ -986,9 +986,9 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">10</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Hardware gallery</h2>
+          <h2 class="section-title">Hardware&nbsp;gallery</h2>
         </div>
-        <p class="section-lead">CAD renders, strain-gauge flexure tests, and battery pack integration.</p>
+        <p class="section-lead">CAD renders, strain-gauge flexure tests, and battery pack&nbsp;integration.</p>
 
         <div class="gallery-grid">
           <figure class="tech-figure">
@@ -996,7 +996,7 @@
               <source srcset="assets/SampleSubway/Perspective%20Exploded%20View%20Render.webp" type="image/webp">
               <img src="assets/SampleSubway/Perspective%20Exploded%20View%20Render.jpg" alt="Exploded assembly view showing internal electromechanical layout" width="1400" height="921" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Exploded assembly showing internal drive and chassis layout.</figcaption>
+            <figcaption>Exploded assembly showing internal drive and chassis&nbsp;layout.</figcaption>
           </figure>
 
           <figure class="tech-figure">
@@ -1004,7 +1004,7 @@
               <source srcset="assets/SampleSubway/UpClose%20Perspective%20Render.webp" type="image/webp">
               <img src="assets/SampleSubway/UpClose%20Perspective%20Render.jpg" alt="Underside view showcasing drive motors" width="1400" height="933" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Underside view of drive wheel bays and structural shell.</figcaption>
+            <figcaption>Underside view of drive wheel bays and structural&nbsp;shell.</figcaption>
           </figure>
 
           <figure class="tech-figure">
@@ -1012,7 +1012,7 @@
               <source srcset="assets/SampleSubway/web_images/Springloaded%20Container%20and%20Load%20Cell.webp" type="image/webp">
               <img src="assets/SampleSubway/web_images/Springloaded%20Container%20and%20Load%20Cell.png" alt="Spring-loaded containment mechanism" width="1400" height="1054" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Spring-loaded containment vessel mounted on the 100g load cell.</figcaption>
+            <figcaption>Spring-loaded containment vessel mounted on the 100g load&nbsp;cell.</figcaption>
           </figure>
 
           <figure class="tech-figure">
@@ -1020,7 +1020,7 @@
               <source srcset="assets/SampleSubway/web_images/Final%20Design_p1_X42.webp" type="image/webp">
               <img src="assets/SampleSubway/web_images/Final%20Design_p1_X42.png" alt="Physical strain gauge load cell installation test" width="1379" height="1038" loading="lazy" decoding="async">
             </picture>
-            <figcaption>Bench test rig verifying strain-gauge flexure calibration.</figcaption>
+            <figcaption>Bench test rig verifying strain-gauge flexure&nbsp;calibration.</figcaption>
           </figure>
 
           <figure class="tech-figure">
@@ -1028,7 +1028,7 @@
               <source srcset="assets/SampleSubway/web_images/Battery%20Pack%20Assembly.webp" type="image/webp">
               <img src="assets/SampleSubway/web_images/Battery%20Pack%20Assembly.png" alt="Assembly of high-discharge 3S1P battery pack" width="1400" height="1348" loading="lazy" decoding="async">
             </picture>
-            <figcaption>3S1P Molicel 21700 battery pack with integrated 40A BMS.</figcaption>
+            <figcaption>3S1P Molicel 21700 battery pack with integrated 40A&nbsp;BMS.</figcaption>
           </figure>
         </div>
       </div>
@@ -1039,9 +1039,9 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow"><span class="eyebrow-num">11</span> <span class="eyebrow-slash">//</span> 11</span>
-          <h2 class="section-title">Project documents</h2>
+          <h2 class="section-title">Project&nbsp;documents</h2>
         </div>
-        <p class="section-lead">Design deliverables, client slides, user manual, LCA, BOM workbook, and full STEP CAD assembly.</p>
+        <p class="section-lead">Design deliverables, client slides, user manual, LCA, BOM workbook, and full STEP CAD&nbsp;assembly.</p>
 
         <div class="docs-card-grid">
           <a href="assets/SampleSubway/GNG1103%20-%20Deliverable%20C%20-%20Design%20Criteria%20and%20Target%20Specifications.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
