@@ -151,7 +151,7 @@ describe('Site quality guards', () => {
     expect(stylesCss).not.toMatch(/\.hero-work-item:hover\s*\{[^}]*translateY/);
   });
 
-  it('gives each project page a bespoke abstract hero background and flush figure styling', () => {
+  it('gives each project page an animated shape-constrained inline SVG hero background and flush figure styling', () => {
     const projectHeroClasses = [
       ['sample-subway.html', 'hero--sample-subway'],
       ['Titan65.html', 'hero--titan65'],
@@ -162,10 +162,11 @@ describe('Site quality guards', () => {
     projectHeroClasses.forEach(([file, cls]) => {
       const html = fs.readFileSync(path.join(root, file), 'utf8');
       document.documentElement.innerHTML = html;
-      expect(document.querySelector(`section.hero.${cls}`)).not.toBeNull();
-      expect(stylesCss).toContain(`.${cls}::before`);
-      expect(stylesCss).toContain(`.${cls}::after`);
+      const hero = document.querySelector(`section.hero.${cls}`);
+      expect(hero).not.toBeNull();
+      expect(hero.querySelector('svg.hero-bg-svg')).not.toBeNull();
     });
+    expect(stylesCss).toContain('.hero-bg-svg');
     expect(stylesCss).not.toMatch(/figure\s+picture[\s\S]*?background:\s*var\(--border-bold\)/);
   });
 
@@ -184,10 +185,16 @@ describe('Site quality guards', () => {
     expect(stylesCss).not.toMatch(/\.model-viewer-stage,\s*\.model-viewer-fallback\s*\{[^}]*border:\s*1px/);
   });
 
-  it('animates all five project hero backgrounds subtly and respects prefers-reduced-motion', () => {
-    ['heroSubwayTrack', 'heroTitanGrid', 'heroLockableArc', 'heroDachshundTrace', 'heroThesisContour'].forEach((kf) => {
+  it('keeps image brightness uniform without multiply dimming, uses clean hex bolts without an extra ring, and defines section part-line gaps', () => {
+    expect(stylesCss).not.toMatch(/\.img-matte\s+img\s*\{[^}]*mix-blend-mode:\s*multiply/);
+    expect(stylesCss).not.toMatch(/--hex-fastener:[^;]*r='6\.5'/);
+    expect(stylesCss).toContain('--part-line-gap:');
+  });
+
+  it('animates all five project hero SVG backgrounds smoothly and respects prefers-reduced-motion', () => {
+    ['bgSpinCW', 'bgSpinCCW', 'bgFlowFwd', 'bgFlowLine', 'bgSwingCounter'].forEach((kf) => {
       expect(stylesCss).toMatch(new RegExp(`@keyframes\\s+${kf}\\b`));
     });
-    expect(stylesCss).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.hero--sample-subway::before/);
+    expect(stylesCss).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.hero-bg-svg\s+\*/);
   });
 });
