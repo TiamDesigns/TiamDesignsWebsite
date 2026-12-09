@@ -298,3 +298,157 @@ describe('initElasticOverscroll functionality', () => {
   });
 });
 
+describe('initHeroBgMotion and initRoleTypewriter', () => {
+  const originalMatchMedia = window.matchMedia;
+  const originalRaf = window.requestAnimationFrame;
+  const originalCancelRaf = window.cancelAnimationFrame;
+
+  afterEach(() => {
+    jest.useRealTimers();
+    window.matchMedia = originalMatchMedia;
+    window.requestAnimationFrame = originalRaf;
+    window.cancelAnimationFrame = originalCancelRaf;
+  });
+
+  it('cycles roles with the typewriter and respects prefers-reduced-motion', () => {
+    jest.useFakeTimers();
+    window.matchMedia = jest.fn().mockImplementation(() => ({ matches: false }));
+    document.body.innerHTML = `
+      <p class="hero-status">
+        <span class="hero-status-dot"></span>
+        <span class="hero-status-label">Open to roles:</span>
+        <span class="hero-status-role" data-role-typewriter data-roles="Alpha|Beta">Alpha</span>
+        <span class="hero-status-cursor"></span>
+      </p>
+    `;
+
+    jest.resetModules();
+    require('../main.js');
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+
+    const roleEl = document.querySelector('[data-role-typewriter]');
+    expect(roleEl.textContent).toBe('Alpha');
+
+    jest.advanceTimersByTime(4500);
+    expect(roleEl.textContent).toBe('Beta');
+
+    window.matchMedia = jest.fn().mockImplementation((q) => ({
+      matches: q === '(prefers-reduced-motion: reduce)'
+    }));
+    document.body.innerHTML = `
+      <p class="hero-status">
+        <span class="hero-status-role" data-role-typewriter data-roles="Alpha|Beta">Alpha</span>
+      </p>
+    `;
+    jest.resetModules();
+    require('../main.js');
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+    jest.advanceTimersByTime(4500);
+    expect(document.querySelector('[data-role-typewriter]').textContent).toBe('Alpha');
+  });
+
+  it('drives weighted radial and flow transforms on hero SVGs when motion is allowed', () => {
+    const rafCallbacks = [];
+    window.matchMedia = jest.fn().mockImplementation(() => ({ matches: false }));
+    window.requestAnimationFrame = jest.fn((cb) => {
+      rafCallbacks.push(cb);
+      return rafCallbacks.length;
+    });
+    window.cancelAnimationFrame = jest.fn();
+    window.IntersectionObserver = jest.fn().mockImplementation(() => ({
+      observe: jest.fn(),
+      unobserve: jest.fn(),
+      disconnect: jest.fn()
+    }));
+
+    document.body.innerHTML = `
+      <section class="hero hero--sample-subway">
+        <svg class="hero-bg-svg" viewBox="0 0 1440 820">
+          <line x1="0" y1="220" x2="1040" y2="220" class="bg-flow bg-flow-line" />
+          <g class="bg-spin bg-spin-cw-med"></g>
+        </svg>
+      </section>
+    `;
+
+    jest.resetModules();
+    require('../main.js');
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+
+    const svg = document.querySelector('.hero-bg-svg');
+    const spinGroup = svg.querySelector('.bg-spin');
+    const flowLine = svg.querySelector('.bg-flow-line');
+
+    expect(svg.classList.contains('is-js-animated')).toBe(true);
+    expect(rafCallbacks.length).toBeGreaterThan(0);
+
+    rafCallbacks.shift()(100);
+    rafCallbacks.shift()(250);
+
+    expect(spinGroup.style.transform).toMatch(/^rotate\([-0-9.]+deg\) scale\([0-9.]+\)$/);
+    expect(flowLine.style.strokeDashoffset).not.toBe('');
+
+    window.matchMedia = jest.fn().mockImplementation((q) => ({
+      matches: q === '(prefers-reduced-motion: reduce)'
+    }));
+    document.body.innerHTML = `
+      <section class="hero hero--sample-subway">
+        <svg class="hero-bg-svg" viewBox="0 0 1440 820">
+          <g class="bg-spin bg-spin-cw-med"></g>
+        </svg>
+      </section>
+    `;
+    jest.resetModules();
+    require('../main.js');
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+    expect(document.querySelector('.hero-bg-svg').classList.contains('is-js-animated')).toBe(false);
+  });
+
+  it('locks chamfered hero reticle corners onto hovered work card and resets on mouseleave', () => {
+    document.body.innerHTML = `
+      <div class="hero-visual">
+        <div class="hero-reticle" aria-hidden="true">
+          <svg class="hero-reticle-corner hero-reticle-corner--tl" viewBox="0 0 28 28"></svg>
+          <svg class="hero-reticle-corner hero-reticle-corner--tr" viewBox="0 0 28 28"></svg>
+          <svg class="hero-reticle-corner hero-reticle-corner--bl" viewBox="0 0 28 28"></svg>
+          <svg class="hero-reticle-corner hero-reticle-corner--br" viewBox="0 0 28 28"></svg>
+        </div>
+        <div class="hero-work">
+          <a href="#a" class="hero-work-item">A</a>
+          <a href="#b" class="hero-work-item">B</a>
+        </div>
+      </div>
+    `;
+
+    const visual = document.querySelector('.hero-visual');
+    const work = document.querySelector('.hero-work');
+    const cards = document.querySelectorAll('.hero-work-item');
+
+    visual.getBoundingClientRect = () => ({ left: 100, top: 100, right: 580, bottom: 520, width: 480, height: 420 });
+    cards[0].getBoundingClientRect = () => ({ left: 114, top: 114, right: 566, bottom: 300, width: 452, height: 186 });
+    cards[1].getBoundingClientRect = () => ({ left: 114, top: 314, right: 334, bottom: 506, width: 220, height: 192 });
+
+    jest.resetModules();
+    require('../main.js');
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+
+    const reticle = document.querySelector('.hero-reticle');
+    const tl = document.querySelector('.hero-reticle-corner--tl');
+    const tr = document.querySelector('.hero-reticle-corner--tr');
+    const bl = document.querySelector('.hero-reticle-corner--bl');
+    const br = document.querySelector('.hero-reticle-corner--br');
+
+    cards[1].dispatchEvent(new MouseEvent('mouseenter', { bubbles: false }));
+
+    expect(reticle.classList.contains('is-locked')).toBe(true);
+    expect(tl.style.transform).toBe('translate3d(8.0px, 208.0px, 0)');
+    expect(tr.style.transform).toBe('translate3d(-240.0px, 208.0px, 0)');
+    expect(bl.style.transform).toBe('translate3d(8.0px, -8.0px, 0)');
+    expect(br.style.transform).toBe('translate3d(-240.0px, -8.0px, 0)');
+
+    work.dispatchEvent(new MouseEvent('mouseleave', { bubbles: false }));
+    expect(reticle.classList.contains('is-locked')).toBe(false);
+    expect(tl.style.transform).toBe('');
+    expect(br.style.transform).toBe('');
+  });
+});
+

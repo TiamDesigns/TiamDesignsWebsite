@@ -756,10 +756,362 @@ function initContactForm() {
   });
 }
 
+// --- Weighted-Inertia Hero SVG Motion ---
+function initHeroBgMotion() {
+  const svg = document.querySelector('.hero-bg-svg');
+  if (!svg || prefersReducedMotion() || typeof window.requestAnimationFrame !== 'function') return;
+
+  svg.classList.add('is-js-animated');
+  const rand = (min, max) => min + Math.random() * (max - min);
+
+  const radialItems = Array.from(svg.querySelectorAll('.bg-spin, .bg-swing')).map((el) => {
+    const cl = el.classList;
+    const isSpin = cl.contains('bg-spin');
+    let cfg;
+    if (cl.contains('bg-spin-cw-slow')) {
+      cfg = { mode: 'spin', dir: 1, maxSpeed: 2.5, minSpeed: 0.5, inertia: 0.42 };
+    } else if (cl.contains('bg-spin-ccw-slow')) {
+      cfg = { mode: 'spin', dir: -1, maxSpeed: 2.5, minSpeed: 0.5, inertia: 0.42 };
+    } else if (cl.contains('bg-spin-cw-med')) {
+      cfg = { mode: 'spin', dir: 1, maxSpeed: 4.0, minSpeed: 0.85, inertia: 0.48 };
+    } else if (cl.contains('bg-spin-ccw-med')) {
+      cfg = { mode: 'spin', dir: -1, maxSpeed: 4.0, minSpeed: 0.85, inertia: 0.48 };
+    } else if (cl.contains('bg-swing-encoder')) {
+      cfg = { mode: 'swing', dir: 1, maxAngle: 34, maxSpeed: 2.6, minSpeed: 0.65, inertia: 0.55 };
+    } else if (cl.contains('bg-swing-counter-fast')) {
+      cfg = { mode: 'swing', dir: -1, maxAngle: 9, maxSpeed: 1.9, minSpeed: 0.5, inertia: 0.55 };
+    } else if (cl.contains('bg-swing-wide')) {
+      cfg = { mode: 'swing', dir: 1, maxAngle: 8, maxSpeed: 1.35, minSpeed: 0.35, inertia: 0.45 };
+    } else {
+      cfg = { mode: 'swing', dir: -1, maxAngle: 8, maxSpeed: 1.35, minSpeed: 0.35, inertia: 0.45 };
+    }
+
+    const scaleAmpAttr = parseFloat(el.getAttribute('data-scale-amp'));
+    const scaleAmp = Number.isFinite(scaleAmpAttr) ? scaleAmpAttr : 0.055;
+    const startAngle = isSpin ? 0 : rand(-cfg.maxAngle * 0.4, cfg.maxAngle * 0.4);
+
+    return {
+      el,
+      mode: cfg.mode,
+      maxAngle: cfg.maxAngle || 0,
+      maxSpeed: cfg.maxSpeed,
+      minSpeed: cfg.minSpeed,
+      inertia: cfg.inertia,
+      angle: startAngle,
+      vel: cfg.dir * rand(cfg.minSpeed, cfg.maxSpeed * 0.65),
+      targetVel: cfg.dir * rand(cfg.minSpeed, cfg.maxSpeed),
+      nextVelIn: rand(2.5, 8.5),
+      scaleAmp,
+      scale: 1,
+      scaleVel: 0,
+      targetScale: 1,
+      nextScaleIn: rand(2.5, 9.5)
+    };
+  });
+
+  const flowItems = Array.from(
+    svg.querySelectorAll('.bg-flow-line, .bg-flow-line-d1, .bg-flow-line-d2, .bg-flow-loop-cw, .bg-flow-loop-ccw')
+  ).map((el) => {
+    const cl = el.classList;
+    const isLoop = cl.contains('bg-flow-loop-cw') || cl.contains('bg-flow-loop-ccw');
+    const period = isLoop ? 100 : 138;
+    const maxSpeed = isLoop ? 4.2 : 4.6;
+    const minSpeed = 1.0;
+    const initialDir = cl.contains('bg-flow-loop-ccw') ? 1 : -1;
+
+    return {
+      el,
+      period,
+      maxSpeed,
+      minSpeed,
+      inertia: 0.5,
+      offset: rand(0, period),
+      vel: initialDir * rand(minSpeed, maxSpeed * 0.65),
+      targetVel: initialDir * rand(minSpeed, maxSpeed),
+      nextVelIn: rand(3.0, 9.5)
+    };
+  });
+
+  if (!radialItems.length && !flowItems.length) return;
+
+  let rafId = null;
+  let lastTime = null;
+  let inViewport = true;
+
+  function step(now) {
+    rafId = null;
+    if (document.hidden || !inViewport) return;
+
+    const current = typeof now === 'number' ? now : performance.now();
+    if (lastTime === null) lastTime = current;
+    const dt = Math.min(0.05, Math.max(0.001, (current - lastTime) / 1000));
+    lastTime = current;
+
+    for (let i = 0; i < radialItems.length; i++) {
+      const item = radialItems[i];
+      item.nextVelIn -= dt;
+      if (item.nextVelIn <= 0) {
+        const currentDir = item.vel >= 0 ? 1 : -1;
+        const roll = Math.random();
+        if (roll < 0.62) {
+          item.targetVel = -currentDir * rand(item.minSpeed, item.maxSpeed);
+          item.nextVelIn = rand(4.5, 11.5);
+        } else if (roll < 0.90) {
+          item.targetVel = currentDir * rand(item.minSpeed * 0.7, item.maxSpeed);
+          item.nextVelIn = rand(4.5, 11.5);
+        } else {
+          item.targetVel = currentDir * item.minSpeed * 0.25;
+          item.nextVelIn = rand(2.5, 4.5);
+        }
+      }
+
+      if (item.mode === 'swing') {
+        if (item.angle > item.maxAngle * 0.78 && item.targetVel > 0) {
+          item.targetVel = -rand(item.minSpeed, item.maxSpeed);
+          item.nextVelIn = rand(4.5, 10.5);
+        } else if (item.angle < -item.maxAngle * 0.78 && item.targetVel < 0) {
+          item.targetVel = rand(item.minSpeed, item.maxSpeed);
+          item.nextVelIn = rand(4.5, 10.5);
+        }
+      }
+
+      item.vel += (item.targetVel - item.vel) * (1 - Math.exp(-item.inertia * dt));
+      item.angle += item.vel * dt;
+
+      if (item.mode === 'swing') {
+        const clampLimit = item.maxAngle * 1.15;
+        if (item.angle > clampLimit) item.angle = clampLimit;
+        else if (item.angle < -clampLimit) item.angle = -clampLimit;
+      }
+
+      item.nextScaleIn -= dt;
+      if (item.nextScaleIn <= 0) {
+        if (Math.abs(item.targetScale - 1) > 0.005) {
+          item.targetScale = 1;
+          item.nextScaleIn = rand(4.5, 11.0);
+        } else {
+          const sign = Math.random() < 0.5 ? 1 : -1;
+          item.targetScale = 1 + sign * rand(item.scaleAmp * 0.55, item.scaleAmp);
+          item.nextScaleIn = rand(4.5, 10.5);
+        }
+      }
+
+      const scaleAccel = (item.targetScale - item.scale) * 1.15 - item.scaleVel * 2.1;
+      item.scaleVel += scaleAccel * dt;
+      item.scale += item.scaleVel * dt;
+
+      item.el.style.transform = `rotate(${item.angle.toFixed(3)}deg) scale(${item.scale.toFixed(4)})`;
+    }
+
+    for (let i = 0; i < flowItems.length; i++) {
+      const item = flowItems[i];
+      item.nextVelIn -= dt;
+      if (item.nextVelIn <= 0) {
+        const currentDir = item.vel >= 0 ? 1 : -1;
+        const roll = Math.random();
+        if (roll < 0.58) {
+          item.targetVel = -currentDir * rand(item.minSpeed, item.maxSpeed);
+          item.nextVelIn = rand(4.5, 11.5);
+        } else if (roll < 0.88) {
+          item.targetVel = currentDir * rand(item.minSpeed * 0.7, item.maxSpeed);
+          item.nextVelIn = rand(4.5, 11.5);
+        } else {
+          item.targetVel = currentDir * item.minSpeed * 0.25;
+          item.nextVelIn = rand(2.5, 4.5);
+        }
+      }
+
+      item.vel += (item.targetVel - item.vel) * (1 - Math.exp(-item.inertia * dt));
+      item.offset = ((item.offset + item.vel * dt) % item.period + item.period) % item.period;
+      item.el.style.strokeDashoffset = item.offset.toFixed(2);
+    }
+
+    rafId = window.requestAnimationFrame(step);
+  }
+
+  function start() {
+    if (rafId !== null || document.hidden || !inViewport) return;
+    lastTime = null;
+    rafId = window.requestAnimationFrame(step);
+  }
+
+  function stop() {
+    if (rafId !== null && typeof window.cancelAnimationFrame === 'function') {
+      window.cancelAnimationFrame(rafId);
+    }
+    rafId = null;
+    lastTime = null;
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  if ('IntersectionObserver' in window) {
+    const heroEl = svg.closest('.hero') || svg;
+    const io = new IntersectionObserver((entries) => {
+      inViewport = entries.some((entry) => entry.isIntersecting);
+      if (inViewport) start();
+      else stop();
+    }, { threshold: 0.02 });
+    io.observe(heroEl);
+  }
+
+  start();
+}
+
+// --- Open-to-Roles Typewriter ---
+function initRoleTypewriter() {
+  const el = document.querySelector('[data-role-typewriter]');
+  if (!el || prefersReducedMotion()) return;
+
+  const roles = (el.getAttribute('data-roles') || '')
+    .split('|')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (roles.length < 2) return;
+
+  let roleIndex = 0;
+  let charIndex = roles[0].length;
+  let phase = 'pause-full';
+  let timerId = null;
+
+  el.textContent = roles[0];
+
+  function schedule(delay) {
+    if (timerId !== null) clearTimeout(timerId);
+    timerId = setTimeout(tick, delay);
+  }
+
+  function tick() {
+    timerId = null;
+    if (document.hidden) return;
+
+    const currentRole = roles[roleIndex];
+
+    if (phase === 'pause-full') {
+      phase = 'deleting';
+      schedule(36);
+      return;
+    }
+
+    if (phase === 'deleting') {
+      if (charIndex > 0) {
+        charIndex -= 1;
+        el.textContent = currentRole.slice(0, charIndex);
+        schedule(36);
+      } else {
+        phase = 'pause-empty';
+        schedule(380);
+      }
+      return;
+    }
+
+    if (phase === 'pause-empty') {
+      roleIndex = (roleIndex + 1) % roles.length;
+      charIndex = 0;
+      phase = 'typing';
+      schedule(70);
+      return;
+    }
+
+    const nextRole = roles[roleIndex];
+    if (charIndex < nextRole.length) {
+      charIndex += 1;
+      el.textContent = nextRole.slice(0, charIndex);
+      const typingDelay = 58 + Math.floor(Math.random() * 25);
+      schedule(typingDelay);
+    } else {
+      phase = 'pause-full';
+      schedule(2400);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (timerId !== null) {
+        clearTimeout(timerId);
+        timerId = null;
+      }
+    } else if (timerId === null) {
+      schedule(phase === 'deleting' ? 36 : phase === 'typing' ? 70 : 1200);
+    }
+  });
+
+  schedule(2400);
+}
+
+// --- Hero Reticle Microinteraction ---
+function initHeroReticle() {
+  const reticle = document.querySelector('.hero-reticle');
+  const visual = reticle && reticle.closest('.hero-visual');
+  const work = visual && visual.querySelector('.hero-work');
+  if (!reticle || !visual || !work) return;
+
+  const tl = reticle.querySelector('.hero-reticle-corner--tl');
+  const tr = reticle.querySelector('.hero-reticle-corner--tr');
+  const bl = reticle.querySelector('.hero-reticle-corner--bl');
+  const br = reticle.querySelector('.hero-reticle-corner--br');
+  if (!tl || !tr || !bl || !br) return;
+
+  const cards = Array.from(work.querySelectorAll('.hero-work-item'));
+  if (!cards.length) return;
+
+  let activeCard = null;
+  const pad = 6;
+
+  function lockTo(card) {
+    const vRect = visual.getBoundingClientRect();
+    const cRect = card.getBoundingClientRect();
+    const tLeft = cRect.left - vRect.left - pad;
+    const tTop = cRect.top - vRect.top - pad;
+    const tRight = vRect.right - cRect.right - pad;
+    const tBottom = vRect.bottom - cRect.bottom - pad;
+
+    tl.style.transform = `translate3d(${tLeft.toFixed(1)}px, ${tTop.toFixed(1)}px, 0)`;
+    tr.style.transform = `translate3d(${(-tRight).toFixed(1)}px, ${tTop.toFixed(1)}px, 0)`;
+    bl.style.transform = `translate3d(${tLeft.toFixed(1)}px, ${(-tBottom).toFixed(1)}px, 0)`;
+    br.style.transform = `translate3d(${(-tRight).toFixed(1)}px, ${(-tBottom).toFixed(1)}px, 0)`;
+    reticle.classList.add('is-locked');
+  }
+
+  function reset() {
+    activeCard = null;
+    tl.style.transform = '';
+    tr.style.transform = '';
+    bl.style.transform = '';
+    br.style.transform = '';
+    reticle.classList.remove('is-locked');
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      activeCard = card;
+      lockTo(card);
+    });
+    card.addEventListener('focusin', () => {
+      activeCard = card;
+      lockTo(card);
+    });
+  });
+
+  work.addEventListener('mouseleave', reset);
+  work.addEventListener('focusout', (e) => {
+    if (!work.contains(e.relatedTarget)) reset();
+  });
+  window.addEventListener('resize', () => {
+    if (activeCard) lockTo(activeCard);
+  }, { passive: true });
+}
+
 // --- Initialize All Features ---
 document.addEventListener('DOMContentLoaded', () => {
   initAnimations();
   initScrollAnimations();
+  initHeroBgMotion();
+  initRoleTypewriter();
+  initHeroReticle();
   initLightbox();
   initMasonryGrid();
   initResumeModal();

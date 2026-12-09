@@ -181,7 +181,7 @@ describe('Site quality guards', () => {
 
   it('preserves full 8-sided chamfered outer rims without rectangular inset borders on glass bezels', () => {
     expect(stylesCss).not.toMatch(/\.hero-work-item::after\s*\{[^}]*box-shadow:\s*inset/);
-    expect(stylesCss).not.toMatch(/figure::after[\s\S]*?box-shadow:\s*inset/);
+    expect(stylesCss).not.toMatch(/figure::after[^{]*\{[^}]*box-shadow:\s*inset/);
     expect(stylesCss).not.toMatch(/\.model-viewer-stage,\s*\.model-viewer-fallback\s*\{[^}]*border:\s*1px/);
   });
 
@@ -195,6 +195,23 @@ describe('Site quality guards', () => {
     ['bgSpinCW', 'bgSpinCCW', 'bgFlowFwd', 'bgFlowLine', 'bgSwingCounter'].forEach((kf) => {
       expect(stylesCss).toMatch(new RegExp(`@keyframes\\s+${kf}\\b`));
     });
+    expect(stylesCss).toContain('.hero-bg-svg.is-js-animated');
     expect(stylesCss).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.hero-bg-svg\s+\*/);
+  });
+
+  it('uses unified background-image 24px countersunk bolt seams and chamfered hero reticle framing', () => {
+    const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    document.documentElement.innerHTML = indexHtml;
+    const status = document.querySelector('.hero-status');
+    expect(status).not.toBeNull();
+    expect(status.querySelector('.hero-status-dot')).not.toBeNull();
+    expect(status.querySelector('[data-role-typewriter]')).not.toBeNull();
+    expect(status.querySelector('.hero-status-cursor')).not.toBeNull();
+    expect(document.querySelectorAll('.hero-reticle .hero-reticle-corner').length).toBe(4);
+    expect(stylesCss).toMatch(/@keyframes\s+statusDotPulse\b/);
+    expect(stylesCss).toContain('--part-line-edge:');
+    expect(stylesCss).toContain('linear-gradient(to right, var(--part-line-edge)');
+    expect(stylesCss).toMatch(/--hex-fastener:[^;]*width='24' height='24'/);
+    expect(stylesCss).not.toMatch(/@media\s*\(max-width:\s*1240px\)\s*\{[\s\S]*?display:\s*none/);
   });
 });
