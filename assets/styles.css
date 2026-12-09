@@ -1,8 +1,8 @@
 /* ==========================================================================
    Tiam Designs portfolio
    Built on the Tiam Designs Design System: cool grey paper, charcoal ink,
-   a sage action colour and a terracotta accent, set in Inter and JetBrains
-   Mono, with chamfered corners and hard offset shadows.
+   and a single terracotta accent, set in Inter and JetBrains Mono, with
+   chamfered corners, frosted glass bezels, and screwed-together chassis rails.
    Light is the default theme; dark follows the OS or the header toggle.
    ========================================================================== */
 
@@ -10,7 +10,7 @@
 :root {
   color-scheme: light;
 
-  /* Colour: light theme */
+  /* Colour: light theme (monochrome + single terracotta accent) */
   --bg: #ebedf0;
   --bg-subtle: #f4f5f7;
   --surface: #ffffff;
@@ -22,20 +22,27 @@
   --cream: #f6efe4; /* logo only */
   --frost: #e6eaf0; /* cool white: dark-theme ink and frames */
   --charcoal: #12161f;
-  --sage: #4d7030;
-  --sage-hover: #3d5926;
-  --sage-active: #31491e;
-  --on-sage: #ffffff;
   --terracotta: #ad4314;
+  --terracotta-hover: #92370f;
+  --terracotta-active: #782c0b;
+  --on-terracotta: #ffffff;
+  --accent: var(--terracotta);
+  --accent-hover: var(--terracotta-hover);
+  --accent-active: var(--terracotta-active);
+  --on-accent: var(--on-terracotta);
+  /* Legacy aliases mapped to terracotta (green removed) */
+  --sage: var(--accent);
+  --sage-hover: var(--accent-hover);
+  --sage-active: var(--accent-active);
+  --on-sage: var(--on-accent);
   --crimson: #b32a28;
   --cyan: #196e80;
   --border: rgba(18, 22, 31, 0.16);
   --border-subtle: rgba(18, 22, 31, 0.08);
   --border-bold: #12161f;
-  --focus: var(--sage);
+  --focus: var(--accent);
   /* Text on a solid ink/charcoal block (header labels, image captions) */
   --on-ink: #ffffff;
-  --on-terracotta: #ffffff;
   --header-face: rgba(235, 237, 240, 0.82);
   /* Panels: a small lift over the page (+2 to 4% lightness), no frame */
   --surface-raised: rgba(255, 255, 255, 0.55);
@@ -47,11 +54,39 @@
   --scrollbar: #9aa3b2;
   --overlay: rgba(18, 22, 31, 0.86);
 
+  /* Formlabs-inspired structural chassis & double-bezel glassmorphism tokens */
+  --seam-line: rgba(18, 22, 31, 0.13);
+  --chassis-inset: max(0.75rem, calc(50% - var(--container) / 2));
+  --hex-fastener: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='%23ebedf0' stroke='%23b5bcc8' stroke-width='1'/%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23ffffff' stroke-opacity='0.7' stroke-width='0.75'/%3E%3Cpolygon points='10,5.2 14.16,7.6 14.16,12.4 10,14.8 5.84,12.4 5.84,7.6' fill='%23cfd4dc' stroke='%238c94a3' stroke-width='0.85' stroke-linejoin='miter'/%3E%3C/svg%3E");
+  --bezel-pad: 7px;
+  --bezel-pad-sm: 5px;
+  --bezel-glass: rgba(18, 22, 31, 0.17);
+  --bezel-glass-hover: rgba(18, 22, 31, 0.19);
+  --bezel-rim: rgba(18, 22, 31, 0.28);
+  --bezel-rim-hover: rgba(173, 67, 20, 0.44);
+  --bezel-inner-rim: rgba(18, 22, 31, 0.18);
+  --bezel-glow-core: rgba(173, 67, 20, 0.72);
+  --bezel-glow-spread: rgba(173, 67, 20, 0.42);
+  --glass-frost-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  --glass-frost-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(18, 22, 31, 0.08) 100%);
+  --glass-frost-overlay: rgba(255, 255, 255, 0.12);
+  --inset-panel-bg: rgba(68, 76, 90, 0.82);
+  --inset-panel-bg-hover: rgba(54, 61, 74, 0.88);
+  --inset-panel-border: rgba(255, 255, 255, 0.26);
+  --inset-panel-divider: rgba(255, 255, 255, 0.22);
+  --inset-panel-ink: #ffffff;
+  --inset-panel-muted: #eef1f6;
+  --inset-panel-accent: #f4a47c;
+  --inset-panel-slash: #f4a47c;
+  --inset-subtle-bg: #f4f5f7;
+  --inset-subtle-border: rgba(18, 22, 31, 0.11);
+  --bracket-color: var(--border-bold);
+
   /* Shadows: hard offsets, no blur. shadow-header is the one soft shadow. */
   --shadow-hard: 4px 4px 0 #12161f;
   --shadow-hard-hover: 6px 6px 0 #12161f;
   --shadow-hard-active: 1px 1px 0 #12161f;
-  --shadow-sage: 4px 4px 0 #4d7030;
+  --shadow-sage: 4px 4px 0 #ad4314;
   --shadow-terracotta: 4px 4px 0 #ad4314;
   --shadow-header: 0 4px 16px rgba(18, 22, 31, 0.12);
   --shadow-color: #12161f;
@@ -97,9 +132,15 @@
   --chamfer-sm-1px-inner: polygon(5.41px 0, calc(100% - 5.41px) 0, 100% 5.41px, 100% calc(100% - 5.41px), calc(100% - 5.41px) 100%, 5.41px 100%, 0 calc(100% - 5.41px), 0 5.41px);
   --chamfer-md: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
   --chamfer-md-inner: polygon(8.83px 0, calc(100% - 8.83px) 0, 100% 8.83px, 100% calc(100% - 8.83px), calc(100% - 8.83px) 100%, 8.83px 100%, 0 calc(100% - 8.83px), 0 8.83px);
+  --chamfer-md-hairline: polygon(evenodd, 10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px, 10px 0, 10.41px 1px, calc(100% - 10.41px) 1px, calc(100% - 1px) 10.41px, calc(100% - 1px) calc(100% - 10.41px), calc(100% - 10.41px) calc(100% - 1px), 10.41px calc(100% - 1px), 1px calc(100% - 10.41px), 1px 10.41px, 10.41px 1px);
+  --chamfer-bezel-sm: polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px);
+  --chamfer-bezel-sm-hairline: polygon(evenodd, 13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px, 13px 0, 13.41px 1px, calc(100% - 13.41px) 1px, calc(100% - 1px) 13.41px, calc(100% - 1px) calc(100% - 13.41px), calc(100% - 13.41px) calc(100% - 1px), 13.41px calc(100% - 1px), 1px calc(100% - 13.41px), 1px 13.41px, 13.41px 1px);
   --chamfer-lg: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
   --chamfer-lg-inner: polygon(12.83px 0, calc(100% - 12.83px) 0, 100% 12.83px, 100% calc(100% - 12.83px), calc(100% - 12.83px) 100%, 12.83px 100%, 0 calc(100% - 12.83px), 0 12.83px);
   --chamfer-lg-top-inner: polygon(12.83px 0, calc(100% - 12.83px) 0, 100% 12.83px, 100% 100%, 0 100%, 0 12.83px);
+  --chamfer-xl: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+  --chamfer-xl-hairline: polygon(evenodd, 18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px, 18px 0, 18.41px 1px, calc(100% - 18.41px) 1px, calc(100% - 1px) 18.41px, calc(100% - 1px) calc(100% - 18.41px), calc(100% - 18.41px) calc(100% - 1px), 18.41px calc(100% - 1px), 1px calc(100% - 18.41px), 1px 18.41px, 18.41px 1px);
+  --chamfer-xl-collar: polygon(evenodd, 18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px, 18px 0, 20.9px 7px, calc(100% - 20.9px) 7px, calc(100% - 7px) 20.9px, calc(100% - 7px) calc(100% - 20.9px), calc(100% - 20.9px) calc(100% - 7px), 20.9px calc(100% - 7px), 7px calc(100% - 20.9px), 7px 20.9px, 20.9px 7px);
   --chamfer-card: var(--chamfer-lg);
   /* 1px hairline ring that follows a chamfer-lg outline (panels) */
   --chamfer-lg-hairline: polygon(evenodd, 14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px, 14px 0, 14.41px 1px, calc(100% - 14.41px) 1px, calc(100% - 1px) 14.41px, calc(100% - 1px) calc(100% - 14.41px), calc(100% - 14.41px) calc(100% - 1px), 14.41px calc(100% - 1px), 1px calc(100% - 14.41px), 1px 14.41px, 14.41px 1px);
@@ -114,18 +155,17 @@
   --text: var(--ink);
   --text-bright: var(--ink-strong);
   --muted-dark: var(--muted-alt);
-  --text-dark: var(--on-sage);
+  --text-dark: var(--on-accent);
   --surface-card: var(--surface);
   --border-focus: var(--focus);
-  --accent-lime: var(--sage);
+  --accent-lime: var(--accent);
   --accent-orange: var(--terracotta);
   --accent-crimson: var(--crimson);
   --accent-cyan: var(--cyan);
-  --accent-sage: var(--sage);
+  --accent-sage: var(--accent);
   --accent-ochre: var(--terracotta);
-  --accent-sand: var(--sage);
-  --accent-olive: var(--sage);
-  --accent: var(--sage);
+  --accent-sand: var(--accent);
+  --accent-olive: var(--accent);
   --accent-alt: var(--terracotta);
   --accent-glow: transparent;
   --bg-surface: var(--surface);
@@ -148,18 +188,24 @@
     --ink-strong: #e6eaf0;
     --muted: #9aa3b2;
     --muted-alt: #a7afbd;
-    --sage: #8bb85a;
-    --sage-hover: #9cc86b;
-    --sage-active: #7aa64b;
-    --on-sage: #12161f;
     --terracotta: #e58a5e;
+    --terracotta-hover: #eda07a;
+    --terracotta-active: #d67649;
+    --on-terracotta: #12161f;
+    --accent: var(--terracotta);
+    --accent-hover: var(--terracotta-hover);
+    --accent-active: var(--terracotta-active);
+    --on-accent: var(--on-terracotta);
+    --sage: var(--accent);
+    --sage-hover: var(--accent-hover);
+    --sage-active: var(--accent-active);
+    --on-sage: var(--on-accent);
     --crimson: #ef7a72;
     --cyan: #5fb3c4;
     --border: rgba(230, 234, 240, 0.16);
     --border-subtle: rgba(230, 234, 240, 0.08);
     --border-bold: #e6eaf0;
     --on-ink: #12161f;
-    --on-terracotta: #12161f;
     --header-face: rgba(18, 22, 31, 0.78);
     --surface-raised: rgba(230, 234, 240, 0.035);
     --hairline: rgba(230, 234, 240, 0.08);
@@ -167,10 +213,32 @@
     --paper: var(--frost);
     --scrollbar: #4e5564;
     --overlay: rgba(5, 7, 10, 0.9);
+    --seam-line: rgba(230, 234, 240, 0.13);
+    --hex-fastener: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='%23171c27' stroke='%23434d61' stroke-width='1'/%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23e6eaf0' stroke-opacity='0.1' stroke-width='0.75'/%3E%3Cpolygon points='10,5.2 14.16,7.6 14.16,12.4 10,14.8 5.84,12.4 5.84,7.6' fill='%230b0e14' stroke='%23374154' stroke-width='0.85' stroke-linejoin='miter'/%3E%3C/svg%3E");
+    --bezel-glass: rgba(230, 234, 240, 0.11);
+    --bezel-glass-hover: rgba(230, 234, 240, 0.13);
+    --bezel-rim: rgba(230, 234, 240, 0.22);
+    --bezel-rim-hover: rgba(229, 138, 94, 0.48);
+    --bezel-inner-rim: rgba(230, 234, 240, 0.16);
+    --bezel-glow-core: rgba(229, 138, 94, 0.75);
+    --bezel-glow-spread: rgba(229, 138, 94, 0.4);
+    --glass-frost-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.2'/%3E%3C/svg%3E");
+    --glass-frost-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(0, 0, 0, 0.18) 100%);
+    --glass-frost-overlay: rgba(230, 234, 240, 0.06);
+    --inset-panel-bg: rgba(10, 13, 19, 0.84);
+    --inset-panel-bg-hover: rgba(7, 9, 14, 0.94);
+    --inset-panel-border: rgba(230, 234, 240, 0.16);
+    --inset-panel-divider: rgba(230, 234, 240, 0.12);
+    --inset-panel-ink: #e6eaf0;
+    --inset-panel-muted: #9aa3b2;
+    --inset-panel-accent: #e58a5e;
+    --inset-panel-slash: #e58a5e;
+    --inset-subtle-bg: rgba(14, 18, 26, 0.55);
+    --inset-subtle-border: rgba(230, 234, 240, 0.12);
     --shadow-hard: 4px 4px 0 #05070a;
     --shadow-hard-hover: 6px 6px 0 #05070a;
     --shadow-hard-active: 1px 1px 0 #05070a;
-    --shadow-sage: 4px 4px 0 #8bb85a;
+    --shadow-sage: 4px 4px 0 #e58a5e;
     --shadow-terracotta: 4px 4px 0 #e58a5e;
     --shadow-header: 0 4px 16px rgba(0, 0, 0, 0.4);
     --shadow-color: #05070a;
@@ -189,28 +257,57 @@
   --ink-strong: #e6eaf0;
   --muted: #9aa3b2;
   --muted-alt: #a7afbd;
-  --sage: #8bb85a;
-  --sage-hover: #9cc86b;
-  --sage-active: #7aa64b;
-  --on-sage: #12161f;
   --terracotta: #e58a5e;
+  --terracotta-hover: #eda07a;
+  --terracotta-active: #d67649;
+  --on-terracotta: #12161f;
+  --accent: var(--terracotta);
+  --accent-hover: var(--terracotta-hover);
+  --accent-active: var(--terracotta-active);
+  --on-accent: var(--on-terracotta);
+  --sage: var(--accent);
+  --sage-hover: var(--accent-hover);
+  --sage-active: var(--accent-active);
+  --on-sage: var(--on-accent);
   --crimson: #ef7a72;
   --cyan: #5fb3c4;
   --border: rgba(230, 234, 240, 0.16);
   --border-subtle: rgba(230, 234, 240, 0.08);
   --border-bold: #e6eaf0;
   --on-ink: #12161f;
-  --on-terracotta: #12161f;
   --header-face: rgba(18, 22, 31, 0.78);
   --surface-raised: rgba(230, 234, 240, 0.035);
   --hairline: rgba(230, 234, 240, 0.08);
   --matte: #d6dae0;
+  --paper: var(--frost);
   --scrollbar: #4e5564;
   --overlay: rgba(5, 7, 10, 0.9);
+  --seam-line: rgba(230, 234, 240, 0.13);
+  --hex-fastener: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='%23171c27' stroke='%23434d61' stroke-width='1'/%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23e6eaf0' stroke-opacity='0.1' stroke-width='0.75'/%3E%3Cpolygon points='10,5.2 14.16,7.6 14.16,12.4 10,14.8 5.84,12.4 5.84,7.6' fill='%230b0e14' stroke='%23374154' stroke-width='0.85' stroke-linejoin='miter'/%3E%3C/svg%3E");
+  --bezel-glass: rgba(230, 234, 240, 0.11);
+  --bezel-glass-hover: rgba(230, 234, 240, 0.13);
+  --bezel-rim: rgba(230, 234, 240, 0.22);
+  --bezel-rim-hover: rgba(229, 138, 94, 0.48);
+  --bezel-inner-rim: rgba(230, 234, 240, 0.16);
+  --bezel-glow-core: rgba(229, 138, 94, 0.75);
+  --bezel-glow-spread: rgba(229, 138, 94, 0.4);
+  --glass-frost-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.2'/%3E%3C/svg%3E");
+  --glass-frost-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(0, 0, 0, 0.18) 100%);
+  --glass-frost-overlay: rgba(230, 234, 240, 0.06);
+  --inset-panel-bg: rgba(10, 13, 19, 0.84);
+  --inset-panel-bg-hover: rgba(7, 9, 14, 0.94);
+  --inset-panel-border: rgba(230, 234, 240, 0.16);
+  --inset-panel-divider: rgba(230, 234, 240, 0.12);
+  --inset-panel-ink: #e6eaf0;
+  --inset-panel-muted: #9aa3b2;
+  --inset-panel-accent: #e58a5e;
+  --inset-panel-slash: #e58a5e;
+  --inset-subtle-bg: rgba(14, 18, 26, 0.55);
+  --inset-subtle-border: rgba(230, 234, 240, 0.12);
   --shadow-hard: 4px 4px 0 #05070a;
   --shadow-hard-hover: 6px 6px 0 #05070a;
   --shadow-hard-active: 1px 1px 0 #05070a;
-  --shadow-sage: 4px 4px 0 #8bb85a;
+  --shadow-sage: 4px 4px 0 #e58a5e;
   --shadow-terracotta: 4px 4px 0 #e58a5e;
   --shadow-header: 0 4px 16px rgba(0, 0, 0, 0.4);
   --shadow-color: #05070a;
@@ -468,7 +565,43 @@ code, pre, .font-mono {
 .section {
   padding: 5rem 0;
   position: relative;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--seam-line);
+}
+
+.section > .container,
+.site-footer > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.section::before,
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--chassis-inset);
+  right: var(--chassis-inset);
+  border-left: 1px solid var(--seam-line);
+  border-right: 1px solid var(--seam-line);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.section::after,
+.site-footer::after {
+  content: '';
+  position: absolute;
+  top: -10.5px;
+  left: calc(var(--chassis-inset) - 9.5px);
+  right: calc(var(--chassis-inset) - 9.5px);
+  height: 20px;
+  background-image: var(--hex-fastener), var(--hex-fastener);
+  background-position: left center, right center;
+  background-size: 20px 20px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 4;
 }
 
 .section-alt {
@@ -540,7 +673,7 @@ code, pre, .font-mono {
   background: var(--header-face);
   -webkit-backdrop-filter: blur(12px) saturate(1.2);
   backdrop-filter: blur(12px) saturate(1.2);
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--seam-line);
 }
 
 .nav-container {
@@ -813,6 +946,21 @@ code, pre, .font-mono {
   box-sizing: border-box;
 }
 
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--chassis-inset);
+  right: var(--chassis-inset);
+  border-left: 1px solid var(--seam-line);
+  border-right: 1px solid var(--seam-line);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .hero-canvas {
   position: absolute;
   top: 0;
@@ -868,9 +1016,15 @@ code, pre, .font-mono {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  padding: 0.85rem 1.15rem;
-  background: transparent;
-  filter: var(--card-shadow);
+  padding: calc(var(--bezel-pad-sm) + 0.85rem) calc(var(--bezel-pad-sm) + 1.1rem);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  clip-path: var(--chamfer-bezel-sm);
+  filter: none;
   max-width: 620px;
 }
 
@@ -878,18 +1032,18 @@ code, pre, .font-mono {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-md);
-  z-index: -2;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-bezel-sm-hairline);
+  z-index: 2;
   pointer-events: none;
 }
 
 .hero-team-credits::before {
   content: '';
   position: absolute;
-  inset: var(--border-width);
+  inset: var(--bezel-pad-sm);
   background: var(--surface);
-  clip-path: var(--chamfer-md-inner);
+  clip-path: var(--chamfer-md);
   z-index: -1;
   pointer-events: none;
 }
@@ -1011,6 +1165,42 @@ code, pre, .font-mono {
   justify-self: end;
 }
 
+/* Viewfinder corner brackets framing hardware showcases & 3D stage */
+.hero-visual:has(.hero-work),
+.hero-3d-visual {
+  position: relative;
+  padding: 14px;
+}
+
+.hero-visual:has(.hero-work)::before,
+.hero-3d-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background-image:
+    linear-gradient(var(--bracket-color), var(--bracket-color)),
+    linear-gradient(var(--bracket-color), var(--bracket-color)),
+    linear-gradient(var(--bracket-color), var(--bracket-color)),
+    linear-gradient(var(--bracket-color), var(--bracket-color)),
+    linear-gradient(var(--bracket-color), var(--bracket-color)),
+    linear-gradient(var(--bracket-color), var(--bracket-color)),
+    linear-gradient(var(--bracket-color), var(--bracket-color)),
+    linear-gradient(var(--bracket-color), var(--bracket-color));
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right;
+  background-size:
+    22px 2px, 2px 22px,
+    22px 2px, 2px 22px,
+    22px 2px, 2px 22px,
+    22px 2px, 2px 22px;
+  background-repeat: no-repeat;
+}
+
 .hero-work {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1023,31 +1213,64 @@ code, pre, .font-mono {
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  background: transparent;
-  padding: var(--border-width);
-  filter: var(--card-shadow);
-  transition: transform var(--transition-fast), filter var(--transition-fast);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  padding: var(--bezel-pad-sm);
+  clip-path: var(--chamfer-bezel-sm);
+  filter: none;
+  transition: transform var(--transition-fast), background-color var(--transition);
+}
+
+.hero-work-item::before {
+  content: '';
+  position: absolute;
+  inset: var(--bezel-pad-sm);
+  border-radius: 17px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 0 5px 1.5px var(--bezel-glow-core),
+    0 0 11px 2px var(--bezel-glow-spread);
+  transition: opacity var(--transition);
 }
 
 .hero-work-item::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-md);
-  z-index: -1;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-bezel-sm-hairline);
+  z-index: 4;
   pointer-events: none;
   transition: background-color var(--transition);
 }
 
 .hero-work-body {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
   background: var(--surface-alt);
-  clip-path: var(--chamfer-md-inner);
+  clip-path: var(--chamfer-md);
   overflow: hidden;
+}
+
+.hero-work-body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bezel-inner-rim);
+  clip-path: var(--chamfer-md-ring);
+  pointer-events: none;
+  z-index: 3;
+  transition: background-color var(--transition);
 }
 
 .hero-work-main {
@@ -1079,31 +1302,54 @@ code, pre, .font-mono {
 }
 
 .hero-work-item:hover {
-  transform: translate(-2px, -2px);
-  filter: var(--card-shadow-hover);
+  transform: translateY(-2px);
+  background-color: var(--bezel-glass-hover);
+}
+
+.hero-work-item:hover::before {
+  opacity: 1;
 }
 
 .hero-work-item:hover::after {
-  background: var(--sage);
+  background: var(--bezel-rim-hover);
+}
+
+.hero-work-item:hover .hero-work-body::after {
+  background: var(--accent);
 }
 
 .hero-work-label {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
   flex-shrink: 0;
-  padding: 0.4rem 0.6rem 0.35rem;
-  background: var(--border-bold);
-  color: var(--on-ink);
+  padding: 0.45rem 0.65rem 0.4rem;
+  background: var(--inset-panel-bg);
+  color: var(--inset-panel-ink);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  transition: background-color var(--transition);
+  border-top: 1px solid var(--inset-panel-border);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.hero-work-label::after {
+  content: '→';
+  color: var(--inset-panel-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
 }
 
 .hero-work-item:hover .hero-work-label {
-  background: var(--sage);
-  color: var(--on-sage);
+  background: var(--inset-panel-bg-hover);
+  color: var(--inset-panel-ink);
+}
+
+.hero-work-item:hover .hero-work-label::after {
+  color: var(--inset-panel-accent);
+  transform: translateX(3px);
 }
 
 /* ==========================================================================
@@ -1125,7 +1371,7 @@ code, pre, .font-mono {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   box-shadow: none;
-  z-index: 10;
+  z-index: 3;
   margin-top: auto;
   flex-shrink: 0;
 }
@@ -1230,11 +1476,11 @@ code, pre, .font-mono {
 }
 
 .btn.ghost:hover {
-  color: var(--on-terracotta);
+  color: var(--on-ink);
 }
 
 .btn.ghost:hover::before {
-  background: var(--terracotta);
+  background: var(--border-bold);
 }
 
 .btn.ghost:active {
@@ -1264,9 +1510,15 @@ code, pre, .font-mono {
   isolation: isolate;
   margin: 0;
   width: 100%;
-  background: transparent;
-  padding: var(--border-width);
-  filter: var(--card-shadow);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  padding: var(--bezel-pad);
+  clip-path: var(--chamfer-xl);
+  filter: none;
   aspect-ratio: 3 / 2;
 }
 
@@ -1274,9 +1526,9 @@ code, pre, .font-mono {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-md);
-  z-index: -1;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-xl-hairline);
+  z-index: 4;
   pointer-events: none;
 }
 
@@ -1284,13 +1536,13 @@ code, pre, .font-mono {
   display: block;
   width: 100%;
   height: 100%;
-  clip-path: var(--chamfer-md-inner);
+  clip-path: var(--chamfer-lg-inner);
   overflow: hidden;
   background: var(--surface-alt);
 }
 
 .project-hero-media > img {
-  clip-path: var(--chamfer-md-inner);
+  clip-path: var(--chamfer-lg-inner);
 }
 
 .project-hero-media img {
@@ -1392,9 +1644,9 @@ code, pre, .font-mono {
 /* ==========================================================================
    Continuous Angled Chamfered Containers (ZZZ Tactical HUD Panels)
    ========================================================================== */
-/* Panel (design system): the default container for information that is
-   read, not clicked. A chamfer-lg face lifted 2 to 4% over the page with a
-   1px hairline that follows the bevels. No bright frame, no hover. */
+/* Panel (design system): frosted chamfered glassmorphism outer collar around
+   a crisp solid architectural inner card. Flagship cards pair this with a
+   dark-smoked inset spec panel inside. */
 .highlight-card,
 .skill-group,
 .coursework-card,
@@ -1405,10 +1657,15 @@ code, pre, .font-mono {
 .pm-card {
   position: relative;
   isolation: isolate;
-  background: var(--surface-raised);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
   border: none;
-  padding: 1.75rem;
-  clip-path: var(--chamfer-card);
+  padding: calc(var(--bezel-pad) + 1.5rem);
+  clip-path: var(--chamfer-xl);
 }
 
 .highlight-card::after,
@@ -1422,9 +1679,9 @@ code, pre, .font-mono {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--hairline);
-  clip-path: var(--chamfer-lg-hairline);
-  z-index: 0;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-xl-hairline);
+  z-index: 2;
   pointer-events: none;
 }
 
@@ -1436,29 +1693,41 @@ code, pre, .font-mono {
 .arch-card::before,
 .firmware-card::before,
 .pm-card::before {
-  content: none;
+  content: '';
+  position: absolute;
+  inset: var(--bezel-pad);
+  background: var(--surface);
+  clip-path: var(--chamfer-lg);
+  z-index: -1;
+  pointer-events: none;
 }
 
-/* Card (design system): the framed chamfer-lg tile, kept for things you
-   click (project cards, downloads). 2px border-bold frame, surface face,
-   hard offset shadow in light mode; the frame turns sage on hover. */
+/* Card (design system): clickable chamfered tile wrapped in a frosted
+   glassmorphism outer collar; the outer rim and inner border turn terracotta
+   on hover. */
 .download-card {
   position: relative;
   isolation: isolate;
-  background: transparent;
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
   border: none;
-  padding: 1.75rem;
-  filter: var(--card-shadow);
-  transition: transform var(--transition-fast), filter var(--transition-fast);
+  padding: calc(var(--bezel-pad) + 1.5rem);
+  clip-path: var(--chamfer-xl);
+  filter: none;
+  transition: transform var(--transition-fast), background-color var(--transition), box-shadow var(--transition);
 }
 
 .download-card::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-card);
-  z-index: -2;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-xl-hairline);
+  z-index: 2;
   pointer-events: none;
   transition: background-color var(--transition);
 }
@@ -1466,21 +1735,22 @@ code, pre, .font-mono {
 .download-card::before {
   content: '';
   position: absolute;
-  inset: 2px;
+  inset: var(--bezel-pad);
   background: var(--surface);
-  clip-path: var(--chamfer-card-inner);
+  clip-path: var(--chamfer-lg);
   z-index: -1;
   pointer-events: none;
   transition: background-color var(--transition);
 }
 
 .download-card:hover {
-  transform: translate(-2px, -2px);
-  filter: var(--card-shadow-hover);
+  transform: translateY(-2px);
+  background-color: color-mix(in srgb, var(--accent) 18%, var(--bezel-glass));
+  box-shadow: inset 0 0 8px 2px var(--bezel-glass);
 }
 
 .download-card:hover::after {
-  background: var(--sage);
+  background: var(--bezel-rim-hover);
 }
 
 .download-card:hover::before {
@@ -1519,13 +1789,26 @@ code, pre, .font-mono {
 .firmware-badge,
 .eng-card-badge {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   color: var(--muted);
   text-transform: uppercase;
-  display: block;
-  margin-bottom: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
   font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.card-tag::before,
+.arch-tag::before,
+.firmware-badge::before,
+.eng-card-badge::before {
+  content: '//';
+  color: var(--terracotta);
 }
 
 /* Tech List & Focus List */
@@ -1562,6 +1845,37 @@ code, pre, .font-mono {
   font-size: 0.88rem;
   color: var(--muted);
   line-height: 1.5;
+}
+
+/* Flagship Highlight / Spec Cards: contrasting dark-smoked inset card */
+.highlight-card .tech-list {
+  position: relative;
+  isolation: isolate;
+  background: var(--inset-panel-bg);
+  clip-path: var(--chamfer-md);
+  padding: 1rem 1.15rem;
+}
+
+.highlight-card .tech-list::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--inset-panel-border);
+  clip-path: var(--chamfer-md-hairline);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.highlight-card .tech-list li {
+  border-bottom-color: var(--inset-panel-divider);
+}
+
+.highlight-card .tech-title {
+  color: var(--inset-panel-ink);
+}
+
+.highlight-card .tech-desc {
+  color: var(--inset-panel-muted);
 }
 
 /* ==========================================================================
@@ -1621,7 +1935,7 @@ code, pre, .font-mono {
 }
 
 .syn-fn {
-  color: #8bb85a; /* sage (dark theme value) */
+  color: #f4f5f7; /* bright frost */
   font-weight: 700;
 }
 
@@ -1743,32 +2057,70 @@ code, pre, .font-mono {
 }
 
 /* ==========================================================================
-   Project card (design system Card): media well on top, eyebrow with the
-   discipline, title, one or two sentences, a credit line and tool tags.
-   The whole card is one link. Frame and face are pseudo elements on the
-   link so the article can carry the hard shadow.
+   Project card (Formlabs-inspired Double-Bezel + Contrasting Inset Spec):
+   Frosted chamfered glassmorphism collar around a crisp solid architectural
+   card, housing a contrasting dark-smoked chamfered inset spec panel.
    ========================================================================== */
 .project-card {
   position: relative;
+  isolation: isolate;
   display: flex;
   width: 100%;
-  filter: var(--card-shadow);
-  transition: transform var(--transition-fast), filter var(--transition-fast);
+  padding: var(--bezel-pad);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  clip-path: var(--chamfer-xl);
+  filter: none;
+  transition: transform var(--transition-fast), background-color var(--transition);
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-xl-hairline);
+  z-index: 3;
+  pointer-events: none;
+  transition: background-color var(--transition);
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--chamfer-xl-collar);
+  -webkit-backdrop-filter: blur(2.5px);
+  backdrop-filter: blur(2.5px);
+  background-color: var(--glass-frost-overlay);
+  background-image: var(--glass-frost-texture);
+  background-size: 120px 120px;
+  background-repeat: repeat;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .project-card:hover {
-  transform: translate(-2px, -2px);
-  filter: var(--card-shadow-hover);
+  transform: translateY(-3px);
+  background-color: var(--bezel-glass-hover);
+}
+
+.project-card:hover::before {
+  background: var(--bezel-rim-hover);
 }
 
 .project-card:active {
-  transform: translate(1px, 1px);
-  filter: drop-shadow(1px 1px 0 var(--shadow-color));
+  transform: translateY(0);
 }
 
 .card-link-wrapper {
   position: relative;
   isolation: isolate;
+  z-index: 1;
   text-decoration: none;
   color: inherit;
   display: flex;
@@ -1777,6 +2129,11 @@ code, pre, .font-mono {
   flex: 1;
   width: 100%;
   padding: var(--space-6);
+  transition: filter var(--transition);
+}
+
+.project-card:hover .card-link-wrapper {
+  filter: drop-shadow(0 0 3px var(--bezel-glow-core)) drop-shadow(0 0 8px var(--bezel-glow-spread));
 }
 
 .card-link-wrapper:hover {
@@ -1787,7 +2144,7 @@ code, pre, .font-mono {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
+  background: var(--bezel-inner-rim);
   clip-path: var(--chamfer-card);
   z-index: -2;
   transition: background-color var(--transition);
@@ -1803,7 +2160,7 @@ code, pre, .font-mono {
 }
 
 .project-card:hover .card-link-wrapper::after {
-  background: var(--sage);
+  background: var(--accent);
 }
 
 .card-link-wrapper:focus-visible {
@@ -1824,12 +2181,12 @@ code, pre, .font-mono {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-bottom: var(--border-width) solid var(--border-bold);
+  border-bottom: var(--border-width) solid var(--bezel-inner-rim);
   transition: border-color var(--transition);
 }
 
 .project-card:hover .project-hero {
-  border-bottom-color: var(--sage);
+  border-bottom-color: var(--accent);
 }
 
 .project-hero picture {
@@ -1856,25 +2213,37 @@ code, pre, .font-mono {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: var(--border-bold);
+  background: var(--bezel-inner-rim);
   clip-path: polygon(evenodd, 14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px, 14px 0, 14.83px 2px, calc(100% - 14.83px) 2px, calc(100% - 2px) 14.83px, calc(100% - 2px) 100%, 2px 100%, 2px 14.83px, 14.83px 2px);
   transition: background-color var(--transition);
 }
 
 .project-card:hover .project-hero::after {
-  background: var(--sage);
+  background: var(--accent);
 }
 
-/* Discipline eyebrow above the title */
+/* Discipline eyebrow above the title: modular boxed technical chip */
 .project-card .project-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.55rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.3;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   margin: 0;
+}
+
+.project-card .project-tag::before {
+  content: '//';
+  color: var(--terracotta);
 }
 
 .project-card h3 {
@@ -1898,28 +2267,84 @@ code, pre, .font-mono {
   color: var(--ink);
 }
 
-.project-card .project-credit {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted-alt);
-  line-height: 1.45;
+/* Contrasting dark-smoked inset internal spec card inside project cards */
+.project-card-spec {
+  position: relative;
+  isolation: isolate;
   margin-top: auto;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border-subtle);
+  background: var(--inset-panel-bg);
+  clip-path: var(--chamfer-md);
+  padding: 0.8rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: background-color var(--transition);
 }
 
-/* Tools line: one mono line of tools, dot separated, under the credit */
+.project-card-spec::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--inset-panel-border);
+  clip-path: var(--chamfer-md-hairline);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.project-card:hover .project-card-spec {
+  background: var(--inset-panel-bg-hover);
+}
+
+.project-card .project-credit {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--inset-panel-ink);
+  line-height: 1.45;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--inset-panel-divider);
+}
+
+.project-spec-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Tools line: one mono line of tools, dot separated, inside the inset spec card */
 .project-card .project-stack {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 400;
   letter-spacing: 0.02em;
-  line-height: 1.5;
-  color: var(--muted);
-  margin: calc(-1 * var(--space-1)) 0 0;
+  line-height: 1.45;
+  color: var(--inset-panel-muted);
+  margin: 0;
+}
+
+.project-card-spec .stack-sep {
+  color: var(--inset-panel-slash);
+}
+
+.project-card-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--inset-panel-muted);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.project-card:hover .project-card-arrow {
+  color: var(--inset-panel-accent);
+  transform: translateX(4px);
 }
 
 .stack-sep {
@@ -1966,7 +2391,7 @@ code, pre, .font-mono {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  padding: 1.5rem;
+  padding: calc(var(--bezel-pad) + 1.35rem);
 }
 
 .course-card-top {
@@ -1978,12 +2403,23 @@ code, pre, .font-mono {
 }
 
 .course-group-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.5rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   color: var(--muted);
   font-weight: 700;
   text-transform: uppercase;
+}
+
+.course-group-tag::before {
+  content: '//';
+  color: var(--terracotta);
 }
 
 .coursework-card .course-group-title {
@@ -1993,17 +2429,30 @@ code, pre, .font-mono {
   line-height: 1.25;
   color: var(--ink);
   margin: 0;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 0.5rem;
 }
 
 .course-item-list {
+  position: relative;
+  isolation: isolate;
   list-style: none;
-  padding: 0;
+  padding: 0.95rem 1.1rem;
   margin: 0;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  background: var(--inset-subtle-bg);
+  clip-path: var(--chamfer-md);
+}
+
+.course-item-list::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--inset-subtle-border);
+  clip-path: var(--chamfer-md-hairline);
+  z-index: 2;
+  pointer-events: none;
 }
 
 .course-item {
@@ -2203,12 +2652,26 @@ code, pre, .font-mono {
 }
 
 .skill-list {
+  position: relative;
+  isolation: isolate;
   list-style: none;
-  padding-left: 0;
+  padding: 0.95rem 1.1rem;
   margin: 1rem 0 0 0;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  background: var(--inset-subtle-bg);
+  clip-path: var(--chamfer-md);
+}
+
+.skill-list::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--inset-subtle-border);
+  clip-path: var(--chamfer-md-hairline);
+  z-index: 2;
+  pointer-events: none;
 }
 
 .skill-list li {
@@ -2220,7 +2683,7 @@ code, pre, .font-mono {
 .skill-cat {
   font-family: var(--font-mono);
   font-weight: 700;
-  color: var(--accent-lime);
+  color: var(--ink-strong);
   display: inline;
   margin-right: 0.35rem;
   font-size: 0.82rem;
@@ -2257,7 +2720,7 @@ code, pre, .font-mono {
   background: transparent;
   border: none;
   font-size: 0.82rem;
-  color: var(--accent-lime);
+  color: var(--ink);
   font-family: var(--font-mono);
   font-weight: 700;
   filter: var(--card-shadow);
@@ -2296,22 +2759,29 @@ code, pre, .font-mono {
 .contact-form {
   position: relative;
   isolation: isolate;
-  background: transparent;
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
   border: none;
-  padding: 2rem;
+  padding: calc(var(--bezel-pad) + 1.65rem);
+  clip-path: var(--chamfer-xl);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  filter: var(--card-shadow);
+  filter: none;
+  transition: background-color var(--transition), box-shadow var(--transition);
 }
 
 .contact-form::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-card);
-  z-index: -2;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-xl-hairline);
+  z-index: 2;
   pointer-events: none;
   transition: background-color var(--transition);
 }
@@ -2319,15 +2789,20 @@ code, pre, .font-mono {
 .contact-form::before {
   content: '';
   position: absolute;
-  inset: var(--border-width);
+  inset: var(--bezel-pad);
   background: var(--surface-card);
-  clip-path: var(--chamfer-card-inner);
+  clip-path: var(--chamfer-lg);
   z-index: -1;
   pointer-events: none;
 }
 
+.contact-form:focus-within {
+  background-color: color-mix(in srgb, var(--accent) 18%, var(--bezel-glass));
+  box-shadow: inset 0 0 8px 2px var(--bezel-glass);
+}
+
 .contact-form:focus-within::after {
-  background: var(--sage);
+  background: var(--bezel-rim-hover);
 }
 
 .contact-form > * {
@@ -2462,38 +2937,50 @@ code, pre, .font-mono {
   text-decoration: underline;
 }
 
-/* Schematic & Manifest Tables (BOM / Analysis) - Full 2-Layer Chamfer Frame */
+/* Schematic & Manifest Tables (BOM / Analysis) - Frosted Glass Bezel Frame */
 .table-frame {
   position: relative;
   isolation: isolate;
-  background: transparent;
-  padding: var(--border-width);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  padding: var(--bezel-pad);
   margin-top: 1.5rem;
-  filter: var(--card-shadow);
+  clip-path: var(--chamfer-xl);
+  filter: none;
   width: 100%;
   box-sizing: border-box;
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .table-frame::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-card);
-  z-index: -1;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-xl-hairline);
+  z-index: 2;
   pointer-events: none;
   transition: background-color var(--transition-fast);
 }
 
+.table-frame:hover {
+  background-color: color-mix(in srgb, var(--accent) 18%, var(--bezel-glass));
+  box-shadow: inset 0 0 8px 2px var(--bezel-glass);
+}
+
 .table-frame:hover::after {
-  background: var(--sage);
+  background: var(--bezel-rim-hover);
 }
 
 .table-container {
   overflow-x: auto;
   position: relative;
   background: var(--surface);
-  clip-path: var(--chamfer-card-inner);
+  clip-path: var(--chamfer-lg);
   width: 100%;
   box-sizing: border-box;
   z-index: 1;
@@ -2791,12 +3278,18 @@ figure,
   margin: 0;
   position: relative;
   isolation: isolate;
-  background: transparent;
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
   border: none;
   cursor: zoom-in;
-  padding: 0.65rem;
-  filter: var(--card-shadow);
-  transition: transform var(--transition-fast), filter var(--transition-fast);
+  padding: calc(var(--bezel-pad) + 0.5rem);
+  clip-path: var(--chamfer-xl);
+  filter: none;
+  transition: transform var(--transition-fast), background-color var(--transition), box-shadow var(--transition);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2824,9 +3317,9 @@ figure::after,
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-card);
-  z-index: -2;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-xl-hairline);
+  z-index: 2;
   pointer-events: none;
   transition: background-color var(--transition);
 }
@@ -2839,9 +3332,9 @@ figure::before,
 .two-col-grid figure::before {
   content: '';
   position: absolute;
-  inset: var(--border-width);
+  inset: var(--bezel-pad);
   background: var(--surface);
-  clip-path: var(--chamfer-card-inner);
+  clip-path: var(--chamfer-lg);
   z-index: -1;
   pointer-events: none;
   transition: background-color var(--transition);
@@ -2853,8 +3346,9 @@ figure:hover,
 .tech-figure:hover,
 .overview-media figure:hover,
 .two-col-grid figure:hover {
-  transform: translate(-2px, -2px);
-  filter: var(--card-shadow-hover);
+  transform: translateY(-2px);
+  background-color: color-mix(in srgb, var(--accent) 18%, var(--bezel-glass));
+  box-shadow: inset 0 0 8px 2px var(--bezel-glass);
 }
 
 figure:hover::after,
@@ -2863,7 +3357,7 @@ figure:hover::after,
 .tech-figure:hover::after,
 .overview-media figure:hover::after,
 .two-col-grid figure:hover::after {
-  background: var(--sage);
+  background: var(--bezel-rim-hover);
 }
 
 figure:hover::before,
@@ -3410,11 +3904,11 @@ figcaption,
 
 /* Footer */
 .site-footer {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--seam-line);
   background: var(--surface);
   padding: 2.5rem 0;
   position: relative;
-  z-index: 10;
+  z-index: 5;
 }
 
 .footer-inner {
@@ -3620,6 +4114,11 @@ figcaption,
     width: 100%;
   }
 
+  .hero-visual:has(.hero-work),
+  .hero-3d-visual {
+    padding: 10px;
+  }
+
   .hero-work {
     gap: 0.5rem;
   }
@@ -3645,6 +4144,12 @@ figcaption,
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --chassis-inset: 0.5rem;
   }
 }
 /* ==========================================================================
@@ -3731,17 +4236,24 @@ figcaption,
   isolation: isolate;
   width: 100%;
   aspect-ratio: 16 / 9;
-  padding: var(--border-width);
-  filter: var(--card-shadow);
+  padding: var(--bezel-pad);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  clip-path: var(--chamfer-xl);
+  filter: none;
 }
 
 .video-frame::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-md);
-  z-index: -1;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-xl-hairline);
+  z-index: 2;
   pointer-events: none;
 }
 
@@ -3750,7 +4262,7 @@ figcaption,
   width: 100%;
   height: 100%;
   border: 0;
-  clip-path: var(--chamfer-md-inner);
+  clip-path: var(--chamfer-lg);
   background: var(--charcoal);
 }
 
@@ -3829,9 +4341,15 @@ figure.tech-figure--spaced,
   max-width: 680px;
   max-height: calc(100vh - 3rem);
   overflow-y: auto;
-  padding: 2rem;
-  background: transparent;
-  filter: var(--card-shadow);
+  padding: calc(var(--bezel-pad) + 1.65rem);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  clip-path: var(--chamfer-xl);
+  filter: none;
   animation: resumeModalIn 180ms cubic-bezier(0.05, 0.9, 0.2, 1) both;
 }
 
@@ -3839,18 +4357,18 @@ figure.tech-figure--spaced,
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-card);
-  z-index: -2;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-xl-hairline);
+  z-index: 2;
   pointer-events: none;
 }
 
 .resume-modal-dialog::before {
   content: '';
   position: absolute;
-  inset: 2px;
+  inset: var(--bezel-pad);
   background: var(--surface);
-  clip-path: var(--chamfer-card-inner);
+  clip-path: var(--chamfer-lg);
   z-index: -1;
   pointer-events: none;
 }
@@ -4084,21 +4602,27 @@ figure img[tabindex="0"]:focus-visible {
   flex-direction: column;
   justify-content: center;
   gap: 0.35rem;
-  padding: 1.15rem 1.35rem;
-  background: transparent;
+  padding: calc(var(--bezel-pad-sm) + 1rem) calc(var(--bezel-pad-sm) + 1.2rem);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  clip-path: var(--chamfer-bezel-sm);
   color: var(--ink);
   text-decoration: none;
-  filter: var(--card-shadow);
-  transition: transform var(--transition-fast), filter var(--transition-fast);
+  filter: none;
+  transition: transform var(--transition-fast), background-color var(--transition), box-shadow var(--transition);
 }
 
 .project-pager-card::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-md);
-  z-index: -2;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-bezel-sm-hairline);
+  z-index: 2;
   pointer-events: none;
   transition: background-color var(--transition);
 }
@@ -4106,9 +4630,9 @@ figure img[tabindex="0"]:focus-visible {
 .project-pager-card::before {
   content: '';
   position: absolute;
-  inset: var(--border-width);
+  inset: var(--bezel-pad-sm);
   background: var(--surface);
-  clip-path: var(--chamfer-md-inner);
+  clip-path: var(--chamfer-md);
   z-index: -1;
   pointer-events: none;
   transition: background-color var(--transition);
@@ -4116,12 +4640,13 @@ figure img[tabindex="0"]:focus-visible {
 
 .project-pager-card:hover {
   color: var(--ink);
-  transform: translate(-2px, -2px);
-  filter: var(--card-shadow-hover);
+  transform: translateY(-2px);
+  background-color: color-mix(in srgb, var(--accent) 18%, var(--bezel-glass));
+  box-shadow: inset 0 0 8px 2px var(--bezel-glass);
 }
 
 .project-pager-card:hover::after {
-  background: var(--sage);
+  background: var(--bezel-rim-hover);
 }
 
 .project-pager-card:hover::before {
@@ -4237,7 +4762,7 @@ figure img[tabindex="0"]:focus-visible {
   }
 
   .hero-visual-stack .highlight-card {
-    padding: 1.15rem 1.35rem 1.25rem;
+    padding: calc(var(--bezel-pad) + 1.05rem) calc(var(--bezel-pad) + 1.2rem) calc(var(--bezel-pad) + 1.15rem);
   }
 
   .hero-visual-stack .card-header {
@@ -4253,6 +4778,7 @@ figure img[tabindex="0"]:focus-visible {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.65rem 1.25rem;
+    padding: 0.85rem 1rem;
   }
 
   .hero-visual-stack .tech-list li {
@@ -4344,7 +4870,14 @@ figure img[tabindex="0"]:focus-visible {
   width: 100%;
   aspect-ratio: 6 / 5;
   max-height: 72vh;
-  filter: var(--card-shadow);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  clip-path: var(--chamfer-xl);
+  filter: none;
 }
 
 :root[data-theme="dark"] .model-viewer {
@@ -4366,18 +4899,19 @@ figure img[tabindex="0"]:focus-visible {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-card);
-  z-index: 0;
+  background: var(--bezel-rim);
+  clip-path: var(--chamfer-xl-hairline);
+  z-index: 4;
   pointer-events: none;
 }
 
 .model-viewer-stage,
 .model-viewer-fallback {
   position: absolute;
-  inset: var(--border-width);
-  clip-path: var(--chamfer-card-inner);
+  inset: var(--bezel-pad);
+  clip-path: var(--chamfer-lg);
   overflow: hidden;
+  border: 1px solid var(--bezel-inner-rim);
 }
 
 .model-viewer-stage {
@@ -4458,12 +4992,12 @@ figure img[tabindex="0"]:focus-visible {
 .model-viewer-dot {
   width: 7px;
   height: 7px;
-  background: var(--terracotta);
+  background: var(--muted);
   clip-path: polygon(2px 0, 100% 0, 100% calc(100% - 2px), calc(100% - 2px) 100%, 0 100%, 0 2px);
 }
 
 .model-viewer.is-loaded .model-viewer-dot {
-  background: var(--sage);
+  background: var(--terracotta);
 }
 
 .model-viewer-tools {
@@ -4693,6 +5227,7 @@ figure img[tabindex="0"]:focus-visible {
   width: 100%;
   height: 100%;
   background: var(--bg);
+  clip-path: none;
   filter: none;
 }
 
@@ -4704,14 +5239,14 @@ figure img[tabindex="0"]:focus-visible {
 
 .model-viewer:fullscreen::before,
 .model-viewer.is-expanded::before {
-  clip-path: none;
-  background: var(--bg);
+  display: none;
 }
 
 .model-viewer:fullscreen .model-viewer-stage,
 .model-viewer.is-expanded .model-viewer-stage {
   inset: 0;
   clip-path: none;
+  border: none;
 }
 
 html.model-viewer-open {
@@ -4726,23 +5261,18 @@ html.model-viewer-open {
   }
 }
 
-/* Chamfer ring overlays: the frame's 2px bevelled border is redrawn on top of
-   the image, so an image that reaches the corners can never hide a bevel or
-   leave an anti-aliasing seam between image and frame. */
-.hero-work-item::before,
+/* Chamfer ring overlays: the inner card's bevelled border is redrawn on top
+   of the image, inset inside its frosted glass bezel, so an image that reaches
+   the corners can never hide a bevel or leave an anti-aliasing seam. */
 .project-hero-media::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-md-ring);
+  inset: var(--bezel-pad);
+  background: var(--bezel-inner-rim);
+  clip-path: var(--chamfer-lg-ring);
   pointer-events: none;
   z-index: 3;
   transition: background-color var(--transition);
-}
-
-.hero-work-item:hover::before {
-  background: var(--sage);
 }
 
 figure picture::after,

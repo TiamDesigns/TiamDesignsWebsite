@@ -111,4 +111,34 @@ describe('Site quality guards', () => {
     expect(stylesCss).toMatch(/\.overview-media[\s\S]*?display:\s*flex;[\s\S]*?gap:\s*1\.75rem;/);
     expect(stylesCss).toMatch(/\.overview-media\s+figure\.tech-figure--spaced/);
   });
+
+  it('removes green palette literals from CSS and hero canvas script', () => {
+    const heroCanvasJs = fs.readFileSync(path.join(root, 'assets', 'hero-canvas.js'), 'utf8');
+    expect(stylesCss).not.toMatch(/#(4d7030|3d5926|31491e|8bb85a|9cc86b|7aa64b)\b/i);
+    expect(heroCanvasJs).not.toMatch(/77,\s*112,\s*48|139,\s*184,\s*90/);
+  });
+
+  it('defines structural chassis rails, hex fasteners, glassmorphism bezels, and inset panel tokens', () => {
+    expect(stylesCss).toContain('--seam-line:');
+    expect(stylesCss).toContain('--hex-fastener:');
+    expect(stylesCss).toContain('--bezel-glass:');
+    expect(stylesCss).toContain('--glass-frost-texture:');
+    expect(stylesCss).toContain('--bezel-glow-core:');
+    expect(stylesCss).toContain('--chamfer-xl-collar:');
+    expect(stylesCss).toContain('--inset-panel-bg:');
+    expect(stylesCss).toContain('--chamfer-xl:');
+    expect(stylesCss).toMatch(/\.section::before,\s*\.site-footer::before/);
+    expect(stylesCss).toMatch(/\.section::after,\s*\.site-footer::after/);
+  });
+
+  it('wraps every home project card metadata block in a contrasting inset spec card', () => {
+    const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    document.documentElement.innerHTML = indexHtml;
+    const cards = document.querySelectorAll('.project-card');
+    expect(cards.length).toBe(5);
+    cards.forEach((card) => {
+      expect(card.querySelector('.project-card-spec')).not.toBeNull();
+      expect(card.querySelector('.project-card-arrow')).not.toBeNull();
+    });
+  });
 });

@@ -8,7 +8,7 @@ description: Guidelines and patterns for designing and updating Tiam Designs har
 Use this workspace skill when updating pages, adding project case studies, or styling components on `tiamdesigns.com`.
 
 ## 1. Brand & Aesthetic
-- **Look:** Warm, technical workshop — cool grey paper (`#ebedf0`) by default, dark charcoal (`#12161f`) in dark mode, sage actions, terracotta highlights, 45° chamfered corners (never rounded), and hard unblurred offset shadows.
+- **Look:** Warm, precision-machined hardware workshop — cool grey paper (`#ebedf0`) by default, dark charcoal (`#12161f`) in dark mode, monochrome ink/frost surfaces with terracotta as the single brand accent (no green), 45° chamfered corners (never rounded), frosted glassmorphism outer bezels, contrasting dark-smoked inset spec panels, and a screwed-together structural chassis with vertical rails and hex socket fasteners.
 - **Lockup:** Live-text `TIAM // DESIGNS` (`Inter 800` + `JetBrains Mono 700` at equal type size, mark at `1.6×` type size, slashes in `terracotta`). No glows, gradients, or skews.
 - **Positioning:** Balance **UX, IxD, Industrial Design, HCI** (user research, ergonomics, usability testing, journey mapping, Figma prototypes, physical interaction) alongside **Electrical Engineering** (PCBs, KiCad, embedded C/C++, firmware, digital logic/Verilog).
 
@@ -16,24 +16,31 @@ Use this workspace skill when updating pages, adding project case studies, or st
 - **Light (`:root`):**
   - `--bg`: `#ebedf0`, `--bg-subtle`: `#f4f5f7`, `--surface`: `#ffffff`, `--surface-alt`: `#e1e5eb`
   - `--ink`: `#12161f`, `--ink-strong`: `#090a0d`, `--muted`: `#4e5564`, `--muted-alt`: `#5f6676`
-  - `--sage`: `#4d7030`, `--on-sage`: `#ffffff`, `--terracotta`: `#ad4314`, `--cyan`: `#1e7d91`, `--crimson`: `#b32a28`
+  - `--terracotta` (`--accent`): `#ad4314`, `--terracotta-hover`: `#92370f`, `--on-terracotta`: `#ffffff`, `--cyan`: `#196e80`, `--crimson`: `#b32a28`
   - `--border-bold`: `#12161f`, `--shadow-hard`: `4px 4px 0 #12161f`
+  - `--bezel-glass`: `rgba(18, 22, 31, 0.085)`, `--inset-panel-bg`: `rgba(24, 29, 39, 0.9)`, `--seam-line`: `rgba(18, 22, 31, 0.13)`
 - **Dark (`[data-theme="dark"]` & OS dark fallback):**
   - `--bg`: `#12161f`, `--bg-subtle`: `#171c27`, `--surface`: `#1e2430`, `--surface-alt`: `#262d3b`
-  - `--ink`: `#f6efe4`, `--ink-strong`: `#ffffff`, `--muted`: `#9aa3b2`, `--muted-alt`: `#a7afbd`
-  - `--sage`: `#8bb85a`, `--on-sage`: `#12161f`, `--terracotta`: `#e58a5e`, `--cyan`: `#5fb3c4`, `--crimson`: `#ef7a72`
-  - `--border-bold`: `#f6efe4`, `--card-shadow`: `none` (the cream `border-bold` frame carries card edges in dark mode).
+  - `--ink`: `#e6eaf0`, `--ink-strong`: `#e6eaf0`, `--muted`: `#9aa3b2`, `--muted-alt`: `#a7afbd`
+  - `--terracotta` (`--accent`): `#e58a5e`, `--terracotta-hover`: `#eda07a`, `--on-terracotta`: `#12161f`, `--cyan`: `#5fb3c4`, `--crimson`: `#ef7a72`
+  - `--border-bold`: `#e6eaf0`, `--card-shadow`: `none` (frosted glass bezels + hairline rims carry card edges in dark mode).
+  - `--bezel-glass`: `rgba(230, 234, 240, 0.11)`, `--inset-panel-bg`: `rgba(10, 13, 19, 0.84)`, `--seam-line`: `rgba(230, 234, 240, 0.13)`
 
 ## 3. Typography & Layout
 - **Fonts:** `Inter` (`400, 700, 800, 900`) for headings/body and `JetBrains Mono` (`400, 700, 800`) for eyebrows, buttons, tags, and code.
 - **Section titles:** Mono eyebrow (`01 // 08` for real case-study sequences; plain word for unrelated home sections) over an uppercase `Inter 800` `<h2>` of **4 words or fewer** with a trailing `2px` rule.
 - **Container:** `--container: 1200px`, `--header-max: 960px`, `--space-section: 80px`, `--border-width: 2px`.
+- **Structural Chassis:** `.section` and `.site-footer` carry a `1px` `--seam-line` horizontal top seam, `1px` vertical rails at `--chassis-inset` (`::before`), and `20px` hex socket cap screws (`--hex-fastener` on `::after`) centered on the left/right rail-seam intersections. `.hero` carries matching vertical rails fading from the top.
 
-## 4. Chamfer Geometry, Outlines & Image Rules
-- **Two-Layer Chamfer Frame (Mandatory for outlined or shadowed chamfer boxes):**
+## 4. Chamfer Geometry, Glass Bezels & Image Rules
+- **Double-Bezel Chamfer Shell & Concentric Geometry:**
+  - Cards, panels, figures, forms, and the 3D viewer use an outer frosted translucent glassmorphism collar (`--bezel-pad: 7px`, `--chamfer-xl` 18px outer cut, `backdrop-filter: blur(14px)` + 1px `--chamfer-xl-hairline` rim) wrapping a concentric `--chamfer-lg` (14px) inner surface card (`18 - 0.5858 * 7 = 13.9px ≈ 14px`). Compact variants use `--bezel-pad-sm: 5px` + `--chamfer-bezel-sm` (13px) around `--chamfer-md` (10px).
+  - Never combine `filter: drop-shadow(...)` on an ancestor with `backdrop-filter: blur(...)` inside it — CSS filter creates a backdrop root that disables blur. Keep `--shadow-hard` for primary action buttons.
+  - Flagship cards (`.project-card-spec` inside `.project-card` and `.highlight-card .tech-list`) house a contrasting dark-smoked chamfered inset internal card (`--inset-panel-bg`, `--chamfer-md`), while secondary info panels (`.course-item-list`, `.skill-list`) use `--inset-subtle-bg`.
+  - Home `.hero-visual:has(.hero-work)` and `.hero-3d-visual` frame hardware showcases with 2px L-shaped viewfinder corner brackets.
+- **Two-Layer Chamfer Frame (For solid bordered chamfer elements without glass bezels):**
   - Never combine CSS `border` or `box-shadow` directly on an element with `clip-path` — `clip-path` slices away rectangular borders on the 45° diagonals and cuts off `box-shadow`.
-  - Instead, set `position: relative; isolation: isolate;` on the host element with `filter: var(--card-shadow)`, place the outer border on `::after` (`inset: 0; background: var(--border-bold); clip-path: var(--chamfer-*); z-index: -2;`) and the inner face on `::before` or an inner wrapper (`inset: 2px; clip-path: var(--chamfer-*-inner);`).
-  - Use `c - 1.17px` for `2px` inner chamfer polygon cuts (`4.83px`, `8.83px`, `12.83px`) and `c - 0.59px` (`5.41px`) for `1px` frames so diagonal borders stay uniform around every corner.
+  - Instead, set `position: relative; isolation: isolate;` on the host element, place the outer border on `::after`, and the inner face on `::before` or an inner wrapper. Use `c - 1.17px` for `2px` inner chamfer cuts (`4.83px`, `8.83px`, `12.83px`) and `c - 0.59px` (`5.41px`) for `1px` frames.
 - **Full-Bleed Images:**
   - Card thumbnails and hero project cards must use `object-fit: cover` inside chamfered inner containers so there is zero white letterbox blank space.
   - Diagrams, graphs, and mobile UI captures use `aspect-ratio: auto` so their frames hug natural proportions with no dead gaps.

@@ -62,10 +62,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const ctx = canvas.getContext('2d', { alpha: true });
 
-    // Palette follows the design system theme: ink nodes and sage mouse links.
+    // Palette follows the design system theme: ink nodes and terracotta mouse links.
     const PALETTES = {
-        light: { node: '18, 22, 31', link: '18, 22, 31', accent: '77, 112, 48' },
-        dark: { node: '230, 234, 240', link: '230, 234, 240', accent: '139, 184, 90' }
+        light: { node: '18, 22, 31', link: '18, 22, 31', accent: '173, 67, 20' },
+        dark: { node: '230, 234, 240', link: '230, 234, 240', accent: '229, 138, 94' }
     };
     const colorSchemeMedia = typeof window.matchMedia === 'function'
         ? window.matchMedia('(prefers-color-scheme: dark)')
