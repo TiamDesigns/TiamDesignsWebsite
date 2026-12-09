@@ -168,4 +168,26 @@ describe('Site quality guards', () => {
     });
     expect(stylesCss).not.toMatch(/figure\s+picture[\s\S]*?background:\s*var\(--border-bold\)/);
   });
+
+  it('uses one unified bright orange (#e45a1e) across themes, hero canvas, and favicon', () => {
+    const heroCanvasJs = fs.readFileSync(path.join(root, 'assets', 'hero-canvas.js'), 'utf8');
+    const faviconSvg = fs.readFileSync(path.join(root, 'assets', 'favicon.svg'), 'utf8');
+    expect(stylesCss).toMatch(/--terracotta:\s*#e45a1e;/);
+    expect(stylesCss).not.toMatch(/--terracotta:\s*#(ad4314|e58a5e);/i);
+    expect(heroCanvasJs).toContain("accent: '228, 90, 30'");
+    expect(faviconSvg).toContain('#e45a1e');
+  });
+
+  it('preserves full 8-sided chamfered outer rims without rectangular inset borders on glass bezels', () => {
+    expect(stylesCss).not.toMatch(/\.hero-work-item::after\s*\{[^}]*box-shadow:\s*inset/);
+    expect(stylesCss).not.toMatch(/figure::after[\s\S]*?box-shadow:\s*inset/);
+    expect(stylesCss).not.toMatch(/\.model-viewer-stage,\s*\.model-viewer-fallback\s*\{[^}]*border:\s*1px/);
+  });
+
+  it('animates all five project hero backgrounds subtly and respects prefers-reduced-motion', () => {
+    ['heroSubwayTrack', 'heroTitanGrid', 'heroLockableArc', 'heroDachshundTrace', 'heroThesisContour'].forEach((kf) => {
+      expect(stylesCss).toMatch(new RegExp(`@keyframes\\s+${kf}\\b`));
+    });
+    expect(stylesCss).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.hero--sample-subway::before/);
+  });
 });
