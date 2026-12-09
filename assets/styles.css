@@ -56,7 +56,11 @@
 
   /* Formlabs-inspired structural chassis & double-bezel glassmorphism tokens */
   --seam-line: rgba(18, 22, 31, 0.13);
-  --chassis-inset: max(0.75rem, calc(50% - var(--container) / 2));
+  --chassis-inset: max(1rem, calc(50% - var(--container) / 2 - 2.75rem));
+  --hero-bg-ink: rgba(18, 22, 31, 0.14);
+  --hero-bg-ink-soft: rgba(18, 22, 31, 0.05);
+  --hero-bg-accent: rgba(173, 67, 20, 0.34);
+  --hero-bg-accent-soft: rgba(173, 67, 20, 0.12);
   --hex-fastener: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='%23ebedf0' stroke='%23b5bcc8' stroke-width='1'/%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23ffffff' stroke-opacity='0.7' stroke-width='0.75'/%3E%3Cpolygon points='10,5.2 14.16,7.6 14.16,12.4 10,14.8 5.84,12.4 5.84,7.6' fill='%23cfd4dc' stroke='%238c94a3' stroke-width='0.85' stroke-linejoin='miter'/%3E%3C/svg%3E");
   --bezel-pad: 7px;
   --bezel-pad-sm: 5px;
@@ -65,8 +69,9 @@
   --bezel-rim: rgba(18, 22, 31, 0.28);
   --bezel-rim-hover: rgba(173, 67, 20, 0.44);
   --bezel-inner-rim: rgba(18, 22, 31, 0.18);
-  --bezel-glow-core: rgba(173, 67, 20, 0.72);
-  --bezel-glow-spread: rgba(173, 67, 20, 0.42);
+  --bezel-inner-hover: rgba(173, 67, 20, 0.72);
+  --bezel-glow-core: rgba(173, 67, 20, 0.55);
+  --bezel-glow-spread: rgba(173, 67, 20, 0.34);
   --glass-frost-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
   --glass-frost-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(18, 22, 31, 0.08) 100%);
   --glass-frost-overlay: rgba(255, 255, 255, 0.12);
@@ -135,9 +140,11 @@
   --chamfer-md-hairline: polygon(evenodd, 10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px, 10px 0, 10.41px 1px, calc(100% - 10.41px) 1px, calc(100% - 1px) 10.41px, calc(100% - 1px) calc(100% - 10.41px), calc(100% - 10.41px) calc(100% - 1px), 10.41px calc(100% - 1px), 1px calc(100% - 10.41px), 1px 10.41px, 10.41px 1px);
   --chamfer-bezel-sm: polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px);
   --chamfer-bezel-sm-hairline: polygon(evenodd, 13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px, 13px 0, 13.41px 1px, calc(100% - 13.41px) 1px, calc(100% - 1px) 13.41px, calc(100% - 1px) calc(100% - 13.41px), calc(100% - 13.41px) calc(100% - 1px), 13.41px calc(100% - 1px), 1px calc(100% - 13.41px), 1px 13.41px, 13.41px 1px);
+  --chamfer-bezel-sm-collar: polygon(evenodd, 13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px, 13px 0, 15.07px 5px, calc(100% - 15.07px) 5px, calc(100% - 5px) 15.07px, calc(100% - 5px) calc(100% - 15.07px), calc(100% - 15.07px) calc(100% - 5px), 15.07px calc(100% - 5px), 5px calc(100% - 15.07px), 5px 15.07px, 15.07px 5px);
   --chamfer-lg: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
   --chamfer-lg-inner: polygon(12.83px 0, calc(100% - 12.83px) 0, 100% 12.83px, 100% calc(100% - 12.83px), calc(100% - 12.83px) 100%, 12.83px 100%, 0 calc(100% - 12.83px), 0 12.83px);
   --chamfer-lg-top-inner: polygon(12.83px 0, calc(100% - 12.83px) 0, 100% 12.83px, 100% 100%, 0 100%, 0 12.83px);
+  --chamfer-lg-bottom-inner: polygon(0 0, 100% 0, 100% calc(100% - 12.83px), calc(100% - 12.83px) 100%, 12.83px 100%, 0 calc(100% - 12.83px));
   --chamfer-xl: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
   --chamfer-xl-hairline: polygon(evenodd, 18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px, 18px 0, 18.41px 1px, calc(100% - 18.41px) 1px, calc(100% - 1px) 18.41px, calc(100% - 1px) calc(100% - 18.41px), calc(100% - 18.41px) calc(100% - 1px), 18.41px calc(100% - 1px), 1px calc(100% - 18.41px), 1px 18.41px, 18.41px 1px);
   --chamfer-xl-collar: polygon(evenodd, 18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px, 18px 0, 20.9px 7px, calc(100% - 20.9px) 7px, calc(100% - 7px) 20.9px, calc(100% - 7px) calc(100% - 20.9px), calc(100% - 20.9px) calc(100% - 7px), 20.9px calc(100% - 7px), 7px calc(100% - 20.9px), 7px 20.9px, 20.9px 7px);
@@ -214,14 +221,19 @@
     --scrollbar: #4e5564;
     --overlay: rgba(5, 7, 10, 0.9);
     --seam-line: rgba(230, 234, 240, 0.13);
+    --hero-bg-ink: rgba(230, 234, 240, 0.16);
+    --hero-bg-ink-soft: rgba(230, 234, 240, 0.05);
+    --hero-bg-accent: rgba(229, 138, 94, 0.38);
+    --hero-bg-accent-soft: rgba(229, 138, 94, 0.14);
     --hex-fastener: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='%23171c27' stroke='%23434d61' stroke-width='1'/%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23e6eaf0' stroke-opacity='0.1' stroke-width='0.75'/%3E%3Cpolygon points='10,5.2 14.16,7.6 14.16,12.4 10,14.8 5.84,12.4 5.84,7.6' fill='%230b0e14' stroke='%23374154' stroke-width='0.85' stroke-linejoin='miter'/%3E%3C/svg%3E");
     --bezel-glass: rgba(230, 234, 240, 0.11);
     --bezel-glass-hover: rgba(230, 234, 240, 0.13);
     --bezel-rim: rgba(230, 234, 240, 0.22);
     --bezel-rim-hover: rgba(229, 138, 94, 0.48);
     --bezel-inner-rim: rgba(230, 234, 240, 0.16);
-    --bezel-glow-core: rgba(229, 138, 94, 0.75);
-    --bezel-glow-spread: rgba(229, 138, 94, 0.4);
+    --bezel-inner-hover: rgba(229, 138, 94, 0.78);
+    --bezel-glow-core: rgba(229, 138, 94, 0.58);
+    --bezel-glow-spread: rgba(229, 138, 94, 0.32);
     --glass-frost-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.2'/%3E%3C/svg%3E");
     --glass-frost-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(0, 0, 0, 0.18) 100%);
     --glass-frost-overlay: rgba(230, 234, 240, 0.06);
@@ -283,14 +295,19 @@
   --scrollbar: #4e5564;
   --overlay: rgba(5, 7, 10, 0.9);
   --seam-line: rgba(230, 234, 240, 0.13);
+  --hero-bg-ink: rgba(230, 234, 240, 0.16);
+  --hero-bg-ink-soft: rgba(230, 234, 240, 0.05);
+  --hero-bg-accent: rgba(229, 138, 94, 0.38);
+  --hero-bg-accent-soft: rgba(229, 138, 94, 0.14);
   --hex-fastener: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='%23171c27' stroke='%23434d61' stroke-width='1'/%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23e6eaf0' stroke-opacity='0.1' stroke-width='0.75'/%3E%3Cpolygon points='10,5.2 14.16,7.6 14.16,12.4 10,14.8 5.84,12.4 5.84,7.6' fill='%230b0e14' stroke='%23374154' stroke-width='0.85' stroke-linejoin='miter'/%3E%3C/svg%3E");
   --bezel-glass: rgba(230, 234, 240, 0.11);
   --bezel-glass-hover: rgba(230, 234, 240, 0.13);
   --bezel-rim: rgba(230, 234, 240, 0.22);
   --bezel-rim-hover: rgba(229, 138, 94, 0.48);
   --bezel-inner-rim: rgba(230, 234, 240, 0.16);
-  --bezel-glow-core: rgba(229, 138, 94, 0.75);
-  --bezel-glow-spread: rgba(229, 138, 94, 0.4);
+  --bezel-inner-hover: rgba(229, 138, 94, 0.78);
+  --bezel-glow-core: rgba(229, 138, 94, 0.58);
+  --bezel-glow-spread: rgba(229, 138, 94, 0.32);
   --glass-frost-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.2'/%3E%3C/svg%3E");
   --glass-frost-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(0, 0, 0, 0.18) 100%);
   --glass-frost-overlay: rgba(230, 234, 240, 0.06);
@@ -602,6 +619,26 @@ code, pre, .font-mono {
   background-repeat: no-repeat;
   pointer-events: none;
   z-index: 4;
+}
+
+/* Keep top-seam screws clear of the hero and scrolling discipline banner */
+.hero + .section::after {
+  display: none;
+}
+
+.hero:has(.hazard-ribbon) + .section {
+  border-top: none;
+}
+
+/* Hide outer chassis rails & fasteners when viewport margins are too tight
+   so screws never crowd or overlap cards or text. */
+@media (max-width: 1240px) {
+  .section::before,
+  .site-footer::before,
+  .section::after,
+  .site-footer::after {
+    display: none;
+  }
 }
 
 .section-alt {
@@ -946,19 +983,95 @@ code, pre, .font-mono {
   box-sizing: border-box;
 }
 
-.hero::before {
+/* Project-specific abstract architectural hero backgrounds (two-layer masked vectors:
+   monochrome structural linework + sparse terracotta datum highlights) */
+.hero--sample-subway::before,
+.hero--sample-subway::after,
+.hero--titan65::before,
+.hero--titan65::after,
+.hero--lockable::before,
+.hero--lockable::after,
+.hero--dachshund70::before,
+.hero--dachshund70::after,
+.hero--thesis::before,
+.hero--thesis::after {
   content: '';
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--chassis-inset);
-  right: var(--chassis-inset);
-  border-left: 1px solid var(--seam-line);
-  border-right: 1px solid var(--seam-line);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+  inset: 0;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.hero--sample-subway::before,
+.hero--titan65::before,
+.hero--lockable::before,
+.hero--dachshund70::before,
+.hero--thesis::before {
+  background: radial-gradient(ellipse 88% 82% at 64% 48%, var(--hero-bg-ink) 0%, var(--hero-bg-ink-soft) 58%, transparent 100%);
+}
+
+.hero--sample-subway::after,
+.hero--titan65::after,
+.hero--lockable::after,
+.hero--dachshund70::after,
+.hero--thesis::after {
+  background: radial-gradient(ellipse 84% 78% at 64% 48%, var(--hero-bg-accent) 0%, var(--hero-bg-accent-soft) 58%, transparent 100%);
+}
+
+.hero--sample-subway::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Ccircle cx='1040' cy='410' r='140' stroke-width='1.1'/%3E%3Ccircle cx='1040' cy='410' r='210' stroke-width='0.9'/%3E%3Ccircle cx='1040' cy='410' r='290' stroke-width='1' stroke-dasharray='8 6'/%3E%3Ccircle cx='1040' cy='410' r='380' stroke-width='0.9'/%3E%3Ccircle cx='1040' cy='410' r='470' stroke-width='0.8' stroke-dasharray='4 8'/%3E%3Cline x1='0' y1='220' x2='1440' y2='220' stroke-width='0.8'/%3E%3Cline x1='0' y1='310' x2='1440' y2='310' stroke-width='0.8' stroke-dasharray='6 6'/%3E%3Cline x1='0' y1='510' x2='1440' y2='510' stroke-width='0.8' stroke-dasharray='6 6'/%3E%3Cline x1='0' y1='600' x2='1440' y2='600' stroke-width='0.8'/%3E%3Cline x1='1040' y1='0' x2='1040' y2='820' stroke-width='0.75' stroke-dasharray='3 7'/%3E%3Cline x1='680' y1='50' x2='1400' y2='770' stroke-width='0.75'/%3E%3Cline x1='1400' y1='50' x2='680' y2='770' stroke-width='0.75'/%3E%3Cpath d='M160 212v16M320 212v16M480 212v16M640 212v16M800 212v16M160 592v16M320 592v16M480 592v16M640 592v16M800 592v16' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Ccircle cx='1040' cy='410' r='140' stroke-width='1.1'/%3E%3Ccircle cx='1040' cy='410' r='210' stroke-width='0.9'/%3E%3Ccircle cx='1040' cy='410' r='290' stroke-width='1' stroke-dasharray='8 6'/%3E%3Ccircle cx='1040' cy='410' r='380' stroke-width='0.9'/%3E%3Ccircle cx='1040' cy='410' r='470' stroke-width='0.8' stroke-dasharray='4 8'/%3E%3Cline x1='0' y1='220' x2='1440' y2='220' stroke-width='0.8'/%3E%3Cline x1='0' y1='310' x2='1440' y2='310' stroke-width='0.8' stroke-dasharray='6 6'/%3E%3Cline x1='0' y1='510' x2='1440' y2='510' stroke-width='0.8' stroke-dasharray='6 6'/%3E%3Cline x1='0' y1='600' x2='1440' y2='600' stroke-width='0.8'/%3E%3Cline x1='1040' y1='0' x2='1040' y2='820' stroke-width='0.75' stroke-dasharray='3 7'/%3E%3Cline x1='680' y1='50' x2='1400' y2='770' stroke-width='0.75'/%3E%3Cline x1='1400' y1='50' x2='680' y2='770' stroke-width='0.75'/%3E%3Cpath d='M160 212v16M320 212v16M480 212v16M640 212v16M800 212v16M160 592v16M320 592v16M480 592v16M640 592v16M800 592v16' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero--sample-subway::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M1185 159 A290 290 0 0 1 1330 410' stroke-width='1.8'/%3E%3Cpath d='M790 410 A250 250 0 0 0 1040 660' stroke-width='1.4'/%3E%3Cpath d='M1026 410h28M1040 396v28M308 220h24M320 208v24M480 302v16M480 502v16' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M1185 159 A290 290 0 0 1 1330 410' stroke-width='1.8'/%3E%3Cpath d='M790 410 A250 250 0 0 0 1040 660' stroke-width='1.4'/%3E%3Cpath d='M1026 410h28M1040 396v28M308 220h24M320 208v24M480 302v16M480 502v16' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero--titan65::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpolygon points='580,140 1320,140 1350,170 1350,650 1320,680 580,680 550,650 550,170' stroke-width='1'/%3E%3Cpolygon points='625,180 1280,180 1304,204 1304,616 1280,640 625,640 601,616 601,204' stroke-width='0.9'/%3E%3Cpolygon points='670,220 1240,220 1258,238 1258,582 1240,600 670,600 652,582 652,238' stroke-width='0.8' stroke-dasharray='7 5'/%3E%3Cpolygon points='720,270 1190,270 1204,284 1204,536 1190,550 720,550 706,536 706,284' stroke-width='0.8'/%3E%3Cpath d='M120 260H1380M120 335H1380M120 410H1380M120 485H1380M120 560H1380M720 140V680M795 140V680M870 140V680M945 140V680M1020 140V680M1095 140V680M1170 140V680M1245 140V680' stroke-width='0.75' opacity='0.85'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpolygon points='580,140 1320,140 1350,170 1350,650 1320,680 580,680 550,650 550,170' stroke-width='1'/%3E%3Cpolygon points='625,180 1280,180 1304,204 1304,616 1280,640 625,640 601,616 601,204' stroke-width='0.9'/%3E%3Cpolygon points='670,220 1240,220 1258,238 1258,582 1240,600 670,600 652,582 652,238' stroke-width='0.8' stroke-dasharray='7 5'/%3E%3Cpolygon points='720,270 1190,270 1204,284 1204,536 1190,550 720,550 706,536 706,284' stroke-width='0.8'/%3E%3Cpath d='M120 260H1380M120 335H1380M120 410H1380M120 485H1380M120 560H1380M720 140V680M795 140V680M870 140V680M945 140V680M1020 140V680M1095 140V680M1170 140V680M1245 140V680' stroke-width='0.75' opacity='0.85'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero--titan65::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpolygon points='820,335 1100,335 1112,347 1112,473 1100,485 820,485 808,473 808,347' stroke-width='1.5'/%3E%3Cpath d='M550 198V170L580 140H610M1350 622V650L1320 680H1290M932 410h26M945 397v26' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpolygon points='820,335 1100,335 1112,347 1112,473 1100,485 820,485 808,473 808,347' stroke-width='1.5'/%3E%3Cpath d='M550 198V170L580 140H610M1350 622V650L1320 680H1290M932 410h26M945 397v26' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero--lockable::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Ccircle cx='260' cy='680' r='340' stroke-width='0.9'/%3E%3Ccircle cx='260' cy='680' r='520' stroke-width='0.9' stroke-dasharray='7 6'/%3E%3Ccircle cx='260' cy='680' r='700' stroke-width='1.05'/%3E%3Ccircle cx='260' cy='680' r='880' stroke-width='0.9'/%3E%3Ccircle cx='260' cy='680' r='1060' stroke-width='0.8' stroke-dasharray='5 8'/%3E%3Cline x1='260' y1='680' x2='540' y2='-40' stroke-width='0.75'/%3E%3Cline x1='260' y1='680' x2='880' y2='20' stroke-width='0.75'/%3E%3Cline x1='260' y1='680' x2='1220' y2='140' stroke-width='0.75'/%3E%3Cline x1='260' y1='680' x2='1400' y2='360' stroke-width='0.75'/%3E%3Cline x1='40' y1='680' x2='1400' y2='680' stroke-width='0.8'/%3E%3Cline x1='260' y1='40' x2='260' y2='800' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Ccircle cx='260' cy='680' r='340' stroke-width='0.9'/%3E%3Ccircle cx='260' cy='680' r='520' stroke-width='0.9' stroke-dasharray='7 6'/%3E%3Ccircle cx='260' cy='680' r='700' stroke-width='1.05'/%3E%3Ccircle cx='260' cy='680' r='880' stroke-width='0.9'/%3E%3Ccircle cx='260' cy='680' r='1060' stroke-width='0.8' stroke-dasharray='5 8'/%3E%3Cline x1='260' y1='680' x2='540' y2='-40' stroke-width='0.75'/%3E%3Cline x1='260' y1='680' x2='880' y2='20' stroke-width='0.75'/%3E%3Cline x1='260' y1='680' x2='1220' y2='140' stroke-width='0.75'/%3E%3Cline x1='260' y1='680' x2='1400' y2='360' stroke-width='0.75'/%3E%3Cline x1='40' y1='680' x2='1400' y2='680' stroke-width='0.8'/%3E%3Cline x1='260' y1='40' x2='260' y2='800' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero--lockable::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Ccircle cx='260' cy='680' r='18' stroke-width='1.5'/%3E%3Cpath d='M676 116 A700 700 0 0 1 948 552' stroke-width='1.8'/%3E%3Cpath d='M864 218 L890 198 M886 244 L916 228 M904 274 L936 262 M919 306 L952 298' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Ccircle cx='260' cy='680' r='18' stroke-width='1.5'/%3E%3Cpath d='M676 116 A700 700 0 0 1 948 552' stroke-width='1.8'/%3E%3Cpath d='M864 218 L890 198 M886 244 L916 228 M904 274 L936 262 M919 306 L952 298' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero--dachshund70::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M80 620 H420 L540 500 H860 L960 400 H1380' stroke-width='1'/%3E%3Cpath d='M80 644 H430 L550 524 H870 L970 424 H1380' stroke-width='1'/%3E%3Cpath d='M160 720 H480 L620 580 H920 L1060 440 V120' stroke-width='0.9'/%3E%3Cpath d='M220 200 H600 L720 320 H980' stroke-width='0.9'/%3E%3Cpath d='M220 224 H590 L710 344 H980' stroke-width='0.9'/%3E%3Cpath d='M360 120 V420 L480 540 H780' stroke-width='0.8' stroke-dasharray='6 6'/%3E%3Ccircle cx='1120' cy='290' r='130' stroke-width='0.9' stroke-dasharray='5 10'/%3E%3Ccircle cx='1120' cy='290' r='185' stroke-width='0.85'/%3E%3Ccircle cx='540' cy='500' r='6' stroke-width='1.1'/%3E%3Ccircle cx='860' cy='500' r='6' stroke-width='1.1'/%3E%3Ccircle cx='720' cy='320' r='6' stroke-width='1.1'/%3E%3Ccircle cx='980' cy='344' r='6' stroke-width='1.1'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M80 620 H420 L540 500 H860 L960 400 H1380' stroke-width='1'/%3E%3Cpath d='M80 644 H430 L550 524 H870 L970 424 H1380' stroke-width='1'/%3E%3Cpath d='M160 720 H480 L620 580 H920 L1060 440 V120' stroke-width='0.9'/%3E%3Cpath d='M220 200 H600 L720 320 H980' stroke-width='0.9'/%3E%3Cpath d='M220 224 H590 L710 344 H980' stroke-width='0.9'/%3E%3Cpath d='M360 120 V420 L480 540 H780' stroke-width='0.8' stroke-dasharray='6 6'/%3E%3Ccircle cx='1120' cy='290' r='130' stroke-width='0.9' stroke-dasharray='5 10'/%3E%3Ccircle cx='1120' cy='290' r='185' stroke-width='0.85'/%3E%3Ccircle cx='540' cy='500' r='6' stroke-width='1.1'/%3E%3Ccircle cx='860' cy='500' r='6' stroke-width='1.1'/%3E%3Ccircle cx='720' cy='320' r='6' stroke-width='1.1'/%3E%3Ccircle cx='980' cy='344' r='6' stroke-width='1.1'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero--dachshund70::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M1120 105 A185 185 0 0 1 1305 290' stroke-width='1.8'/%3E%3Ccircle cx='960' cy='400' r='7' stroke-width='1.5'/%3E%3Ccircle cx='620' cy='580' r='7' stroke-width='1.5'/%3E%3Ccircle cx='1060' cy='220' r='7' stroke-width='1.5'/%3E%3Cpath d='M1108 290h24M1120 278v24' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M1120 105 A185 185 0 0 1 1305 290' stroke-width='1.8'/%3E%3Ccircle cx='960' cy='400' r='7' stroke-width='1.5'/%3E%3Ccircle cx='620' cy='580' r='7' stroke-width='1.5'/%3E%3Ccircle cx='1060' cy='220' r='7' stroke-width='1.5'/%3E%3Cpath d='M1108 290h24M1120 278v24' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero--thesis::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M0 160H1440M0 280H1440M0 400H1440M0 520H1440M0 640H1440M240 0V820M360 0V820M480 0V820M600 0V820M720 0V820M840 0V820M960 0V820M1080 0V820M1200 0V820' stroke-width='0.75' opacity='0.75'/%3E%3Cpath d='M980 260 C1120 260 1190 330 1180 410 C1170 500 1060 545 960 520 C850 492 820 390 865 320 C900 268 930 260 980 260 Z' stroke-width='1'/%3E%3Cpath d='M975 185 C1190 185 1300 290 1285 430 C1270 570 1095 645 930 610 C760 575 710 420 770 300 C820 205 895 185 975 185 Z' stroke-width='0.9'/%3E%3Cpath d='M420 430 C520 430 570 490 555 560 C540 630 450 670 365 645 C280 620 265 535 305 475 C335 432 375 430 420 430 Z' stroke-width='0.9' stroke-dasharray='7 5'/%3E%3Cpath d='M420 355 C575 355 660 450 640 570 C620 690 480 755 340 720 C205 685 170 550 230 440 C280 355 345 355 420 355 Z' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M0 160H1440M0 280H1440M0 400H1440M0 520H1440M0 640H1440M240 0V820M360 0V820M480 0V820M600 0V820M720 0V820M840 0V820M960 0V820M1080 0V820M1200 0V820' stroke-width='0.75' opacity='0.75'/%3E%3Cpath d='M980 260 C1120 260 1190 330 1180 410 C1170 500 1060 545 960 520 C850 492 820 390 865 320 C900 268 930 260 980 260 Z' stroke-width='1'/%3E%3Cpath d='M975 185 C1190 185 1300 290 1285 430 C1270 570 1095 645 930 610 C760 575 710 420 770 300 C820 205 895 185 975 185 Z' stroke-width='0.9'/%3E%3Cpath d='M420 430 C520 430 570 490 555 560 C540 630 450 670 365 645 C280 620 265 535 305 475 C335 432 375 430 420 430 Z' stroke-width='0.9' stroke-dasharray='7 5'/%3E%3Cpath d='M420 355 C575 355 660 450 640 570 C620 690 480 755 340 720 C205 685 170 550 230 440 C280 355 345 355 420 355 Z' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero--thesis::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M420 540 C590 490 790 420 980 380' stroke-width='1.5' stroke-dasharray='6 6'/%3E%3Ccircle cx='980' cy='380' r='16' stroke-width='1.5'/%3E%3Ccircle cx='980' cy='380' r='44' stroke-width='1.1'/%3E%3Ccircle cx='420' cy='540' r='14' stroke-width='1.5'/%3E%3Cpath d='M828 280h24M840 268v24M1068 520h24M1080 508v24' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 820' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M420 540 C590 490 790 420 980 380' stroke-width='1.5' stroke-dasharray='6 6'/%3E%3Ccircle cx='980' cy='380' r='16' stroke-width='1.5'/%3E%3Ccircle cx='980' cy='380' r='44' stroke-width='1.1'/%3E%3Ccircle cx='420' cy='540' r='14' stroke-width='1.5'/%3E%3Cpath d='M828 280h24M840 268v24M1068 520h24M1080 508v24' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .hero-canvas {
@@ -1210,19 +1323,12 @@ code, pre, .font-mono {
 
 .hero-work-item {
   position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
-  background-color: var(--bezel-glass);
-  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
-  background-size: 120px 120px, 100% 100%;
-  background-repeat: repeat, no-repeat;
-  -webkit-backdrop-filter: blur(12px) saturate(1.2);
-  backdrop-filter: blur(12px) saturate(1.2);
+  background: transparent;
   padding: var(--bezel-pad-sm);
   clip-path: var(--chamfer-bezel-sm);
   filter: none;
-  transition: transform var(--transition-fast), background-color var(--transition);
 }
 
 .hero-work-item::before {
@@ -1234,8 +1340,8 @@ code, pre, .font-mono {
   pointer-events: none;
   opacity: 0;
   box-shadow:
-    0 0 5px 1.5px var(--bezel-glow-core),
-    0 0 11px 2px var(--bezel-glow-spread);
+    0 0 9px 1px var(--bezel-glow-core),
+    0 0 16px 2px var(--bezel-glow-spread);
   transition: opacity var(--transition);
 }
 
@@ -1243,11 +1349,16 @@ code, pre, .font-mono {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--bezel-rim);
-  clip-path: var(--chamfer-bezel-sm-hairline);
-  z-index: 4;
+  clip-path: var(--chamfer-bezel-sm-collar);
+  -webkit-backdrop-filter: blur(7px) saturate(1.15);
+  backdrop-filter: blur(7px) saturate(1.15);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  box-shadow: inset 0 0 0 1px var(--bezel-rim);
+  z-index: 2;
   pointer-events: none;
-  transition: background-color var(--transition);
 }
 
 .hero-work-body {
@@ -1301,28 +1412,16 @@ code, pre, .font-mono {
   display: block;
 }
 
-.hero-work-item:hover {
-  transform: translateY(-2px);
-  background-color: var(--bezel-glass-hover);
-}
-
 .hero-work-item:hover::before {
   opacity: 1;
 }
 
-.hero-work-item:hover::after {
-  background: var(--bezel-rim-hover);
-}
-
 .hero-work-item:hover .hero-work-body::after {
-  background: var(--accent);
+  background: var(--bezel-inner-hover);
 }
 
 .hero-work-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.45rem;
+  display: block;
   flex-shrink: 0;
   padding: 0.45rem 0.65rem 0.4rem;
   background: var(--inset-panel-bg);
@@ -1336,20 +1435,9 @@ code, pre, .font-mono {
   transition: background-color var(--transition), color var(--transition);
 }
 
-.hero-work-label::after {
-  content: '→';
-  color: var(--inset-panel-muted);
-  transition: transform var(--transition-fast), color var(--transition-fast);
-}
-
 .hero-work-item:hover .hero-work-label {
   background: var(--inset-panel-bg-hover);
   color: var(--inset-panel-ink);
-}
-
-.hero-work-item:hover .hero-work-label::after {
-  color: var(--inset-panel-accent);
-  transform: translateX(3px);
 }
 
 /* ==========================================================================
@@ -1740,21 +1828,17 @@ code, pre, .font-mono {
   clip-path: var(--chamfer-lg);
   z-index: -1;
   pointer-events: none;
-  transition: background-color var(--transition);
+  transition: background-color var(--transition), filter var(--transition);
 }
 
 .download-card:hover {
   transform: translateY(-2px);
-  background-color: color-mix(in srgb, var(--accent) 18%, var(--bezel-glass));
-  box-shadow: inset 0 0 8px 2px var(--bezel-glass);
-}
-
-.download-card:hover::after {
-  background: var(--bezel-rim-hover);
+  background-color: var(--bezel-glass-hover);
 }
 
 .download-card:hover::before {
   background: var(--bg-subtle);
+  filter: drop-shadow(0 0 6px var(--bezel-glow-core)) drop-shadow(0 0 12px var(--bezel-glow-spread));
 }
 
 .card-header {
@@ -1892,7 +1976,6 @@ code, pre, .font-mono {
   font-size: 0.76rem;
   line-height: 1.55;
   color: var(--frost);
-  filter: var(--card-shadow);
   overflow-x: hidden;
   white-space: pre-wrap;
   word-break: break-word;
@@ -1902,7 +1985,7 @@ code, pre, .font-mono {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
+  background: var(--bezel-rim);
   clip-path: var(--chamfer-sm);
   z-index: -2;
   pointer-events: none;
@@ -2063,19 +2146,13 @@ code, pre, .font-mono {
    ========================================================================== */
 .project-card {
   position: relative;
-  isolation: isolate;
   display: flex;
   width: 100%;
   padding: var(--bezel-pad);
-  background-color: var(--bezel-glass);
-  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
-  background-size: 120px 120px, 100% 100%;
-  background-repeat: repeat, no-repeat;
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
+  background: transparent;
   clip-path: var(--chamfer-xl);
   filter: none;
-  transition: transform var(--transition-fast), background-color var(--transition);
+  transition: transform var(--transition-fast);
 }
 
 .project-card::before {
@@ -2094,23 +2171,18 @@ code, pre, .font-mono {
   position: absolute;
   inset: 0;
   clip-path: var(--chamfer-xl-collar);
-  -webkit-backdrop-filter: blur(2.5px);
-  backdrop-filter: blur(2.5px);
-  background-color: var(--glass-frost-overlay);
-  background-image: var(--glass-frost-texture);
-  background-size: 120px 120px;
-  background-repeat: repeat;
+  -webkit-backdrop-filter: blur(8px) saturate(1.15);
+  backdrop-filter: blur(8px) saturate(1.15);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
   z-index: 2;
   pointer-events: none;
 }
 
 .project-card:hover {
   transform: translateY(-3px);
-  background-color: var(--bezel-glass-hover);
-}
-
-.project-card:hover::before {
-  background: var(--bezel-rim-hover);
 }
 
 .project-card:active {
@@ -2133,7 +2205,7 @@ code, pre, .font-mono {
 }
 
 .project-card:hover .card-link-wrapper {
-  filter: drop-shadow(0 0 3px var(--bezel-glow-core)) drop-shadow(0 0 8px var(--bezel-glow-spread));
+  filter: drop-shadow(0 0 7px var(--bezel-glow-core)) drop-shadow(0 0 14px var(--bezel-glow-spread));
 }
 
 .card-link-wrapper:hover {
@@ -2160,7 +2232,7 @@ code, pre, .font-mono {
 }
 
 .project-card:hover .card-link-wrapper::after {
-  background: var(--accent);
+  background: var(--bezel-inner-hover);
 }
 
 .card-link-wrapper:focus-visible {
@@ -2168,25 +2240,21 @@ code, pre, .font-mono {
   outline-offset: 4px;
 }
 
-/* Media well: thumbnail zoomed to fill the whole well (set --thumb-focus
-   on the .project-hero to steer the crop) */
+/* Media well: thumbnail zoomed to fill the whole well, inset inside the
+   inner card's 2px perimeter so image edges align flush with the text surface
+   and share one continuous border. (set --thumb-focus to steer the crop) */
 .project-hero {
   position: relative;
-  width: calc(100% + 2 * var(--space-6));
-  margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-1);
+  width: calc(100% + 2 * var(--space-6) - 2 * var(--border-width));
+  margin: calc(-1 * var(--space-6) + var(--border-width)) calc(-1 * var(--space-6) + var(--border-width)) var(--space-1);
   aspect-ratio: 16 / 9;
   background: var(--surface-alt);
-  clip-path: polygon(var(--chamfer-lg-size) 0, calc(100% - var(--chamfer-lg-size)) 0, 100% var(--chamfer-lg-size), 100% 100%, 0 100%, 0 var(--chamfer-lg-size));
+  clip-path: var(--chamfer-lg-top-inner);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-bottom: var(--border-width) solid var(--bezel-inner-rim);
-  transition: border-color var(--transition);
-}
-
-.project-card:hover .project-hero {
-  border-bottom-color: var(--accent);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .project-hero picture {
@@ -2203,23 +2271,6 @@ code, pre, .font-mono {
   height: 100%;
   object-fit: cover;
   object-position: var(--thumb-focus, center);
-}
-
-/* The thumbnail runs under the card's frame; this redraws the frame's top
-   and sides over it so no seam or gap can show at the bevelled corners. */
-.project-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: var(--bezel-inner-rim);
-  clip-path: polygon(evenodd, 14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px, 14px 0, 14.83px 2px, calc(100% - 14.83px) 2px, calc(100% - 2px) 14.83px, calc(100% - 2px) 100%, 2px 100%, 2px 14.83px, 14.83px 2px);
-  transition: background-color var(--transition);
-}
-
-.project-card:hover .project-hero::after {
-  background: var(--accent);
 }
 
 /* Discipline eyebrow above the title: modular boxed technical chip */
@@ -2310,13 +2361,6 @@ code, pre, .font-mono {
   border-bottom: 1px solid var(--inset-panel-divider);
 }
 
-.project-spec-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
 /* Tools line: one mono line of tools, dot separated, inside the inset spec card */
 .project-card .project-stack {
   font-family: var(--font-mono);
@@ -2330,21 +2374,6 @@ code, pre, .font-mono {
 
 .project-card-spec .stack-sep {
   color: var(--inset-panel-slash);
-}
-
-.project-card-arrow {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--inset-panel-muted);
-  flex-shrink: 0;
-  transition: transform var(--transition-fast), color var(--transition-fast);
-}
-
-.project-card:hover .project-card-arrow {
-  color: var(--inset-panel-accent);
-  transform: translateX(4px);
 }
 
 .stack-sep {
@@ -2723,14 +2752,13 @@ code, pre, .font-mono {
   color: var(--ink);
   font-family: var(--font-mono);
   font-weight: 700;
-  filter: var(--card-shadow);
 }
 
 .contact-meta::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
+  background: var(--bezel-rim);
   clip-path: var(--chamfer-sm);
   z-index: -2;
   pointer-events: none;
@@ -2794,15 +2822,15 @@ code, pre, .font-mono {
   clip-path: var(--chamfer-lg);
   z-index: -1;
   pointer-events: none;
+  transition: filter var(--transition);
 }
 
 .contact-form:focus-within {
-  background-color: color-mix(in srgb, var(--accent) 18%, var(--bezel-glass));
-  box-shadow: inset 0 0 8px 2px var(--bezel-glass);
+  background-color: var(--bezel-glass-hover);
 }
 
-.contact-form:focus-within::after {
-  background: var(--bezel-rim-hover);
+.contact-form:focus-within::before {
+  filter: drop-shadow(0 0 6px var(--bezel-glow-core)) drop-shadow(0 0 12px var(--bezel-glow-spread));
 }
 
 .contact-form > * {
@@ -2840,7 +2868,7 @@ code, pre, .font-mono {
   width: 100%;
   margin-top: 0.35rem;
   margin-bottom: 0.1rem;
-  background: var(--border-bold);
+  background: var(--bezel-rim);
   clip-path: var(--chamfer-sm);
   padding: 1.5px;
   display: block;
@@ -2896,7 +2924,7 @@ code, pre, .font-mono {
   margin-top: 0.35rem;
   margin-bottom: 0.1rem;
   padding: 0.75rem 1rem;
-  border: 1.5px solid var(--border-bold);
+  border: 1.5px solid var(--bezel-rim);
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-mono);
@@ -2968,12 +2996,7 @@ code, pre, .font-mono {
 }
 
 .table-frame:hover {
-  background-color: color-mix(in srgb, var(--accent) 18%, var(--bezel-glass));
-  box-shadow: inset 0 0 8px 2px var(--bezel-glass);
-}
-
-.table-frame:hover::after {
-  background: var(--bezel-rim-hover);
+  background-color: var(--bezel-glass-hover);
 }
 
 .table-container {
@@ -2988,10 +3011,10 @@ code, pre, .font-mono {
 
 /* Fallback if table-container is used without .table-frame */
 .table-container:not(.table-frame .table-container) {
-  background: var(--border-bold);
+  background: var(--bezel-rim);
   clip-path: var(--chamfer-card);
   padding: 2px;
-  box-shadow: var(--shadow-hard);
+  box-shadow: none;
   margin-top: 1.5rem;
 }
 
@@ -3278,22 +3301,17 @@ figure,
   margin: 0;
   position: relative;
   isolation: isolate;
-  background-color: var(--bezel-glass);
-  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
-  background-size: 120px 120px, 100% 100%;
-  background-repeat: repeat, no-repeat;
-  -webkit-backdrop-filter: blur(12px) saturate(1.2);
-  backdrop-filter: blur(12px) saturate(1.2);
+  background: transparent;
   border: none;
   cursor: zoom-in;
-  padding: calc(var(--bezel-pad) + 0.5rem);
+  padding: calc(var(--bezel-pad) + var(--border-width));
   clip-path: var(--chamfer-xl);
   filter: none;
-  transition: transform var(--transition-fast), background-color var(--transition), box-shadow var(--transition);
+  transition: transform var(--transition-fast);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.65rem;
+  justify-content: flex-start;
+  gap: 0;
   box-sizing: border-box;
   width: 100%;
 }
@@ -3308,22 +3326,7 @@ figure,
   height: auto;
 }
 
-figure::after,
-.gallery-grid figure::after,
-.concept-gallery figure::after,
-.tech-figure::after,
-.overview-media figure::after,
-.two-col-grid figure::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--bezel-rim);
-  clip-path: var(--chamfer-xl-hairline);
-  z-index: 2;
-  pointer-events: none;
-  transition: background-color var(--transition);
-}
-
+/* Inner 2px architectural card rim sitting behind the front frosted glass collar */
 figure::before,
 .gallery-grid figure::before,
 .concept-gallery figure::before,
@@ -3333,11 +3336,33 @@ figure::before,
   content: '';
   position: absolute;
   inset: var(--bezel-pad);
-  background: var(--surface);
+  background: var(--bezel-inner-rim);
   clip-path: var(--chamfer-lg);
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  transition: background-color var(--transition);
+  transition: background-color var(--transition), filter var(--transition);
+}
+
+/* Outer frosted smoked glass collar composited over the backlit inner glow */
+figure::after,
+.gallery-grid figure::after,
+.concept-gallery figure::after,
+.tech-figure::after,
+.overview-media figure::after,
+.two-col-grid figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--chamfer-xl-collar);
+  -webkit-backdrop-filter: blur(8px) saturate(1.15);
+  backdrop-filter: blur(8px) saturate(1.15);
+  background-color: var(--bezel-glass);
+  background-image: var(--glass-frost-texture), var(--glass-frost-sheen);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  box-shadow: inset 0 0 0 1px var(--bezel-rim);
+  z-index: 3;
+  pointer-events: none;
 }
 
 figure:hover,
@@ -3347,17 +3372,6 @@ figure:hover,
 .overview-media figure:hover,
 .two-col-grid figure:hover {
   transform: translateY(-2px);
-  background-color: color-mix(in srgb, var(--accent) 18%, var(--bezel-glass));
-  box-shadow: inset 0 0 8px 2px var(--bezel-glass);
-}
-
-figure:hover::after,
-.gallery-grid figure:hover::after,
-.concept-gallery figure:hover::after,
-.tech-figure:hover::after,
-.overview-media figure:hover::after,
-.two-col-grid figure:hover::after {
-  background: var(--bezel-rim-hover);
 }
 
 figure:hover::before,
@@ -3366,7 +3380,8 @@ figure:hover::before,
 .tech-figure:hover::before,
 .overview-media figure:hover::before,
 .two-col-grid figure:hover::before {
-  background: var(--bg-subtle);
+  background: var(--bezel-inner-hover);
+  filter: drop-shadow(0 0 7px var(--bezel-glow-core)) drop-shadow(0 0 14px var(--bezel-glow-spread));
 }
 
 figure > *,
@@ -3394,38 +3409,22 @@ figure picture,
   max-height: 280px;
   position: relative;
   z-index: 1;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-sm);
-  padding: 2px;
+  background: var(--surface-alt);
+  clip-path: var(--chamfer-lg-top-inner);
+  padding: 0;
   overflow: hidden;
   box-sizing: border-box;
-  isolation: isolate;
-  contain: paint;
-  transition: background-color var(--transition-fast);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-figure picture::before,
-.tech-figure picture::before,
-.gallery-grid picture::before,
-.concept-gallery picture::before,
-.overview-media picture::before,
-.two-col-grid picture::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  background: var(--surface-alt);
-  clip-path: var(--chamfer-sm-inner);
-  z-index: 0;
-  pointer-events: none;
-}
-
-figure:hover picture,
-.tech-figure:hover picture,
-.gallery-grid figure:hover picture,
-.concept-gallery figure:hover picture,
-.overview-media figure:hover picture,
-.two-col-grid figure:hover picture {
-  background: var(--accent-lime);
+figure:not(:has(figcaption)) picture,
+.tech-figure:not(:has(figcaption)) picture,
+.gallery-grid figure:not(:has(figcaption)) picture,
+.concept-gallery figure:not(:has(figcaption)) picture,
+.overview-media figure:not(:has(figcaption)) picture,
+.two-col-grid figure:not(:has(figcaption)) picture {
+  clip-path: var(--chamfer-lg-inner);
+  border-bottom: none;
 }
 
 .gallery-grid .gallery-hero-figure picture {
@@ -3439,10 +3438,23 @@ figure img,
 .concept-gallery img,
 .tech-figure img,
 .overview-media img,
-.two-col-grid img,
-.feature-image {
+.two-col-grid img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  border: none;
+  display: block;
+  cursor: var(--cursor-link);
+  clip-path: none;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  image-rendering: auto;
+}
+
+.feature-image {
+  width: 100%;
+  height: auto;
   object-fit: cover;
   border: none;
   display: block;
@@ -3464,26 +3476,12 @@ figure.contain-figure picture {
   aspect-ratio: auto;
   min-height: 0;
   max-height: none;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-sm);
-  padding: 2px;
+  background: var(--surface-alt);
+  clip-path: var(--chamfer-lg-top-inner);
+  padding: 0;
   overflow: hidden;
   box-sizing: border-box;
-  isolation: isolate;
-  contain: paint;
-}
-
-.diagram-figure picture::before,
-.contain-figure picture::before,
-figure.diagram-figure picture::before,
-figure.contain-figure picture::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  background: var(--surface-alt);
-  clip-path: var(--chamfer-sm-inner);
-  z-index: 0;
-  pointer-events: none;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .diagram-figure img,
@@ -3495,7 +3493,7 @@ figure.contain-figure img {
   max-height: none;
   object-fit: cover;
   background: transparent;
-  clip-path: var(--chamfer-sm-inner);
+  clip-path: none;
   position: relative;
   z-index: 1;
 }
@@ -3516,24 +3514,12 @@ figure.mobile-ui-figure picture {
   aspect-ratio: auto;
   min-height: 0;
   max-height: none;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-sm);
-  padding: 2px;
+  background: var(--surface-alt);
+  clip-path: var(--chamfer-lg-top-inner);
+  padding: 0;
   overflow: hidden;
   box-sizing: border-box;
-  isolation: isolate;
-  contain: paint;
-}
-
-.mobile-ui-figure picture::before,
-figure.mobile-ui-figure picture::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  background: var(--surface-alt);
-  clip-path: var(--chamfer-sm-inner);
-  z-index: 0;
-  pointer-events: none;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .mobile-ui-figure img,
@@ -3543,7 +3529,7 @@ figure.mobile-ui-figure img {
   display: block;
   object-fit: cover;
   background: transparent;
-  clip-path: var(--chamfer-sm-inner);
+  clip-path: none;
   position: relative;
   z-index: 1;
 }
@@ -3564,24 +3550,12 @@ figure.doc-figure picture {
   aspect-ratio: 3 / 4;
   min-height: 0;
   max-height: none;
-  background: var(--border-bold);
-  clip-path: var(--chamfer-sm);
-  padding: 2px;
+  background: var(--surface-alt);
+  clip-path: var(--chamfer-lg-top-inner);
+  padding: 0;
   overflow: hidden;
   box-sizing: border-box;
-  isolation: isolate;
-  contain: paint;
-}
-
-.doc-figure picture::before,
-figure.doc-figure picture::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  background: var(--surface-alt);
-  clip-path: var(--chamfer-sm-inner);
-  z-index: 0;
-  pointer-events: none;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .doc-figure img,
@@ -3590,19 +3564,36 @@ figure.doc-figure img {
   height: 100%;
   object-fit: cover;
   background: transparent;
-  clip-path: var(--chamfer-sm-inner);
+  clip-path: none;
   position: relative;
   z-index: 1;
 }
 
-figcaption,
+figure figcaption {
+  display: block;
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  margin: 0;
+  padding: 0.85rem 1.1rem 0.95rem;
+  background: var(--surface);
+  clip-path: var(--chamfer-lg-bottom-inner);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+  transition: background-color var(--transition);
+}
+
 .gallery-note,
 .pdf-note {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--muted);
-  margin-top: auto;
+  margin-top: 0.75rem;
   text-align: center;
   line-height: 1.45;
   padding: 0.25rem 0.25rem 0 0.25rem;
@@ -3680,7 +3671,7 @@ figcaption,
   font-weight: 800;
   letter-spacing: 0.04em;
   color: var(--ink);
-  background: var(--border-bold);
+  background: var(--bezel-inner-rim);
   border: none;
   flex-shrink: 0;
   clip-path: var(--chamfer-sm);
@@ -3771,7 +3762,7 @@ figcaption,
   width: auto;
   height: auto;
   object-fit: contain;
-  border: 1px solid var(--border-bold);
+  border: 1px solid var(--bezel-rim);
   background: #ffffff;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   user-select: none;
@@ -3790,7 +3781,6 @@ figcaption,
   gap: 0.6rem;
   background: transparent;
   padding: 4px;
-  filter: var(--card-shadow);
   z-index: 10002;
   pointer-events: auto;
 }
@@ -3799,7 +3789,7 @@ figcaption,
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
+  background: var(--bezel-rim);
   clip-path: var(--chamfer-sm);
   z-index: -2;
   pointer-events: none;
@@ -3823,7 +3813,7 @@ figcaption,
 .lightbox-controls button,
 .lightbox-close-btn {
   position: relative;
-  background: var(--border-bold);
+  background: var(--bezel-rim);
   border: none;
   color: var(--text-bright);
   cursor: var(--cursor-link);
@@ -4430,7 +4420,7 @@ figure.tech-figure--spaced,
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
+  background: var(--bezel-rim);
   clip-path: var(--chamfer-sm);
   z-index: -2;
   pointer-events: none;
@@ -4478,7 +4468,7 @@ figure.tech-figure--spaced,
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--border-bold);
+  background: var(--bezel-rim);
   clip-path: var(--chamfer-md);
   z-index: -2;
   pointer-events: none;
@@ -4635,22 +4625,18 @@ figure img[tabindex="0"]:focus-visible {
   clip-path: var(--chamfer-md);
   z-index: -1;
   pointer-events: none;
-  transition: background-color var(--transition);
+  transition: background-color var(--transition), filter var(--transition);
 }
 
 .project-pager-card:hover {
   color: var(--ink);
   transform: translateY(-2px);
-  background-color: color-mix(in srgb, var(--accent) 18%, var(--bezel-glass));
-  box-shadow: inset 0 0 8px 2px var(--bezel-glass);
-}
-
-.project-pager-card:hover::after {
-  background: var(--bezel-rim-hover);
+  background-color: var(--bezel-glass-hover);
 }
 
 .project-pager-card:hover::before {
   background: var(--bg-subtle);
+  filter: drop-shadow(0 0 6px var(--bezel-glow-core)) drop-shadow(0 0 12px var(--bezel-glow-spread));
 }
 
 .project-pager-card--center {
@@ -4984,8 +4970,8 @@ figure img[tabindex="0"]:focus-visible {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--on-ink);
-  background: var(--border-bold);
+  color: var(--inset-panel-ink);
+  background: var(--inset-panel-bg);
   clip-path: var(--chamfer-sm);
 }
 
@@ -5031,7 +5017,7 @@ figure img[tabindex="0"]:focus-visible {
 
 .model-viewer-tool::before {
   inset: 0;
-  background: var(--border-bold);
+  background: var(--bezel-rim);
   clip-path: var(--chamfer-sm);
   z-index: -2;
 }
@@ -5182,7 +5168,7 @@ figure img[tabindex="0"]:focus-visible {
 
 .toggle-3d-btn::before {
   inset: 0;
-  background: var(--border-bold);
+  background: var(--bezel-rim);
   clip-path: var(--chamfer-sm);
   z-index: -2;
 }
@@ -5275,21 +5261,6 @@ html.model-viewer-open {
   transition: background-color var(--transition);
 }
 
-figure picture::after,
-.tech-figure picture::after,
-.gallery-grid picture::after,
-.concept-gallery picture::after,
-.overview-media picture::after,
-.two-col-grid picture::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: inherit;
-  clip-path: var(--chamfer-sm-ring);
-  pointer-events: none;
-  z-index: 3;
-}
-
 /* Matte for high-key images (renders and drawings on a white ground).
    The image multiplies onto a neutral matte so its white ground reads as
    paper rather than a bright cutout. No inner keyline: the chamfered
@@ -5308,8 +5279,9 @@ figure picture::after,
 
 /* Inside a framed figure, drawings sit on white paper so dark mode
    doesn't multiply them into the dark surface. */
-.diagram-figure picture.img-matte::before,
-.contain-figure picture.img-matte::before {
+.diagram-figure picture.img-matte,
+.contain-figure picture.img-matte,
+figure picture.img-matte {
   background: var(--paper);
 }
 

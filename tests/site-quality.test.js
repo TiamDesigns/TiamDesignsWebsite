@@ -131,14 +131,41 @@ describe('Site quality guards', () => {
     expect(stylesCss).toMatch(/\.section::after,\s*\.site-footer::after/);
   });
 
-  it('wraps every home project card metadata block in a contrasting inset spec card', () => {
+  it('wraps every home project card metadata block in a contrasting inset spec card without arrow icons', () => {
     const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     document.documentElement.innerHTML = indexHtml;
     const cards = document.querySelectorAll('.project-card');
     expect(cards.length).toBe(5);
     cards.forEach((card) => {
       expect(card.querySelector('.project-card-spec')).not.toBeNull();
-      expect(card.querySelector('.project-card-arrow')).not.toBeNull();
+      expect(card.querySelector('.project-card-arrow')).toBeNull();
     });
+  });
+
+  it('keeps chassis rails clear of hero sections and the scrolling discipline banner', () => {
+    expect(stylesCss).not.toMatch(/\.hero::before\s*\{/);
+    expect(stylesCss).toMatch(/\.hero\s*\+\s*\.section::after\s*\{\s*display:\s*none;\s*\}/);
+  });
+
+  it('keeps landing hero work cards stationary on hover', () => {
+    expect(stylesCss).not.toMatch(/\.hero-work-item:hover\s*\{[^}]*translateY/);
+  });
+
+  it('gives each project page a bespoke abstract hero background and flush figure styling', () => {
+    const projectHeroClasses = [
+      ['sample-subway.html', 'hero--sample-subway'],
+      ['Titan65.html', 'hero--titan65'],
+      ['lockable.html', 'hero--lockable'],
+      ['dachshund70.html', 'hero--dachshund70'],
+      ['thesis-project.html', 'hero--thesis']
+    ];
+    projectHeroClasses.forEach(([file, cls]) => {
+      const html = fs.readFileSync(path.join(root, file), 'utf8');
+      document.documentElement.innerHTML = html;
+      expect(document.querySelector(`section.hero.${cls}`)).not.toBeNull();
+      expect(stylesCss).toContain(`.${cls}::before`);
+      expect(stylesCss).toContain(`.${cls}::after`);
+    });
+    expect(stylesCss).not.toMatch(/figure\s+picture[\s\S]*?background:\s*var\(--border-bold\)/);
   });
 });

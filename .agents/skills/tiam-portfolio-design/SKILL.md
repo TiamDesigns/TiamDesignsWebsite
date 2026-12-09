@@ -18,7 +18,7 @@ Use this workspace skill when updating pages, adding project case studies, or st
   - `--ink`: `#12161f`, `--ink-strong`: `#090a0d`, `--muted`: `#4e5564`, `--muted-alt`: `#5f6676`
   - `--terracotta` (`--accent`): `#ad4314`, `--terracotta-hover`: `#92370f`, `--on-terracotta`: `#ffffff`, `--cyan`: `#196e80`, `--crimson`: `#b32a28`
   - `--border-bold`: `#12161f`, `--shadow-hard`: `4px 4px 0 #12161f`
-  - `--bezel-glass`: `rgba(18, 22, 31, 0.085)`, `--inset-panel-bg`: `rgba(24, 29, 39, 0.9)`, `--seam-line`: `rgba(18, 22, 31, 0.13)`
+  - `--bezel-glass`: `rgba(18, 22, 31, 0.17)`, `--inset-panel-bg`: `rgba(68, 76, 90, 0.82)`, `--seam-line`: `rgba(18, 22, 31, 0.13)`
 - **Dark (`[data-theme="dark"]` & OS dark fallback):**
   - `--bg`: `#12161f`, `--bg-subtle`: `#171c27`, `--surface`: `#1e2430`, `--surface-alt`: `#262d3b`
   - `--ink`: `#e6eaf0`, `--ink-strong`: `#e6eaf0`, `--muted`: `#9aa3b2`, `--muted-alt`: `#a7afbd`
@@ -30,21 +30,22 @@ Use this workspace skill when updating pages, adding project case studies, or st
 - **Fonts:** `Inter` (`400, 700, 800, 900`) for headings/body and `JetBrains Mono` (`400, 700, 800`) for eyebrows, buttons, tags, and code.
 - **Section titles:** Mono eyebrow (`01 // 08` for real case-study sequences; plain word for unrelated home sections) over an uppercase `Inter 800` `<h2>` of **4 words or fewer** with a trailing `2px` rule.
 - **Container:** `--container: 1200px`, `--header-max: 960px`, `--space-section: 80px`, `--border-width: 2px`.
-- **Structural Chassis:** `.section` and `.site-footer` carry a `1px` `--seam-line` horizontal top seam, `1px` vertical rails at `--chassis-inset` (`::before`), and `20px` hex socket cap screws (`--hex-fastener` on `::after`) centered on the left/right rail-seam intersections. `.hero` carries matching vertical rails fading from the top.
+- **Structural Chassis:** `.section` and `.site-footer` carry a `1px` `--seam-line` horizontal top seam, `1px` vertical rails at `--chassis-inset` (`max(1rem, calc(50% - var(--container) / 2 - 2.75rem))`, outside the content column), and `20px` hex socket cap screws (`--hex-fastener` on `::after`) centered on the left/right rail-seam intersections. Rails/screws are omitted inside `.hero` sections, hidden on `.hero + .section::after` so screws never overlap `.hazard-ribbon`, and hidden at `<= 1240px`.
+- **Project Hero Backgrounds:** Each case-study hero carries a dedicated modifier class (`.hero--sample-subway`, `.hero--titan65`, `.hero--lockable`, `.hero--dachshund70`, `.hero--thesis`) rendering a two-layer masked abstract SVG linework backdrop (`::before` monochrome structure + `::after` sparse terracotta datum ticks).
 
 ## 4. Chamfer Geometry, Glass Bezels & Image Rules
 - **Double-Bezel Chamfer Shell & Concentric Geometry:**
-  - Cards, panels, figures, forms, and the 3D viewer use an outer frosted translucent glassmorphism collar (`--bezel-pad: 7px`, `--chamfer-xl` 18px outer cut, `backdrop-filter: blur(14px)` + 1px `--chamfer-xl-hairline` rim) wrapping a concentric `--chamfer-lg` (14px) inner surface card (`18 - 0.5858 * 7 = 13.9px ≈ 14px`). Compact variants use `--bezel-pad-sm: 5px` + `--chamfer-bezel-sm` (13px) around `--chamfer-md` (10px).
+  - Cards, panels, `<figure>` containers, forms, and the 3D viewer use an outer frosted translucent glassmorphism collar (`--bezel-pad: 7px`, `--chamfer-xl` 18px outer cut, `backdrop-filter: blur(8px..14px)` + monochrome grain texture + 1px `--chamfer-xl-hairline` rim) wrapping a concentric `--chamfer-lg` (14px) inner surface card (`18 - 0.5858 * 7 = 13.9px ≈ 14px`). On hover, `.project-card` and `<figure>` cards light up the inner card rim behind the frosted glass collar so the glow diffuses outward cleanly; `.hero-work-item` stays stationary on hover (glow-only, no vertical translation).
   - Never combine `filter: drop-shadow(...)` on an ancestor with `backdrop-filter: blur(...)` inside it — CSS filter creates a backdrop root that disables blur. Keep `--shadow-hard` for primary action buttons.
-  - Flagship cards (`.project-card-spec` inside `.project-card` and `.highlight-card .tech-list`) house a contrasting dark-smoked chamfered inset internal card (`--inset-panel-bg`, `--chamfer-md`), while secondary info panels (`.course-item-list`, `.skill-list`) use `--inset-subtle-bg`.
+  - Flagship cards (`.project-card-spec` inside `.project-card` and `.highlight-card .tech-list`) house a contrasting smoked chamfered inset internal card (`--inset-panel-bg`, `--chamfer-md`), while secondary info panels (`.course-item-list`, `.skill-list`) use `--inset-subtle-bg`.
   - Home `.hero-visual:has(.hero-work)` and `.hero-3d-visual` frame hardware showcases with 2px L-shaped viewfinder corner brackets.
 - **Two-Layer Chamfer Frame (For solid bordered chamfer elements without glass bezels):**
   - Never combine CSS `border` or `box-shadow` directly on an element with `clip-path` — `clip-path` slices away rectangular borders on the 45° diagonals and cuts off `box-shadow`.
   - Instead, set `position: relative; isolation: isolate;` on the host element, place the outer border on `::after`, and the inner face on `::before` or an inner wrapper. Use `c - 1.17px` for `2px` inner chamfer cuts (`4.83px`, `8.83px`, `12.83px`) and `c - 0.59px` (`5.41px`) for `1px` frames.
 - **Full-Bleed Images:**
-  - Card thumbnails and hero project cards must use `object-fit: cover` inside chamfered inner containers so there is zero white letterbox blank space.
+  - Card thumbnails, `.project-card`, and `<figure>` media wells sit flush to the inner card perimeter (`--chamfer-lg-top-inner`, `border-bottom: 1px solid var(--border-subtle)`) with `object-fit: cover` and no inner black box outline, meeting the caption (`--chamfer-lg-bottom-inner`) seamlessly inside one unified inner card.
   - Diagrams, graphs, and mobile UI captures use `aspect-ratio: auto` so their frames hug natural proportions with no dead gaps.
-- **Motion & Glows:** Snappy curve `cubic-bezier(0.05, 0.9, 0.2, 1)` (`120ms` / `180ms` / `300ms`), respecting `prefers-reduced-motion`. No glows, halos, or soft shadows (only `--shadow-header` uses soft blur).
+- **Motion & Glows:** Snappy curve `cubic-bezier(0.05, 0.9, 0.2, 1)` (`120ms` / `180ms` / `300ms`), respecting `prefers-reduced-motion`. Interactive double-bezel cards may emit a soft backlit inner-rim terracotta glow diffused behind the frosted glass collar; avoid external halos on text or solid buttons (only `--shadow-header` uses soft blur).
 
 ## 5. Voice & Writing
 - Write like an engineer explaining their work to a peer: plain, specific, first-person, with real numbers and part names.
