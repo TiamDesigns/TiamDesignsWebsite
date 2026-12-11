@@ -59,7 +59,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.7.11">
+  <link rel="stylesheet" href="assets/styles.css?v=3.7.12">
 </head>
 
 <body id="top">
@@ -75,7 +75,7 @@
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
         <ul class="nav-links">
@@ -128,7 +128,7 @@
           <p class="hero-subtitle">Across four labs with my partner Trevor Choi, we wrote register-level STM32L552 drivers and six concurrent apps in C and ARM assembly. Every task runs on one 1&nbsp;ms cooperative&nbsp;loop.</p>
           <div class="hero-actions">
             <a href="#demo" class="btn primary"><span class="btn-text">Watch Video</span></a>
-            <a href="#architecture" class="btn ghost"><span class="btn-text">System Architecture</span></a>
+            <a href="#simulator" class="btn ghost"><span class="btn-text">Try Simulator</span></a>
           </div>
         </div>
         <div class="hero-visual hero-visual-stack">
@@ -175,7 +175,7 @@
     <section class="section" id="demo">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">01</span> <span class="eyebrow-slash">//</span> 05</span>
+          <span class="eyebrow"><span class="eyebrow-num">01</span> <span class="eyebrow-slash">//</span> 07</span>
           <h2>Project&nbsp;walkthrough</h2>
         </div>
         <p class="section-lead">
@@ -190,11 +190,172 @@
       </div>
     </section>
 
-    <!-- 02: System architecture -->
-    <section class="section section-alt" id="architecture">
+    <!-- 02: Interactive Leafy Board Simulator -->
+    <section class="section section-alt" id="simulator">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">02</span> <span class="eyebrow-slash">//</span> 05</span>
+          <span class="eyebrow"><span class="eyebrow-num">02</span> <span class="eyebrow-slash">//</span> 07</span>
+          <h2>Interactive&nbsp;board</h2>
+        </div>
+        <p class="section-lead">
+          Try the Leafy firmware in your browser. Cycle pages with <code>Touch En (PB5)</code>, tap the keypad, and drag the motor pot with load on or off. The 8-button Memory game runs in&nbsp;parallel.
+        </p>
+
+        <div class="leafy-sim" id="leafy-sim">
+          <div class="leafy-sim-inner">
+            <div class="leafy-sim-topbar">
+              <div class="leafy-mcu-badge">
+                <span class="leafy-mcu-dot" aria-hidden="true"></span>
+                <span>STM32L552ZETxQ // 48 MHz</span>
+                <span class="leafy-systick" data-systick>sysTime:      0 ms</span>
+              </div>
+              <div class="leafy-status-strip">
+                <div class="leafy-nucleo-leds" aria-label="Nucleo RGB LEDs">
+                  <span>NUCLEO</span>
+                  <span class="leafy-led-dot" data-nucleo-led="red" title="Red LED PA9"></span>
+                  <span class="leafy-led-dot" data-nucleo-led="blue" title="Blue LED PB7"></span>
+                  <span class="leafy-led-dot" data-nucleo-led="green" title="Green LED PC7"></span>
+                </div>
+                <span class="leafy-buzzer-pill" data-buzzer>BUZZER PA0</span>
+                <button type="button" class="leafy-sim-btn" data-reset-mcu>Reset MCU</button>
+              </div>
+            </div>
+
+            <div class="leafy-sim-grid">
+              <div class="leafy-sim-left">
+                <div>
+                  <p class="leafy-panel-label">Alphanumeric Display // AIP31068L (0x7C) + RGB Backlight (0x5A)</p>
+                  <div class="leafy-lcd-bezel">
+                    <div class="leafy-lcd" data-lcd data-color="white" role="status" aria-live="polite">
+                      <div class="leafy-lcd-row" data-lcd-row="0">DISARMED        </div>
+                      <div class="leafy-lcd-row" data-lcd-row="1">                </div>
+                    </div>
+                  </div>
+                  <div class="leafy-page-bar">
+                    <button type="button" class="leafy-sim-btn leafy-sim-btn--accent" data-touch-en>Touch En (PB5)</button>
+                    <div class="leafy-page-pills" role="group" aria-label="Display pages">
+                      <button type="button" class="leafy-page-pill is-active" data-page-pill="0" aria-pressed="true">0 ALARM</button>
+                      <button type="button" class="leafy-page-pill" data-page-pill="1" aria-pressed="false">1 CALC</button>
+                      <button type="button" class="leafy-page-pill" data-page-pill="2" aria-pressed="false">2 ENVIRO</button>
+                      <button type="button" class="leafy-page-pill" data-page-pill="3" aria-pressed="false">3 MOTOR</button>
+                      <button type="button" class="leafy-page-pill" data-page-pill="4" aria-pressed="false">4 CLOCK</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="leafy-bench-grid">
+                  <div class="leafy-bench-card">
+                    <p class="leafy-panel-label">Motor &amp; Slide Pot (PC0 / TIM1 PE9)</p>
+                    <div class="leafy-motor-head">
+                      <div class="leafy-motor-rotor-wrap">
+                        <div class="leafy-motor-rotor" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" data-motor-rotor>
+                            <circle cx="12" cy="12" r="8"/>
+                            <path d="M12 4v16M4 12h16"/>
+                          </svg>
+                        </div>
+                        <div class="leafy-motor-stats" data-motor-stats>
+                          0 RPM (CCW)<span>Target 196 RPM · PWM 0%</span>
+                        </div>
+                      </div>
+                      <button type="button" class="leafy-sim-btn" data-motor-load aria-pressed="false">Apply Load</button>
+                    </div>
+                    <div class="leafy-slider-row">
+                      <label for="leafy-pot" class="leafy-panel-label" style="margin:0;">POT</label>
+                      <input id="leafy-pot" class="leafy-slider" type="range" min="0" max="100" value="56" data-pot-slider aria-label="Slide potentiometer speed percentage">
+                      <span class="leafy-slider-val" data-pot-val>56%</span>
+                    </div>
+                  </div>
+
+                  <div class="leafy-bench-card">
+                    <p class="leafy-panel-label">Alarm &amp; BME680 Bench Triggers</p>
+                    <div class="leafy-btn-row">
+                      <button type="button" class="leafy-sim-btn" data-estop>E-STOP (Hold 3s)</button>
+                      <button type="button" class="leafy-sim-btn" data-pir-trigger>Trigger PIR</button>
+                      <button type="button" class="leafy-sim-btn" data-warm-bme>Warm BME680</button>
+                    </div>
+                    <div class="leafy-hold-track" aria-hidden="true">
+                      <div class="leafy-hold-fill" data-estop-progress></div>
+                    </div>
+                    <div class="leafy-sensor-readout" data-sensor-readout>BME680: 25.2'C · 34.2 % RH</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="leafy-sim-right">
+                <div class="leafy-keypad-wrap">
+                  <p class="leafy-panel-label" style="margin-bottom:0;">Capacitive Touchpad // 12-Pad I2C (0xB4)</p>
+                  <div class="leafy-keypad" role="group" aria-label="Leafy numeric capacitive touchpad">
+                    <button type="button" class="leafy-pad" data-pad="1">1<span>CW / Time</span></button>
+                    <button type="button" class="leafy-pad" data-pad="2">2<span>Kp+ / Date</span></button>
+                    <button type="button" class="leafy-pad" data-pad="3">3<span>Ki+</span></button>
+                    <button type="button" class="leafy-pad" data-pad="4">4<span>CCW</span></button>
+                    <button type="button" class="leafy-pad" data-pad="5">5<span>Kp-</span></button>
+                    <button type="button" class="leafy-pad" data-pad="6">6<span>Ki-</span></button>
+                    <button type="button" class="leafy-pad" data-pad="7">7<span>OL</span></button>
+                    <button type="button" class="leafy-pad" data-pad="8">8<span>CL</span></button>
+                    <button type="button" class="leafy-pad" data-pad="9">9<span>CLT</span></button>
+                    <button type="button" class="leafy-pad" data-pad="SHIFT">SHIFT<span>Back</span></button>
+                    <button type="button" class="leafy-pad" data-pad="0">0<span>Zero PI</span></button>
+                    <button type="button" class="leafy-pad" data-pad="NEXT">NEXT<span>Enter</span></button>
+                  </div>
+                  <div class="leafy-pad-hint" data-pad-hint>
+                    ALARM: Use E-STOP (PB2) short press to arm/clear, hold 3 s to disarm. Trigger PIR in ARMED.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="leafy-iox-bar">
+              <div class="leafy-iox-head">
+                <p class="leafy-panel-label" style="margin:0;">I2C I/O Expanders (GPIOX 0x70 / 0x73) // Concurrent Memory Game</p>
+                <span class="leafy-iox-status" data-iox-status>TITLE — Press SW4 to start</span>
+              </div>
+              <div class="leafy-iox-slots" role="group" aria-label="Memory game LEDs and push-buttons">
+                <div class="leafy-iox-col">
+                  <span class="leafy-iox-led" data-led="red" data-iox-led="7" title="R4"></span>
+                  <button type="button" class="leafy-iox-btn" data-iox-btn="7">SW8</button>
+                </div>
+                <div class="leafy-iox-col">
+                  <span class="leafy-iox-led" data-led="red" data-iox-led="6" title="R3"></span>
+                  <button type="button" class="leafy-iox-btn" data-iox-btn="6">SW7</button>
+                </div>
+                <div class="leafy-iox-col">
+                  <span class="leafy-iox-led" data-led="red" data-iox-led="5" title="R2"></span>
+                  <button type="button" class="leafy-iox-btn" data-iox-btn="5">SW6</button>
+                </div>
+                <div class="leafy-iox-col">
+                  <span class="leafy-iox-led" data-led="red" data-iox-led="4" title="R1"></span>
+                  <button type="button" class="leafy-iox-btn" data-iox-btn="4">SW5</button>
+                </div>
+                <div class="leafy-iox-col">
+                  <span class="leafy-iox-led" data-led="yellow" data-iox-led="3" title="Y4"></span>
+                  <button type="button" class="leafy-iox-btn leafy-iox-btn--start" data-iox-btn="3">SW4*</button>
+                </div>
+                <div class="leafy-iox-col">
+                  <span class="leafy-iox-led" data-led="yellow" data-iox-led="2" title="Y3"></span>
+                  <button type="button" class="leafy-iox-btn" data-iox-btn="2">SW3</button>
+                </div>
+                <div class="leafy-iox-col">
+                  <span class="leafy-iox-led" data-led="yellow" data-iox-led="1" title="Y2"></span>
+                  <button type="button" class="leafy-iox-btn" data-iox-btn="1">SW2</button>
+                </div>
+                <div class="leafy-iox-col">
+                  <span class="leafy-iox-led" data-led="yellow" data-iox-led="0" title="Y1"></span>
+                  <button type="button" class="leafy-iox-btn" data-iox-btn="0">SW1</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: System architecture -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 07</span>
           <h2>System&nbsp;architecture</h2>
         </div>
         <div class="section-grid">
@@ -229,11 +390,11 @@
       </div>
     </section>
 
-    <!-- 03: Alarm and calculator -->
-    <section class="section">
+    <!-- 04: Alarm and calculator -->
+    <section class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 05</span>
+          <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 07</span>
           <h2>Alarm and&nbsp;calculator</h2>
         </div>
         <div class="two-col-grid">
@@ -261,7 +422,7 @@
               Lab 2 added <code>GPIO_Config()</code> and <code>GPIO_AltFunc()</code> so <code>i2c.c</code> could run <code>I2C2</code> in open-drain mode at 100&nbsp;kHz. We completed the register initialization for the 16&times;2 LCD (<code>0x7C</code>), RGB backlight (<code>0x5A</code>), and 12-pad touch sensor&nbsp;(<code>0xB4</code>).
             </p>
             <p>
-              In <code>calc.c</code>, a 9-state menu calls Thumb-2 assembly routines in <code>maths.s</code>. It supports 4-function math, Euclidean GCD, recursive Factorial, iterative Fibonacci, 10-item insertion Sort, and 1-decimal fixed-point&nbsp;Average.
+              In <code>calc.c</code>, a 9-state menu calls Thumb-2 assembly routines in <code>maths.s</code>. It supports 4-function math, Euclidean GCD, iterative Factorial, recursive Fibonacci, 10-item insertion Sort, and 1-decimal fixed-point&nbsp;Average.
             </p>
             <p>
               Following the Lab 2 Scavenger Hunt rules, we adapted Factorial from Tutorial 4 and SortArray from Group 317. We wrote the remaining routines ourselves in GNU&nbsp;assembly.
@@ -277,11 +438,11 @@
       </div>
     </section>
 
-    <!-- 04: Expanders, game and clock -->
-    <section class="section section-alt">
+    <!-- 05: Expanders, game and clock -->
+    <section class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 05</span>
+          <span class="eyebrow"><span class="eyebrow-num">05</span> <span class="eyebrow-slash">//</span> 07</span>
           <h2>Expanders, game and&nbsp;clock</h2>
         </div>
         <div class="section-grid">
@@ -317,11 +478,11 @@
       </div>
     </section>
 
-    <!-- 05: Enviro and motor -->
-    <section class="section">
+    <!-- 06: Enviro and motor -->
+    <section class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">05</span> <span class="eyebrow-slash">//</span> 05</span>
+          <span class="eyebrow"><span class="eyebrow-num">06</span> <span class="eyebrow-slash">//</span> 07</span>
           <h2>Enviro and&nbsp;motor</h2>
         </div>
         <div class="section-grid">
@@ -352,6 +513,231 @@
               </picture>
               <figcaption>BME680 sensor fusion reading <code>27.7&apos;C</code> and <code>34.4 %</code> RH over <code>SPI1</code>; the hero photo shows the <code>CLT</code> motor tuning&nbsp;page.</figcaption>
             </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07: Firmware Code Snippets -->
+    <section class="section" id="code">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-num">07</span> <span class="eyebrow-slash">//</span> 07</span>
+          <h2>Firmware&nbsp;code</h2>
+        </div>
+        <p class="section-lead">
+          Here are excerpts from our final STM32CubeIDE project covering the cooperative super-loop, register drivers, ARM assembly math, and closed-loop PI motor&nbsp;control.
+        </p>
+
+        <div class="code-explorer" id="code-explorer">
+          <div class="code-explorer-inner">
+            <div class="code-tabs-bar">
+              <div class="code-tabs" role="tablist" aria-label="Firmware source files">
+                <button type="button" class="code-tab" role="tab" id="tab-main" aria-controls="panel-main" aria-selected="true" tabindex="0">main.c</button>
+                <button type="button" class="code-tab" role="tab" id="tab-gpio" aria-controls="panel-gpio" aria-selected="false" tabindex="-1">gpio.c</button>
+                <button type="button" class="code-tab" role="tab" id="tab-maths" aria-controls="panel-maths" aria-selected="false" tabindex="-1">maths.s</button>
+                <button type="button" class="code-tab" role="tab" id="tab-rtc" aria-controls="panel-rtc" aria-selected="false" tabindex="-1">rtc.c</button>
+                <button type="button" class="code-tab" role="tab" id="tab-spi" aria-controls="panel-spi" aria-selected="false" tabindex="-1">SPI.c</button>
+                <button type="button" class="code-tab" role="tab" id="tab-motor" aria-controls="panel-motor" aria-selected="false" tabindex="-1">motor.c</button>
+              </div>
+              <button type="button" class="leafy-sim-btn" data-copy-code>Copy</button>
+            </div>
+
+            <div class="code-panel" role="tabpanel" id="panel-main" aria-labelledby="tab-main">
+              <div class="code-panel-meta">
+                <span>Src/main.c</span>
+                <span>1 ms cooperative super-loop &amp; bus housekeeping</span>
+              </div>
+              <pre class="ide-code-block"><code><span class="syn-keyword">int</span> <span class="syn-fn">main</span>(<span class="syn-keyword">void</span>) {
+    <span class="syn-fn">ConfigureSysClk</span>();
+    <span class="syn-fn">printf</span>(<span class="syn-str">"Welcome to Lab %c%c%c%d!\n"</span>, <span class="syn-num">67</span>, <span class="syn-num">69</span>, <span class="syn-num">71</span>, <span class="syn-num">0xC40</span>);
+
+    <span class="syn-fn">Init_Alarm</span>();
+    <span class="syn-fn">Init_Calc</span>();
+    <span class="syn-fn">Init_Game</span>();
+    <span class="syn-fn">Init_Clock</span>();
+    <span class="syn-fn">Init_Enviro</span>();
+    <span class="syn-fn">Init_Motor</span>();
+
+    <span class="syn-fn">StartSysTick</span>();
+
+    <span class="syn-keyword">while</span> (<span class="syn-num">1</span>) {
+        <span class="syn-fn">Task_Alarm</span>();
+        <span class="syn-fn">Task_Calc</span>();
+        <span class="syn-fn">Task_Game</span>();
+        <span class="syn-fn">Task_Clock</span>();
+        <span class="syn-fn">Task_Enviro</span>();
+        <span class="syn-fn">Task_Motor</span>();
+
+        <span class="syn-comment">// Housekeeping: UI, virtual expanders &amp; queued serial buses</span>
+        <span class="syn-fn">UpdateIOExpanders</span>();
+        <span class="syn-fn">UpdateDisplay</span>();
+        <span class="syn-fn">ScanTouchpad</span>();
+        <span class="syn-fn">ServiceI2CRequests</span>();
+        <span class="syn-fn">ServiceSPIRequests</span>();
+
+        <span class="syn-fn">WaitForSysTick</span>();
+    }
+}</code></pre>
+            </div>
+
+            <div class="code-panel" role="tabpanel" id="panel-gpio" aria-labelledby="tab-gpio" hidden>
+              <div class="code-panel-meta">
+                <span>Drivers/Src/gpio.c</span>
+                <span>Register-level port clocks &amp; emulated GPIOX I2C expanders</span>
+              </div>
+              <pre class="ide-code-block"><code><span class="syn-comment">// Enable the peripheral clock for a GPIO port</span>
+<span class="syn-keyword">void</span> <span class="syn-fn">GPIO_PortEnable</span> (Port_t port) {
+    uint32_t shiftNum = ((uint32_t)port - <span class="syn-num">0x42020000</span>) / <span class="syn-num">0x400</span>;
+    RCC-&gt;AHB2ENR |= <span class="syn-num">0b1</span> &lt;&lt; shiftNum;
+}
+
+<span class="syn-comment">// Emulated GPIO peripheral registers for I/O expander</span>
+GPIO_TypeDef IOX_GPIO_Regs = {<span class="syn-num">0xFFFFFFFF</span>, <span class="syn-num">0</span>, <span class="syn-num">0</span>, <span class="syn-num">0</span>, <span class="syn-num">0</span>, <span class="syn-num">0</span>, <span class="syn-num">0</span>, <span class="syn-num">0</span>, {<span class="syn-num">0</span>, <span class="syn-num">0</span>}, <span class="syn-num">0</span>, <span class="syn-num">0</span>, <span class="syn-num">0</span>};
+<span class="syn-keyword">static</span> I2C_Xfer_t IOX_LEDs = {&amp;LeafyI2C, <span class="syn-num">0x70</span>, &amp;IOX_txData, <span class="syn-num">1</span>, <span class="syn-num">1</span>};
+<span class="syn-keyword">static</span> I2C_Xfer_t IOX_PBs  = {&amp;LeafyI2C, <span class="syn-num">0x73</span>, &amp;IOX_rxData, <span class="syn-num">1</span>, <span class="syn-num">1</span>};
+
+<span class="syn-keyword">void</span> <span class="syn-fn">UpdateIOExpanders</span>(<span class="syn-keyword">void</span>) {
+    <span class="syn-comment">// Copy to/from data buffers, with active-low polarity inversion</span>
+    IOX_txData = ~(GPIOX-&gt;ODR &amp; <span class="syn-num">0xFF</span>);  <span class="syn-comment">// LEDs in bits 7:0</span>
+    GPIOX-&gt;IDR = (~IOX_rxData) &lt;&lt; <span class="syn-num">8</span>;    <span class="syn-comment">// PBs  in bits 15:8</span>
+
+    <span class="syn-keyword">if</span> (!IOX_LEDs.busy) <span class="syn-fn">I2C_Request</span>(&amp;IOX_LEDs);
+    <span class="syn-keyword">if</span> (!IOX_PBs.busy)  <span class="syn-fn">I2C_Request</span>(&amp;IOX_PBs);
+}</code></pre>
+            </div>
+
+            <div class="code-panel" role="tabpanel" id="panel-maths" aria-labelledby="tab-maths" hidden>
+              <div class="code-panel-meta">
+                <span>Drivers/Src/maths.s</span>
+                <span>ARM Cortex-M33 Thumb-2 Euclidean GCD &amp; fixed-point Average</span>
+              </div>
+              <pre class="ide-code-block"><code><span class="syn-comment">// uint32_t GCD(uint32_t A, uint32_t B);</span>
+<span class="syn-keyword">.global</span> GCD
+<span class="syn-fn">GCD:</span>
+<span class="syn-fn">gcd_loop:</span>
+    CMP r0, r1
+    BEQ gcd_done
+    BGT a_greater
+    SUB R1, R1, R0
+    B   gcd_loop
+<span class="syn-fn">a_greater:</span>
+    SUB R0, R0, R1
+    B   gcd_loop
+<span class="syn-fn">gcd_done:</span>
+    BX  lr
+
+<span class="syn-comment">// uint32_t Average(uint32_t point, uint32_t count);</span>
+<span class="syn-keyword">.global</span> Average
+<span class="syn-fn">Average:</span>
+    CMP R1, #<span class="syn-num">0</span>
+    BEQ noArgs
+    CMP R1, #<span class="syn-num">10</span>
+    IT  HS
+    MOVHS R1, #<span class="syn-num">10</span>
+    MOV R2, #<span class="syn-num">0</span>
+    PUSH {R4, R5}
+    MOV R4, R1
+    MOV R5, #<span class="syn-num">10</span>
+<span class="syn-fn">averageLoop:</span>
+    LDR  R3, [R0], #<span class="syn-num">4</span>
+    ADD  R2, R2, R3
+    SUBS R1, R1, #<span class="syn-num">1</span>
+    BNE  averageLoop
+    MUL  R2, R2, R5
+    UDIV R0, R2, R4
+    POP  {R4, R5}
+    BX   LR
+<span class="syn-fn">noArgs:</span>
+    MOV R0, #<span class="syn-num">0</span>
+    BX  LR</code></pre>
+            </div>
+
+            <div class="code-panel" role="tabpanel" id="panel-rtc" aria-labelledby="tab-rtc" hidden>
+              <div class="code-panel-meta">
+                <span>Drivers/Src/rtc.c</span>
+                <span>32.768 kHz LSE oscillator setup &amp; BCD time extraction</span>
+              </div>
+              <pre class="ide-code-block"><code><span class="syn-keyword">#define</span> PDA (<span class="syn-num">128</span> - <span class="syn-num">1</span>)
+<span class="syn-keyword">#define</span> PDS (<span class="syn-num">256</span> - <span class="syn-num">1</span>)
+
+<span class="syn-keyword">void</span> <span class="syn-fn">RTC_Enable</span> (<span class="syn-keyword">void</span>) {
+    <span class="syn-comment">// Enable PWR clock and backup-domain write access</span>
+    RCC-&gt;APB1ENR1 |= (<span class="syn-num">0b1</span> &lt;&lt; <span class="syn-num">28</span>);
+    PWR-&gt;CR1      |= (<span class="syn-num">0b1</span> &lt;&lt; <span class="syn-num">8</span>);
+
+    <span class="syn-comment">// Enable 32.768 kHz LSE and route to RTC</span>
+    RCC-&gt;BDCR |= (<span class="syn-num">0b1</span> &lt;&lt; <span class="syn-num">0</span>);
+    RCC-&gt;BDCR = (RCC-&gt;BDCR &amp; ~(<span class="syn-num">0b11</span> &lt;&lt; <span class="syn-num">8</span>)) | (<span class="syn-num">0b01</span> &lt;&lt; <span class="syn-num">8</span>);
+    RCC-&gt;BDCR |= (<span class="syn-num">0b1</span> &lt;&lt; <span class="syn-num">15</span>);
+    RCC-&gt;APB1ENR1 |= (<span class="syn-num">0b1</span> &lt;&lt; <span class="syn-num">10</span>);
+
+    RTC-&gt;WPR = <span class="syn-num">0xCA</span>;
+    RTC-&gt;WPR = <span class="syn-num">0x53</span>;
+    RTC-&gt;ICSR |= (<span class="syn-num">0b1</span> &lt;&lt; <span class="syn-num">7</span>);
+    <span class="syn-keyword">while</span> (!(RTC-&gt;ICSR &amp; (<span class="syn-num">0b1</span> &lt;&lt; <span class="syn-num">6</span>))) {}
+    RTC-&gt;PRER = (PDA &lt;&lt; <span class="syn-num">16</span>) | (PDS &lt;&lt; <span class="syn-num">0</span>);
+    RTC-&gt;ICSR &amp;= ~(<span class="syn-num">0b1</span> &lt;&lt; <span class="syn-num">7</span>);
+}</code></pre>
+            </div>
+
+            <div class="code-panel" role="tabpanel" id="panel-spi" aria-labelledby="tab-spi" hidden>
+              <div class="code-panel-meta">
+                <span>Drivers/Src/SPI.c</span>
+                <span>Non-blocking linked-list SPI1 driver for Bosch BME680</span>
+              </div>
+              <pre class="ide-code-block"><code><span class="syn-keyword">void</span> <span class="syn-fn">ServiceSPIRequests</span> (<span class="syn-keyword">void</span>) {
+    <span class="syn-keyword">if</span> (head == NULL) <span class="syn-keyword">return</span>;
+
+    SPI_Xfer_t *p = head;
+    SPI_TypeDef *SPI = p-&gt;bus-&gt;iface;
+    <span class="syn-keyword">volatile</span> uint8_t *DR = (<span class="syn-keyword">volatile</span> uint8_t *)&amp;SPI-&gt;DR;
+
+    <span class="syn-keyword">if</span> (n == -<span class="syn-num">1</span>) {
+        n = <span class="syn-num">0</span>;
+        <span class="syn-fn">GPIO_Output</span>(p-&gt;bus-&gt;pinNSS, LOW);
+        <span class="syn-keyword">if</span> (p-&gt;dir == RX) *DR = <span class="syn-num">0</span>;  <span class="syn-comment">// Dummy clock TX</span>
+    } <span class="syn-keyword">else if</span> (n &lt; p-&gt;size) {
+        <span class="syn-keyword">if</span> (p-&gt;dir == TX &amp;&amp; (SPI-&gt;SR &amp; SPI_SR_TXE)) {
+            <span class="syn-keyword">if</span> (n &gt; <span class="syn-num">0</span>) *DR;
+            *DR = p-&gt;data[n++];
+        }
+        <span class="syn-keyword">if</span> (p-&gt;dir == RX &amp;&amp; (SPI-&gt;SR &amp; SPI_SR_RXNE)) {
+            p-&gt;data[n++] = *DR;
+            <span class="syn-keyword">if</span> (n &lt; p-&gt;size) *DR = <span class="syn-num">0</span>;
+        }
+    } <span class="syn-keyword">else</span> {
+        head = p-&gt;next; p-&gt;next = NULL; p-&gt;busy = <span class="syn-num">0</span>; n = -<span class="syn-num">1</span>;
+        <span class="syn-keyword">if</span> (p-&gt;dir == TX) <span class="syn-keyword">while</span> (SPI-&gt;SR &amp; SPI_SR_RXNE) *DR;
+        <span class="syn-keyword">if</span> (p-&gt;last) <span class="syn-fn">GPIO_Output</span>(p-&gt;bus-&gt;pinNSS, HIGH);
+    }
+}</code></pre>
+            </div>
+
+            <div class="code-panel" role="tabpanel" id="panel-motor" aria-labelledby="tab-motor" hidden>
+              <div class="code-panel-meta">
+                <span>Src/motor.c</span>
+                <span>40 Hz PI motor controller with dual optical encoders</span>
+              </div>
+              <pre class="ide-code-block"><code><span class="syn-keyword">int</span> Np = <span class="syn-num">8</span>;  <span class="syn-keyword">float</span> dp = <span class="syn-num">0.1</span>;    <span class="syn-comment">// Kp = 0.8 after tuning</span>
+<span class="syn-keyword">int</span> Ni = <span class="syn-num">11</span>; <span class="syn-keyword">float</span> di = <span class="syn-num">0.001</span>;  <span class="syn-comment">// Ki = 0.011 after tuning</span>
+
+<span class="syn-comment">// 48 MHz / (100 * 240 * 50) = 40 Hz update; 11 PPR * 34:1 * 2 encoders</span>
+rpmScalingFactor = ((<span class="syn-keyword">float</span>)(<span class="syn-num">48e6</span> / ((PWM_PSC+<span class="syn-num">1</span>)*(PWM_ARR+<span class="syn-num">1</span>)*(PWM_RCR+<span class="syn-num">1</span>)))
+                   / (<span class="syn-num">11.0f</span> * <span class="syn-num">34.0f</span> * <span class="syn-num">2.0f</span>)) * <span class="syn-num">60.0f</span>;
+
+<span class="syn-keyword">if</span> (timerCount - prevTimerCount &gt; <span class="syn-num">0</span>) {
+    <span class="syn-keyword">float</span> measuredRPM = (<span class="syn-keyword">float</span>)totalPulses * rpmScalingFactor;
+    <span class="syn-keyword">float</span> Kp = (<span class="syn-keyword">float</span>)Np * dp;
+    <span class="syn-keyword">float</span> Ki = (<span class="syn-keyword">float</span>)Ni * di;
+    errorRpm = desiredRPM - measuredRPM;
+    errorRpmSum = (Ki == <span class="syn-num">0</span>) ? <span class="syn-num">0</span> : (errorRpmSum + errorRpm);
+
+    error    = errorRpm    / MAX_SPEED * (<span class="syn-keyword">float</span>)(PWM_ARR + <span class="syn-num">1</span>);
+    errorSum = errorRpmSum / MAX_SPEED * (<span class="syn-keyword">float</span>)(PWM_ARR + <span class="syn-num">1</span>);
+    <span class="syn-fn">TimerOutput</span>(Motor, <span class="syn-fn">round</span>(Kp * error + Ki * errorSum));
+}</code></pre>
+            </div>
           </div>
         </div>
       </div>
@@ -414,6 +800,7 @@
     </div>
   </footer>
 
+  <script src="assets/ceg3136-sim.js?v=1.0.0" defer></script>
   <script src="assets/main.js?v=3.3.2" defer></script>
 </body>
 
