@@ -450,5 +450,98 @@ describe('initHeroBgMotion and initRoleTypewriter', () => {
     expect(tl.style.transform).toBe('');
     expect(br.style.transform).toBe('');
   });
+
+  it('defaults to light theme regardless of OS dark preference and toggles to dark', () => {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.removeItem('td-theme');
+
+    window.matchMedia = jest.fn().mockImplementation((q) => ({
+      matches: q === '(prefers-color-scheme: dark)',
+      addEventListener: jest.fn()
+    }));
+
+    document.head.innerHTML = `<meta name="theme-color" content="#ebedf0">`;
+    document.body.innerHTML = `
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme"></button>
+    `;
+
+    jest.resetModules();
+    require('../main.js');
+
+    const toggle = document.querySelector('.theme-toggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    expect(document.documentElement.getAttribute('data-theme')).toBeNull();
+    expect(toggle.getAttribute('aria-label')).toBe('Switch to dark theme');
+    expect(themeMeta.getAttribute('content')).toBe('#ebedf0');
+
+    toggle.click();
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(localStorage.getItem('td-theme')).toBe('dark');
+    expect(toggle.getAttribute('aria-label')).toBe('Switch to light theme');
+    expect(themeMeta.getAttribute('content')).toBe('#12161f');
+
+    toggle.click();
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(localStorage.getItem('td-theme')).toBe('light');
+    expect(toggle.getAttribute('aria-label')).toBe('Switch to dark theme');
+    expect(themeMeta.getAttribute('content')).toBe('#ebedf0');
+  });
+
+  it('locks projects reticle corners onto hovered or focused project card and resets on leave', () => {
+    document.body.innerHTML = `
+      <div class="projects-frame">
+        <div class="projects-reticle" aria-hidden="true">
+          <svg class="projects-reticle-corner projects-reticle-corner--tl" viewBox="0 0 34 34"></svg>
+          <svg class="projects-reticle-corner projects-reticle-corner--tr" viewBox="0 0 34 34"></svg>
+          <svg class="projects-reticle-corner projects-reticle-corner--bl" viewBox="0 0 34 34"></svg>
+          <svg class="projects-reticle-corner projects-reticle-corner--br" viewBox="0 0 34 34"></svg>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card"><a href="#p1" class="card-link-wrapper">P1</a></article>
+          <article class="project-card"><a href="#p2" class="card-link-wrapper">P2</a></article>
+        </div>
+      </div>
+    `;
+
+    const frame = document.querySelector('.projects-frame');
+    const grid = document.querySelector('.projects-grid');
+    const cards = document.querySelectorAll('.project-card');
+
+    frame.getBoundingClientRect = () => ({ left: 50, top: 200, right: 1050, bottom: 700, width: 1000, height: 500 });
+    cards[0].getBoundingClientRect = () => ({ left: 64, top: 214, right: 534, bottom: 686, width: 470, height: 472 });
+    cards[1].getBoundingClientRect = () => ({ left: 566, top: 214, right: 1036, bottom: 686, width: 470, height: 472 });
+
+    jest.resetModules();
+    require('../main.js');
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+
+    const reticle = document.querySelector('.projects-reticle');
+    const tl = document.querySelector('.projects-reticle-corner--tl');
+    const tr = document.querySelector('.projects-reticle-corner--tr');
+    const bl = document.querySelector('.projects-reticle-corner--bl');
+    const br = document.querySelector('.projects-reticle-corner--br');
+
+    cards[1].dispatchEvent(new MouseEvent('mouseenter', { bubbles: false }));
+
+    expect(reticle.classList.contains('is-locked')).toBe(true);
+    expect(tl.style.transform).toBe('translate3d(509.0px, 7.0px, 0)');
+    expect(tr.style.transform).toBe('translate3d(-7.0px, 7.0px, 0)');
+    expect(bl.style.transform).toBe('translate3d(509.0px, -7.0px, 0)');
+    expect(br.style.transform).toBe('translate3d(-7.0px, -7.0px, 0)');
+
+    grid.dispatchEvent(new MouseEvent('mouseleave', { bubbles: false }));
+    expect(reticle.classList.contains('is-locked')).toBe(false);
+    expect(tl.style.transform).toBe('');
+    expect(br.style.transform).toBe('');
+
+    cards[0].dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(reticle.classList.contains('is-locked')).toBe(true);
+    expect(tl.style.transform).toBe('translate3d(7.0px, 7.0px, 0)');
+
+    grid.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
+    expect(reticle.classList.contains('is-locked')).toBe(false);
+    expect(tl.style.transform).toBe('');
+  });
 });
 

@@ -1042,27 +1042,26 @@ function initRoleTypewriter() {
   schedule(2400);
 }
 
-// --- Hero Reticle Microinteraction ---
-function initHeroReticle() {
-  const reticle = document.querySelector('.hero-reticle');
-  const visual = reticle && reticle.closest('.hero-visual');
-  const work = visual && visual.querySelector('.hero-work');
-  if (!reticle || !visual || !work) return;
+// --- Card Reticle Microinteraction ---
+function bindReticle({ reticleSelector, frameSelector, listSelector, itemSelector, cornerPrefix, pad }) {
+  const reticle = document.querySelector(reticleSelector);
+  const frame = reticle && reticle.closest(frameSelector);
+  const list = frame && frame.querySelector(listSelector);
+  if (!reticle || !frame || !list) return;
 
-  const tl = reticle.querySelector('.hero-reticle-corner--tl');
-  const tr = reticle.querySelector('.hero-reticle-corner--tr');
-  const bl = reticle.querySelector('.hero-reticle-corner--bl');
-  const br = reticle.querySelector('.hero-reticle-corner--br');
+  const tl = reticle.querySelector(`.${cornerPrefix}--tl`);
+  const tr = reticle.querySelector(`.${cornerPrefix}--tr`);
+  const bl = reticle.querySelector(`.${cornerPrefix}--bl`);
+  const br = reticle.querySelector(`.${cornerPrefix}--br`);
   if (!tl || !tr || !bl || !br) return;
 
-  const cards = Array.from(work.querySelectorAll('.hero-work-item'));
+  const cards = Array.from(list.querySelectorAll(itemSelector));
   if (!cards.length) return;
 
   let activeCard = null;
-  const pad = 6;
 
   function lockTo(card) {
-    const vRect = visual.getBoundingClientRect();
+    const vRect = frame.getBoundingClientRect();
     const cRect = card.getBoundingClientRect();
     const tLeft = cRect.left - vRect.left - pad;
     const tTop = cRect.top - vRect.top - pad;
@@ -1096,13 +1095,40 @@ function initHeroReticle() {
     });
   });
 
-  work.addEventListener('mouseleave', reset);
-  work.addEventListener('focusout', (e) => {
-    if (!work.contains(e.relatedTarget)) reset();
+  list.addEventListener('mouseleave', reset);
+  list.addEventListener('focusout', (e) => {
+    if (!list.contains(e.relatedTarget)) reset();
+  });
+  list.addEventListener('transitionend', (e) => {
+    if (activeCard && e.target === activeCard && e.propertyName === 'transform') {
+      lockTo(activeCard);
+    }
   });
   window.addEventListener('resize', () => {
     if (activeCard) lockTo(activeCard);
   }, { passive: true });
+}
+
+function initHeroReticle() {
+  bindReticle({
+    reticleSelector: '.hero-reticle',
+    frameSelector: '.hero-visual',
+    listSelector: '.hero-work',
+    itemSelector: '.hero-work-item',
+    cornerPrefix: 'hero-reticle-corner',
+    pad: 6
+  });
+}
+
+function initProjectsReticle() {
+  bindReticle({
+    reticleSelector: '.projects-reticle',
+    frameSelector: '.projects-frame',
+    listSelector: '.projects-grid',
+    itemSelector: '.project-card',
+    cornerPrefix: 'projects-reticle-corner',
+    pad: 7
+  });
 }
 
 // --- Initialize All Features ---
@@ -1112,6 +1138,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroBgMotion();
   initRoleTypewriter();
   initHeroReticle();
+  initProjectsReticle();
   initLightbox();
   initMasonryGrid();
   initResumeModal();
@@ -1119,25 +1146,25 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// Theme toggle: light is the default, dark follows the OS until the visitor
-// picks one. The choice is saved per browser.
+// Theme toggle: light is always the default; dark is opt-in via the header
+// toggle and saved per browser.
 (function initThemeToggle() {
   const toggle = document.querySelector('.theme-toggle');
   if (!toggle) return;
   const root = document.documentElement;
-  const media = typeof window.matchMedia === 'function'
-    ? window.matchMedia('(prefers-color-scheme: dark)')
-    : null;
 
   function currentTheme() {
-    const forced = root.getAttribute('data-theme');
-    if (forced === 'dark' || forced === 'light') return forced;
-    return media && media.matches ? 'dark' : 'light';
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
   function sync() {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    const theme = currentTheme();
+    const next = theme === 'dark' ? 'light' : 'dark';
     toggle.setAttribute('aria-label', `Switch to ${next} theme`);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', theme === 'dark' ? '#12161f' : '#ebedf0');
+    }
   }
 
   toggle.addEventListener('click', () => {
@@ -1148,11 +1175,5 @@ document.addEventListener('DOMContentLoaded', () => {
     document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next } }));
   });
 
-  if (media && typeof media.addEventListener === 'function') {
-    media.addEventListener('change', () => {
-      sync();
-      document.dispatchEvent(new CustomEvent('themechange'));
-    });
-  }
   sync();
 })();

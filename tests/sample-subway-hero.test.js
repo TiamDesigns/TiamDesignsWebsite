@@ -25,8 +25,8 @@ describe('Sample Subway Hero & Header UI', () => {
     expect(teamCredits).not.toBeNull();
 
     const text = teamCredits.textContent;
-    expect(text).toContain('Isaac Pinarski (Civil Eng Student)');
-    expect(text).toContain('Radhe Pandey (Civil Eng Student)');
+    expect(text).toContain('Isaac Pinarski (Civil Eng)');
+    expect(text).toContain('Radhe Pandey (Civil Eng)');
     expect(text).toContain('Eden Irwin (Chem Eng)');
     expect(text).toContain('Professor David Knox');
     expect(text).toContain('group lead');

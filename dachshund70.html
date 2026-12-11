@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ebedf0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebedf0">
   <script>
     /* Apply a saved theme choice before first paint */
-    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); if (t === 'dark') { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#12161f'); } } } catch (e) {}
   </script>
   <title>Dachshund70 &mdash; Testing AI on Hardware Development | Tiam Designs</title>
   <meta name="description" content="A tri-mode keyboard I'm designing from scratch to test AI on real hardware development: PCBs, case, firmware and app, with a record of the decisions I made and the issues I caught." />
@@ -31,7 +30,7 @@
       "@context": "https://schema.org",
       "@type": "CreativeWork",
       "name": "Dachshund70 – Testing AI on Hardware Development",
-      "description": "A tri-mode keyboard designed from scratch to test AI on real hardware development, with a record of Tiam's decisions and the issues Tiam caught.",
+      "description": "A tri-mode keyboard designed from scratch to test AI on real hardware development, with a record of the decisions I made and the issues I caught.",
       "url": "https://tiamdesigns.com/dachshund70.html",
       "image": "https://tiamdesigns.com/assets/og/dachshund70.jpg",
       "author": { "@type": "Person", "name": "Tiam Bennett", "url": "https://tiamdesigns.com/" }
@@ -60,7 +59,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.7.10">
+  <link rel="stylesheet" href="assets/styles.css?v=3.7.11">
 </head>
 
 <body id="top">
@@ -129,7 +128,7 @@
         <div class="hero-content hero-text">
           <p class="hero-kicker">PHYSICAL IXD · AI EXPERIMENT · IN DEVELOPMENT</p>
           <h1>Dachshund70 &ndash; Testing AI on Real Hardware&nbsp;Development</h1>
-          <p class="hero-subtitle">A wireless keyboard I'm designing from scratch to find out how much of a hardware product an AI can build: PCBs, a switch plate, a machined case, firmware, a configuration protocol, a driver and a desktop app. Claude Code does most of the drafting, routing, coding and CAD. I set the direction, make the calls and review every result, and I keep a record of where my judgment changed the&nbsp;design.</p>
+          <p class="hero-subtitle">I'm designing a wireless keyboard from scratch to see how much of a real hardware product AI can handle. That covers PCBs, a plate, a machined case, firmware, a protocol, a driver, and a desktop app. Claude Code does most of the drafting, routing, coding, and CAD. I set the direction, review everything, and log where my calls changed the&nbsp;design.</p>
           <div class="hero-team-credits">
             <span class="team-label">// STATUS: PRE-PCB ORDER</span>
             <p>The boards are designed, the firmware is built and tested on a PC and in CI, and the case is on its third revision. <strong>No PCBs have been ordered yet</strong>, so nothing has run on real hardware. The schedule is in <a href="#schedule">section&nbsp;06</a>.</p>
@@ -184,9 +183,12 @@
             </p>
             <p>
               I set up the project so the results would be honest. <strong>Claude Code does the legwork, and I make every
-              decision that has more than one reasonable answer.</strong> Each change goes through a pull request with CI, the
-              repository logs which calls were mine, and I review the CAD and PCBs myself in Fusion 360 and KiCad before
-              anything is kept. Where I can, I check the design physically with printed test&nbsp;parts.
+              decision that has more than one reasonable&nbsp;answer.</strong>
+            </p>
+            <p>
+              Every change goes through a PR with CI, and the repo logs which calls were mine. I inspect all CAD and PCBs
+              myself in Fusion 360 and KiCad before keeping anything. Where I can, I check the design physically with printed
+              test&nbsp;parts.
             </p>
             <p>
               The project was called the Dachshund60F until November 2026, when I renamed it the&nbsp;Dachshund70.
@@ -240,8 +242,8 @@
           <div>
             <h3 class="subhead-mono">Stage 01 // Rev 1, Oct 27&ndash;29: generated from a script</h3>
             <p>
-              The AI wrote a CadQuery script that built the whole case from parameters and from the plate's own outline:
-              top and bottom shells at a 7&deg; typing angle, a brass weight shaped like a dog bone and eight gasket&nbsp;socks.
+              The AI wrote a CadQuery script that built the whole case from parameters and the plate outline. It generated
+              top and bottom shells at a 7&deg; typing angle, a dog-bone brass weight, and eight gasket&nbsp;socks.
             </p>
             <p>I reviewed every export in Fusion 360 and sent the changes&nbsp;back:</p>
             <ul class="feature-list">
@@ -275,8 +277,8 @@
             <h3 class="subhead-mono">Stage 02 // Rev 2, Nov 3: rebuilt in Fusion 360</h3>
             <p>
               The AI rebuilt the case in Fusion 360 by writing Python against Fusion's API, so the model can be regenerated
-              from scripts in the repo. Rev 2 sat at 4&deg;, with top and bottom aluminum blocks, an accent ring between
-              them, a stepped floor and a 331&nbsp;g brass weight&nbsp;underneath.
+              from scripts in the repo. Rev 2 sat at 4&deg; with top and bottom aluminum blocks and an accent ring between
+              them. Underneath, it used a stepped floor and a 331&nbsp;g brass&nbsp;weight.
             </p>
             <p>
               Working inside Fusion showed a limit of the AI. Rolling the timeline back and forward reset every imported
@@ -301,8 +303,11 @@
             <h3 class="subhead-mono">Stage 03 // Rev 3, Nov 16&ndash;24: my 14-point review</h3>
             <p>
               After reviewing rev 2 I wrote a 14-point list of changes, and the AI worked through it in Fusion. The brass
-              weight went. The floor under the keys became one surface for 3&nbsp;mm of foam, the gasket retainers moved into the
-              bottom shell and the screen window was matched to the roller opening. When both shells had picked up too many
+              weight&nbsp;went.
+            </p>
+            <p>
+              The floor under the keys became one flat surface for 3&nbsp;mm of foam. The gasket retainers moved into the
+              bottom shell, and the screen window matched the roller opening. When both shells had picked up too many
               leftover faces to machine cleanly, I had them rebuilt from&nbsp;scratch.
             </p>
             <ul class="feature-list">
@@ -344,17 +349,20 @@
           <h3 class="subhead-mono subhead-mono--accent">Stage 04 // Nov 25&ndash;30: getting it ready to print</h3>
           <p>
             Now the case is being prepared for test prints on a Bambu Lab A1, split into halves that fit its bed. It went
-            through eleven print sets (v12 to v22) in six days, each one changed from my review of the last. The screen
-            also changed to a 2.7&Prime; touch e-paper panel with a front light. I had the 3.7&Prime; and 2.9&Prime; panels
-            tried first and dropped them: one made the case 27&nbsp;mm wider and the other had no room to fold its&nbsp;ribbon.
+            through eleven print sets (v12 to v22) in six days, each one changed from my review of the&nbsp;last.
+          </p>
+          <p>
+            The screen also changed to a 2.7&Prime; touch e-paper panel with a front light. We tried the 3.7&Prime; and
+            2.9&Prime; panels first and dropped them. One made the case 27&nbsp;mm wider, and the other left no room to fold
+            its&nbsp;ribbon.
           </p>
           <ul class="feature-list">
             <li>Rejected a screen slot and two-screw tray that would droop and were too complex to&nbsp;print</li>
-            <li>Had the joint and roof over the USB hub removed, since they were the overhangs spoiling the&nbsp;print</li>
+            <li>Cut the joint and roof over the USB hub because those overhangs were spoiling the&nbsp;prints</li>
             <li>Took the laptop and USB icons off the back ports as too detailed, and kept one small paw print for the port to the&nbsp;computer</li>
             <li>Kept everything off the mainboard so it floats for typing feel, so the screen support screws to the bottom&nbsp;shell</li>
-            <li>Spotted hairline sliver faces on the accent ring and a lip of up to 0.8&nbsp;mm left by an old fill, both of which the AI had&nbsp;missed</li>
-            <li>Asked for the plate to follow the bezel openings and for every gap around the screen and roller to match the 3.81&nbsp;mm lanes between&nbsp;keys</li>
+            <li>Spotted hairline slivers on the accent ring and a 0.8&nbsp;mm lip from an old fill that the AI&nbsp;missed</li>
+            <li>Matched the plate to the bezel openings so every gap around the screen and roller equals the 3.81&nbsp;mm key&nbsp;lanes</li>
           </ul>
         </div>
       </div>
@@ -387,7 +395,7 @@
               </li>
               <li>
                 <strong class="tech-title">Case CAD &amp; Docs</strong>
-                <span class="tech-desc">Python scripts that build and export the Fusion 360 case, the renders on this page, CI, a bring-up test plan and a detailed progress&nbsp;log.</span>
+                <span class="tech-desc">Python scripts for the Fusion 360 case, these renders, CI, a bring-up test plan, and a progress&nbsp;log.</span>
               </li>
             </ul>
           </div>
@@ -527,10 +535,12 @@
           <div class="col-media-card">
             <h3 class="subhead-mono">Catch 02: A Button You Couldn't Press</h3>
             <p>
-              The AI treated the encoder's click as a press <strong>down</strong> on the wheel. On this part the switch is
-              pressed <strong>along the shaft</strong> (0.5&nbsp;mm of travel), and the end of the wheel was buried inside the case
-              wall. The model looked fine, and nobody could have used the button. I had the wheel brought out through the end
-              wall so a finger can push its end&nbsp;in.
+              The AI treated the encoder's click as a press <strong>down</strong> on the wheel. On this part, the switch presses
+              <strong>along the shaft</strong> with 0.5&nbsp;mm of travel. The wheel end was buried inside the case&nbsp;wall.
+            </p>
+            <p>
+              The model looked fine, and nobody could have used the button. I had the wheel brought out through the end wall
+              so a finger can push its end&nbsp;in.
             </p>
             <figure class="tech-figure">
               <picture>
@@ -546,10 +556,10 @@
           <div class="col-media-card">
             <h3 class="subhead-mono">Catch 03: Gaskets Facing the Wrong Way</h3>
             <p>
-              The AI misread my description of the plate's gasket tabs, then modeled the gaskets pointing out toward the case wall,
-              where they couldn't seat under the bezel. I had the tabs redrawn as branched nubs with the silicone socks lying
-              along the plate edge. In rev 3 the retainers screw up into the top shell, so the shell, plate, socks and
-              retainers come out as one&nbsp;sub-assembly.
+              The AI misread my description of the plate's gasket tabs and pointed the gaskets toward the case wall. They
+              couldn't seat under the bezel. I had the tabs redrawn as branched nubs with the silicone socks lying along the
+              plate edge. In rev 3 the retainers screw up into the top shell, so the shell, plate, socks and retainers come
+              out as one&nbsp;sub-assembly.
             </p>
             <figure class="tech-figure">
               <picture>
@@ -563,9 +573,9 @@
           <div class="col-media-card">
             <h3 class="subhead-mono">Catch 04: A Case You Couldn't Machine</h3>
             <p>
-              After many rounds of edits, the AI's top shell was full of leftovers: stray holes, thin slivers, patched faces and
-              cylinder stubs that read as holes from outside. None of it failed a check, and all of it would cost money on a
-              CNC quote. I had shell A rebuilt as one clean outer skin with a single underside pocket and consistent corner&nbsp;radii.
+              After many edits, the AI's top shell collected leftover geometry: stray holes, thin slivers, patched faces, and
+              stubs that looked like holes. None of it failed a check, and all of it would cost money on a CNC quote. I had
+              shell A rebuilt as one clean outer skin with a single underside pocket and consistent corner&nbsp;radii.
             </p>
             <figure class="tech-figure">
               <picture>
@@ -599,7 +609,7 @@
             </li>
             <li>
               <strong class="tech-title">An Open, Unfinished First Case</strong>
-              <span class="tech-desc">The AI's first case left the screen uncovered, showed the plate beside the arrow keys, and had a 510&nbsp;g brass weight exposed through the bottom with its screws facing the wrong&nbsp;way.</span>
+              <span class="tech-desc">The AI's first case left the screen uncovered and exposed the plate beside the arrow keys. Its 510&nbsp;g brass weight stuck out the bottom with backwards&nbsp;screws.</span>
             </li>
           </ul>
         </div>
@@ -614,7 +624,7 @@
           <h2>Status &amp;&nbsp;schedule</h2>
         </div>
         <p class="section-lead">
-          The electronics and firmware are done on paper and on a PC, and the case is being prepared for test prints with a 2.7&Prime; touch e-paper screen. I'm
+          The electronics and firmware are ready on paper and on a PC. Next, the case is being prepped for test prints with a 2.7&Prime; touch e-paper screen. I'm
           also designing a wired version alongside it, with an RP2350 and a USB hub on the back. The next steps, in&nbsp;order:
         </p>
         <div class="highlight-card">
@@ -625,7 +635,7 @@
             </div>
             <div class="lifecycle-step step-sample">
               <span class="step-num">02</span>
-              <div class="step-text"><strong class="step-label">Bring-up &amp; testing:</strong> flash the bootloader and firmware, then work through the bring-up plan: rail voltages, current draw in every power state, scan rate, latency and radio range. Fix what the real boards&nbsp;show.</div>
+              <div class="step-text"><strong class="step-label">Bring-up &amp; testing:</strong> flash the bootloader and firmware, then run the bring-up plan. Measure rail voltages, power-state current draw, scan rate, latency, and radio range. Fix what the real boards&nbsp;show.</div>
             </div>
             <div class="lifecycle-step step-contain">
               <span class="step-num">03</span>
@@ -706,29 +716,28 @@
             </li>
             <li>
               <strong class="tech-title">How I Keep It Honest</strong>
-              <span class="tech-desc">Checks I can trust: DRC and ERC, tests that compare the pin map against the PCB, CI on every change, printed test parts, and a bring-up plan with measured&nbsp;numbers.</span>
+              <span class="tech-desc">Checks I can trust: DRC, ERC, and pin-map tests against the PCB. Every change runs CI, backed by printed test parts and a measured bring-up&nbsp;plan.</span>
             </li>
           </ul>
         </div>
         <p class="section-lead">
-          A keyboard looks simple, but doing one properly covers USB device design, Bluetooth LE, a proprietary radio link,
-          SPI and I2C displays, addressable LEDs, flash storage and power management. I needed to understand each well enough
-          to judge whether the AI's work was right. I'm taking <strong>Computer Architecture II (CEG3136)</strong> at uOttawa
-          while building this and using it directly: flash memory maps, timers and interrupts for matrix scanning, and SPI and
-          I2C display&nbsp;drivers.
+          A keyboard looks simple, but doing one properly spans a wide stack. It covers USB, Bluetooth LE, a proprietary
+          radio link, SPI/I2C displays, addressable LEDs, flash storage, and power management. I needed to understand each
+          well enough to judge the AI's work. I'm taking <strong>Computer Architecture II (CEG3136)</strong> at uOttawa
+          right now and applying it directly to flash maps, scan timers, interrupts, and display&nbsp;drivers.
         </p>
         <div class="skills-grid" style="margin-top: 1.5rem;">
           <div class="skill-group">
             <h3>USB</h3>
-            <p>Descriptors, interfaces and report IDs; boot protocol vs NKRO for BIOS and KVM support; the 1&nbsp;kHz polling ceiling of full-speed USB; USB-C sink design with CC pull-downs, ESD clamping and a PTC&nbsp;fuse.</p>
+            <p>USB descriptors, report IDs, and boot-protocol vs. NKRO support for BIOS and KVMs. Also covered full-speed 1&nbsp;kHz limits and USB-C sink protection with CC pull-downs, ESD clamping, and a PTC&nbsp;fuse.</p>
           </div>
           <div class="skill-group">
             <h3>Radio &amp; Wireless</h3>
-            <p>Antenna keep-outs on a module design, Bluetooth LE HID with bonding and multiple hosts, and Nordic's ESB protocol for a dongle link with a latency budget of about 1&nbsp;ms.</p>
+            <p>Antenna keep-outs on a module design and multi-host Bluetooth LE HID bonding. Plus Nordic's ESB protocol for a dongle link targeting about 1&nbsp;ms&nbsp;latency.</p>
           </div>
           <div class="skill-group">
             <h3>Power</h3>
-            <p>Load sharing between the charger and the system, keeping charge current inside a 500&nbsp;mA USB budget, logic-level margins for SK6812 LEDs, and LiPo charging and&nbsp;safety.</p>
+            <p>Load sharing between charger and system inside a 500&nbsp;mA USB budget, logic-level margins for SK6812 LEDs, and LiPo charging&nbsp;safety.</p>
           </div>
           <div class="skill-group">
             <h3>PCB Design</h3>
@@ -890,7 +899,7 @@
       <a href="#top" class="back-to-top">Back to top ↑</a>
     </div>
   </footer>
-  <script src="assets/main.js?v=3.3.1" defer></script>
+  <script src="assets/main.js?v=3.3.2" defer></script>
 </body>
 
 </html>

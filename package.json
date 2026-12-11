@@ -8,7 +8,8 @@
     "test": "jest",
     "lint:html": "html-validate *.html",
     "check:site": "node scripts/check-site.js",
-    "check": "npm test && npm run build && npm run lint:html && npm run check:site"
+    "check:voice": "node scripts/check-voice.js",
+    "check": "npm test && npm run build && npm run lint:html && npm run check:site && npm run check:voice"
   },
   "repository": {
     "type": "git",

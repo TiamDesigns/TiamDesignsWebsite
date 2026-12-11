@@ -4,15 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ebedf0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebedf0">
   <script>
     /* Apply a saved theme choice before first paint */
-    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); if (t === 'dark') { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#12161f'); } } } catch (e) {}
   </script>
   <title>Tiam Bennett &mdash; Hardware Product Design &amp; Electrical Engineering</title>
   <meta name="description"
-    content="Tiam Bennett is an Electrical Engineering student at the University of Ottawa with an Industrial Design degree, who has taken hardware from CAD to 450+ units sold and works on product development, manufacturing and technical program roles." />
+    content="I'm an Electrical Engineering student at the University of Ottawa with an Industrial Design degree. I've taken hardware from CAD to 450+ units sold across product development, manufacturing, and technical program work." />
   <link rel="canonical" href="https://tiamdesigns.com/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -52,7 +51,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.7.10">
+  <link rel="stylesheet" href="assets/styles.css?v=3.7.11">
 </head>
 
 <body id="top">
@@ -90,7 +89,7 @@
         <div class="hero-text">
           <p class="hero-kicker">Industrial Design · Product Development · Electrical Engineering</p>
           <h1 class="hero-name">Tiam Bennett</h1>
-          <p class="hero-lead">I design hardware and see it through to production, from sketches and CAD to printed prototypes, PCBs, supplier QC and shipping. Electrical Engineering at the University of Ottawa, building on an Industrial Design degree from Humber&nbsp;College.</p>
+          <p class="hero-lead">I design hardware and see it through to production, from sketches and CAD to printed prototypes, PCBs, supplier QC and shipping. I'm studying Electrical Engineering at the University of Ottawa, building on an Industrial Design degree from Humber&nbsp;College.</p>
           <p class="hero-status" aria-label="Open to roles: Hardware Product Development, Design Engineering, Manufacturing and NPI, Technical Programs, and Hardware UX and Prototyping."><span class="hero-status-dot" aria-hidden="true"></span><span class="hero-status-label" aria-hidden="true">Open to roles:</span><span class="hero-status-role" aria-hidden="true" data-role-typewriter data-roles="Hardware Product Development|Design Engineering|Manufacturing &amp; NPI|Technical Programs|Hardware UX &amp; Prototyping">Hardware Product Development</span><span class="hero-status-cursor" aria-hidden="true"></span></p>
           <div class="hero-actions">
             <a href="#projects" class="btn primary"><span class="btn-text">View Projects</span></a>
@@ -174,10 +173,10 @@
             <h2>About</h2>
           </div>
           <p class="about-p">
-            I work where industrial design and electrical engineering meet. I start from the person using the product and its constraints, then carry the design through CAD, prototypes, electronics and production with the people who make&nbsp;it.
+            I grew up internationally, earned my Industrial Design degree at Humber College, and I'm now studying Electrical Engineering at the University of&nbsp;Ottawa.
           </p>
           <p class="about-p">
-            My work runs from sketches and printed test parts to CAD, PCB bring-up and debugging, and running production with overseas&nbsp;suppliers.
+            I went back for engineering because I didn't want to hand a product off at the CAD stage. I want to understand both how a product feels to use and how it works under the&nbsp;hood.
           </p>
           <div class="about-links">
             <span class="about-links-label">DIRECT LINKS:</span>
@@ -224,7 +223,14 @@
           <h2>Selected projects</h2>
         </div>
 
-        <div class="projects-grid">
+        <div class="projects-frame">
+          <div class="projects-reticle" aria-hidden="true">
+            <svg class="projects-reticle-corner projects-reticle-corner--tl" viewBox="0 0 34 34" focusable="false"><path d="M1 33V23L23 1H33"/></svg>
+            <svg class="projects-reticle-corner projects-reticle-corner--tr" viewBox="0 0 34 34" focusable="false"><path d="M1 1H11L33 23V33"/></svg>
+            <svg class="projects-reticle-corner projects-reticle-corner--bl" viewBox="0 0 34 34" focusable="false"><path d="M1 1V11L23 33H33"/></svg>
+            <svg class="projects-reticle-corner projects-reticle-corner--br" viewBox="0 0 34 34" focusable="false"><path d="M33 1V11L11 33H1"/></svg>
+          </div>
+          <div class="projects-grid">
           <!-- Project 1 (Sample Subway) -->
           <article class="project-card sample-subway" data-category="hardware product">
             <a href="sample-subway.html" class="card-link-wrapper">
@@ -259,7 +265,7 @@
               <p class="project-tag">Industrial design · Manufacturing · 2019–2022</p>
               <h3>Titan65 Custom Keyboard</h3>
               <p>
-                A gasket-mounted 65% mechanical keyboard with a CNC aluminum case and brass weight, taken from prototypes to a six-month production run, with the production problems I fixed along the way. <strong>450+ units sold&nbsp;worldwide.</strong>
+                A gasket-mounted 65% mechanical keyboard with a CNC aluminum case and brass weight. I took it from prototypes through a six-month overseas production run and fixed the defects that came up along the way. <strong>450+ units sold&nbsp;worldwide.</strong>
               </p>
               <div class="project-card-spec">
                 <p class="project-credit">Phase Studio · Case co-designed with a partner · Sourcing, QC &amp;&nbsp;production</p>
@@ -303,8 +309,7 @@
               <p class="project-tag">Physical IxD · AI experiment · 2026</p>
               <h3>Dachshund70 &ndash; Testing AI on Hardware&nbsp;Development</h3>
               <p>
-                A tri-mode keyboard (PCBs, case, firmware and app) where AI does the legwork and I make the calls. The page
-                covers my decisions and the design issues I caught that passed the AI's own checks. <strong>Case on rev 3; PCBs not yet&nbsp;ordered.</strong>
+                A tri-mode keyboard (PCBs, case, firmware, and app) where AI does the legwork and I make the calls. I log every design decision and the physical bugs I caught after they passed the AI's own checks. <strong>Case on rev 3, PCBs not yet&nbsp;ordered.</strong>
               </p>
               <div class="project-card-spec">
                 <p class="project-credit">Solo · Personal project · Direction, design review &amp; industrial&nbsp;design</p>
@@ -326,7 +331,7 @@
               <p class="project-tag">Research · Wearables · Humber thesis 2022</p>
               <h3>Augmented Dance Education</h3>
               <p>
-                Compression leggings with strain sensors, a modular pressure-sensing floor, and a companion app designed from dancer interviews to help catch overuse injuries&nbsp;early.
+                Compression leggings with strain sensors, a modular pressure-sensing floor, and a companion app designed from dancer interviews to help catch overuse injuries early. <strong>Full research, CLO3D fit study, Figma UI, and physical floor&nbsp;mockups.</strong>
               </p>
               <div class="project-card-spec">
                 <p class="project-credit">Solo · Humber College ID thesis · Research, UX &amp;&nbsp;prototyping</p>
@@ -334,6 +339,7 @@
               </div>
             </a>
           </article>
+        </div>
         </div>
       </div>
     </section>
@@ -477,7 +483,7 @@
               <p class="experience-org">Automotive Parts Manufacturers&rsquo; Association (APMA)</p>
               <ul class="experience-details">
                 <li>Modeled 3D product assets in SolidWorks and Fusion 360 for CES 2023&nbsp;demonstrations.</li>
-                <li>Built wireframes, interactive prototypes, and micro-interaction animations in Figma and After Effects, coordinating weekly UI/UX deliverables between international engineering teams and the&nbsp;CTO.</li>
+                <li>Built wireframes, interactive prototypes, and motion tests in Figma and After Effects, and kept weekly UI/UX handoffs moving between international engineering teams and the&nbsp;CTO.</li>
               </ul>
             </div>
           </div>
@@ -488,8 +494,8 @@
               <h3>Design Researcher</h3>
               <p class="experience-org">Humber College</p>
               <ul class="experience-details">
-                <li>Built CAD models and functional prototypes to evaluate manufacturing feasibility of product&nbsp;concepts.</li>
-                <li>Ran design workshops and coordinated cross-faculty project&nbsp;deliverables.</li>
+                <li>Built CAD models and working prototypes to test whether early product concepts could actually be&nbsp;manufactured.</li>
+                <li>Ran design workshops and kept projects moving across&nbsp;faculties.</li>
               </ul>
             </div>
           </div>
@@ -596,7 +602,7 @@
             <h2>Contact</h2>
           </div>
           <p class="contact-subtext">
-            Open to roles in hardware product development, manufacturing, design engineering, and technical program work. Send a note below if you have a role or project to&nbsp;discuss.
+            I'm open to roles in hardware product development, manufacturing, design engineering, or technical program work. I'd love to discuss my skills and projects further, so feel free to send a note&nbsp;below.
           </p>
           <div class="contact-meta">
             <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -629,7 +635,7 @@
           <div class="form-field">
             <label for="form-message">Message</label>
             <div class="input-frame">
-              <textarea id="form-message" name="message" rows="4" placeholder="Tell me about your project or opportunity..." maxlength="5000" required></textarea>
+              <textarea id="form-message" name="message" rows="4" placeholder="What are you working on?" maxlength="5000" required></textarea>
             </div>
           </div>
           <button type="submit" class="btn primary full-width">
@@ -731,8 +737,8 @@
     </div>
   </div>
 
-  <script src="assets/main.js?v=3.3.1" defer></script>
-  <script src="assets/hero-canvas.js?v=3.3.0" defer></script>
+  <script src="assets/main.js?v=3.3.2" defer></script>
+  <script src="assets/hero-canvas.js?v=3.3.1" defer></script>
 </body>
 
 </html>

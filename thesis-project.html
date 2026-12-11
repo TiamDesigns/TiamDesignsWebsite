@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ebedf0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebedf0">
   <script>
     /* Apply a saved theme choice before first paint */
-    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); if (t === 'dark') { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#12161f'); } } } catch (e) {}
   </script>
   <title>Augmented Dance Education &mdash; UX, HCI &amp; ID Thesis | Tiam Designs</title>
   <meta name="description" content="Industrial design and UX/HCI thesis: wearable haptic sensors, smart pressure-sensing floor, and mobile dashboard to reduce dancer overuse injuries." />
@@ -60,7 +59,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.7.10">
+  <link rel="stylesheet" href="assets/styles.css?v=3.7.11">
 </head>
 
 <body id="top">
@@ -145,8 +144,8 @@
                 <span class="tech-desc">Bachelor of Industrial Design Graduation Thesis, Humber&nbsp;College</span>
               </li>
               <li>
-                <strong class="tech-title">Author</strong>
-                <span class="tech-desc">Tiam Bennett Morrow-Rogers (solo&nbsp;thesis)</span>
+                <strong class="tech-title">My Role</strong>
+                <span class="tech-desc">Solo thesis (research, industrial design, UX, and physical&nbsp;mockups)</span>
               </li>
               <li>
                 <strong class="tech-title">Timeline &amp; Scope</strong>
@@ -180,10 +179,10 @@
         <div class="section-grid">
           <div class="content">
             <p>
-              Research I reviewed for my thesis shows <strong>81% of dancers report injuries within their first year</strong>, and 58% get an injury bad enough to interrupt performance and daily&nbsp;movement.
+              In my thesis research, <strong>81% of dancers reported an injury in their first year</strong>. Over half (58%) had an injury serious enough to interrupt dancing and daily&nbsp;life.
             </p>
             <p>
-              I designed a three-part system&mdash;<strong>strain-sensing compression leggings</strong>, a <strong>modular pressure floor</strong>, and a <strong>mobile app</strong>&mdash;so students get immediate feedback on posture when practicing&nbsp;alone.
+              To give students live posture feedback during solo practice, I designed a three-part system: <strong>strain-sensing leggings</strong>, a <strong>modular pressure floor</strong>, and a <strong>companion&nbsp;app</strong>.
             </p>
             <h3 class="subhead-mono">// HOW THE SYSTEM FITS TOGETHER</h3>
             <ul class="feature-list">
@@ -529,7 +528,7 @@
     </div>
   </footer>
 
-  <script src="assets/main.js?v=3.3.1" defer></script>
+  <script src="assets/main.js?v=3.3.2" defer></script>
 </body>
 
 </html>

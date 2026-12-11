@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ebedf0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebedf0">
   <script>
     /* Apply a saved theme choice before first paint */
-    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); if (t === 'dark') { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#12161f'); } } } catch (e) {}
   </script>
   <title>Titan65 &mdash; Custom Mechanical Keyboard | Tiam Designs</title>
   <meta name="description" content="A 65% mechanical keyboard taken from prototype to 450+ units sold: CNC aluminum case, brass weight, an overseas supply chain and the production problems fixed along the way." />
@@ -60,7 +59,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.7.10">
+  <link rel="stylesheet" href="assets/styles.css?v=3.7.11">
 </head>
 
 <body id="top">
@@ -147,7 +146,7 @@
               </li>
               <li>
                 <strong class="tech-title">Design &rarr; Engineering</strong>
-                <span class="tech-desc">Finish, gasket, and brass-weight choices were tuned for typing feel and acoustics, then adjusted with vendors for repeatable volume&nbsp;machining</span>
+                <span class="tech-desc">We tuned the finish, gaskets, and brass weight for typing feel and sound. Then we worked with the manufacturers to make them repeatable at&nbsp;volume.</span>
               </li>
             </ul>
           </div>
@@ -215,19 +214,19 @@
           </div>
           <div class="skill-group">
             <h3>Manufacturing Logistics</h3>
-            <p>I negotiated quotes, managed purchase orders, and kept schedules lined up across multiple vendors in&nbsp;China.</p>
+            <p>I negotiated quotes, managed purchase orders, and kept schedules lined up across multiple suppliers in&nbsp;China.</p>
           </div>
           <div class="skill-group">
             <h3>Quality Control</h3>
-            <p>I checked anodizing and e-coat color samples, worked through machining defects, and switched the brass weights from passivation to UV&nbsp;coating.</p>
+            <p>I checked anodizing and e-coat colour samples, worked through machining defects, and switched the brass weights from passivation to UV&nbsp;coating.</p>
           </div>
           <div class="skill-group">
             <h3>Global Distribution</h3>
-            <p>I coordinated shipping to our regional vendors' overseas fulfillment agency, with custom barcode labels for Kono Store, CandyKeys, Deskhero, and&nbsp;iLumkb.</p>
+            <p>I coordinated shipping to our regional vendors' overseas fulfilment agency, with custom barcode labels for Kono Store, CandyKeys, Deskhero, and&nbsp;iLumkb.</p>
           </div>
           <div class="skill-group">
             <h3>Pricing Through COVID</h3>
-            <p>We opened preorders a couple of years into the project, and production started a while after that, as parts, machining and freight prices kept moving. Pricing was a joint call with the vendors: a baseline target with room for regional adjustment. Keeping the factory, vendors and fulfilment agency on one schedule was the hardest&nbsp;part.</p>
+            <p>Parts, machining, and freight prices kept shifting between preorders and production. We set a baseline price with our regional vendors and adjusted as costs moved. Keeping the factory, vendors, and fulfilment agency on one schedule was the hardest&nbsp;part.</p>
           </div>
         </div>
       </div>
@@ -276,7 +275,7 @@
                 <img src="assets/Titan65/Anodization%20Samples.jpg" alt="Anodization Samples" class="feature-image"
                   width="800" height="533" loading="lazy" decoding="async">
               </picture>
-              <figcaption>Anodization sample chips inspected for color&nbsp;consistency.</figcaption>
+              <figcaption>Anodization sample chips inspected for colour&nbsp;consistency.</figcaption>
             </figure>
           </div>
         </div>
@@ -362,7 +361,7 @@
           <h2>Problems I&nbsp;fixed</h2>
         </div>
         <p class="section-lead">
-          The run sold 120+ units in North America on Day 1 and 450+ overall, delivered across four regions. Getting there meant fixing these problems while boards were being&nbsp;made.
+          Shipping 450+ boards across four regions meant solving these problems while production was already&nbsp;moving.
         </p>
         <div class="skills-grid">
           <div class="skill-group">
@@ -540,7 +539,7 @@
       <a href="#top" class="back-to-top">Back to top ↑</a>
     </div>
   </footer>
-  <script src="assets/main.js?v=3.3.1" defer></script>
+  <script src="assets/main.js?v=3.3.2" defer></script>
 </body>
 
 </html>

@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ebedf0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebedf0">
   <script>
     /* Apply a saved theme choice before first paint */
-    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); if (t === 'dark') { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#12161f'); } } } catch (e) {}
   </script>
   <title>LockAble &mdash; Wheelchair Control Screen Lock | Tiam Designs</title>
   <meta name="description" content="LockAble: a clamp-on lock that keeps a power wheelchair's control screen still when pressed and releases by hand for transfers. Client project, uOttawa GNG2101, 2026." />
@@ -60,7 +59,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.7.10">
+  <link rel="stylesheet" href="assets/styles.css?v=3.7.11">
 </head>
 
 <body id="top">
@@ -126,7 +125,7 @@
         <div class="hero-content hero-text">
           <p class="hero-kicker">ASSISTIVE HARDWARE · DFM · CLIENT PROJECT</p>
           <h1>LockAble &ndash; Wheelchair Screen&nbsp;Lock</h1>
-          <p class="hero-subtitle">A clamp-on brace that keeps a power wheelchair's control screen still when it's pressed, then releases by hand so the user can move it for transfers. No changes to the chair&nbsp;itself.</p>
+          <p class="hero-subtitle">A clamp-on brace that stops a power wheelchair's control screen from moving when pressed, then releases by hand for transfers. No permanent changes to the&nbsp;chair.</p>
           <div class="hero-actions">
             <a href="#details" class="btn primary"><span class="btn-text">View Details</span></a>
             <a href="https://makerepo.com/TiamBennett/2903.wheelchair-screen-lock-team-lockable" target="_blank" rel="noopener noreferrer" class="btn ghost"><span class="btn-text">MakerRepo Page</span></a>
@@ -215,7 +214,7 @@
         <div class="section-grid">
           <div class="content">
             <p>
-              We grouped ideas into three directions: another way to press the screen, moving the screen somewhere easier to reach, and bracing the arm that already holds it. We scored five concepts on independence, retrofit, stability, durability, part count and ease of&nbsp;use.
+              We explored three directions: changing how the screen is pressed, relocating it, or bracing the existing gooseneck. We scored five concepts on independence, retrofit, stability, durability, part count, and ease of&nbsp;use.
             </p>
             <ul class="feature-list">
               <li><strong>Screen holder:</strong> 35&nbsp;points</li>
@@ -225,7 +224,7 @@
               <li><strong>C-clamp:</strong> 26&nbsp;points</li>
             </ul>
             <p>
-              Our first build direction was an X-brace. It needed many measurements from the client's chair and could get in the way of things kept nearby, like a transit card. We moved to a sliding pipe design that clamps to the gooseneck, which was easier to fit and closer to what the client asked&nbsp;for.
+              The top two scores weren't practical to retrofit without touching the chair's electronics or controls, so we started with the X-brace. It needed too many custom measurements and could get in the way of nearby items like a transit card. We switched to a sliding pipe clamped to the gooseneck, which was easier to fit and closer to what the client&nbsp;wanted.
             </p>
           </div>
           <div class="media">
@@ -271,7 +270,7 @@
           </div>
           <div class="skill-group">
             <h3>Pipes &amp; Ball Head</h3>
-            <p>Rigid pipes carry the force from the screen back to the clamp. A tripod ball head between them lets the screen be angled, with its own knob as a second&nbsp;lock.</p>
+            <p>Rigid pipes carry the force from the screen back to the clamp. A tripod ball head between them lets you angle the screen and lock it with a second&nbsp;knob.</p>
           </div>
           <div class="skill-group">
             <h3>Screen Clamp</h3>
@@ -405,11 +404,11 @@
           </div>
           <div class="skill-group">
             <h3>Push and Pull</h3>
-            <p>Target 30&nbsp;N, our calculated worst-case press on the screen. Met, with the full assembly holding a 7&nbsp;lb load at the&nbsp;screen.</p>
+            <p>Target 30&nbsp;N, our calculated worst-case press on the screen. Met, with the full assembly holding a 7&nbsp;lb (~31&nbsp;N) load at the&nbsp;screen.</p>
           </div>
           <div class="skill-group">
             <h3>Clamp and Pipe</h3>
-            <p>The clamp held a 3.3&nbsp;kg hanging load with no slip or play, and the pipe took over 20&nbsp;lb of side&nbsp;load.</p>
+            <p>The clamp held a 3.3&nbsp;kg hanging load with no slip or play, and the pipe took over 20&nbsp;lb (~9&nbsp;kg) of side&nbsp;load.</p>
           </div>
           <div class="skill-group">
             <h3>The Weak Link</h3>
@@ -453,7 +452,7 @@
               </li>
               <li>
                 <strong class="tech-title">Replaceable TPU Insert</strong>
-                <span class="tech-desc">Make the grip a separate part that can be swapped when it&nbsp;wears.</span>
+                <span class="tech-desc">Make the grip a separate part you can swap out when it&nbsp;wears.</span>
               </li>
               <li>
                 <strong class="tech-title">Durability</strong>
@@ -526,7 +525,7 @@
     </div>
   </footer>
 
-  <script src="assets/main.js?v=3.3.1" defer></script>
+  <script src="assets/main.js?v=3.3.2" defer></script>
 </body>
 
 </html>

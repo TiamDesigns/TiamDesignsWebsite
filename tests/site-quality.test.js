@@ -214,4 +214,27 @@ describe('Site quality guards', () => {
     expect(stylesCss).toMatch(/--hex-fastener:[^;]*width='24' height='24'/);
     expect(stylesCss).not.toMatch(/@media\s*\(max-width:\s*1240px\)\s*\{[\s\S]*?display:\s*none/);
   });
+
+  it('defaults unconditionally to light theme without prefers-color-scheme: dark overrides', () => {
+    expect(stylesCss).not.toMatch(/@media\s*\(prefers-color-scheme:\s*dark\)/);
+    pages.forEach((page) => {
+      const html = fs.readFileSync(path.join(root, page), 'utf8');
+      document.documentElement.innerHTML = html;
+      const themeMetas = document.querySelectorAll('meta[name="theme-color"]');
+      expect(themeMetas.length).toBe(1);
+      expect(themeMetas[0].getAttribute('content')).toBe('#ebedf0');
+      expect(themeMetas[0].hasAttribute('media')).toBe(false);
+    });
+  });
+
+  it('pulses project card glow on hover/focus, keeps project cards stationary, and adds projects reticle corners', () => {
+    const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    document.documentElement.innerHTML = indexHtml;
+    const frame = document.querySelector('.projects-frame');
+    expect(frame).not.toBeNull();
+    expect(frame.querySelectorAll('.projects-reticle .projects-reticle-corner').length).toBe(4);
+    expect(stylesCss).toMatch(/@keyframes\s+projectCardGlowPulse\b/);
+    expect(stylesCss).not.toMatch(/\.project-card:hover\s*\{[^}]*translateY/);
+    expect(stylesCss).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.project-card:hover\s+\.card-link-wrapper/);
+  });
 });

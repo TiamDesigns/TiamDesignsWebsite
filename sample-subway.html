@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ebedf0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ebedf0">
   <script>
     /* Apply a saved theme choice before first paint */
-    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); if (t === 'dark') { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#12161f'); } } } catch (e) {}
   </script>
   <title>Sample Subway &mdash; Nuclear Pressure Tube Sampling System | Tiam Designs</title>
   <meta name="description" content="ESP32-controlled electromechanical sampling tool built by a four-person engineering team for Canadian Nuclear Laboratories on a $100 budget." />
@@ -61,7 +60,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
   </noscript>
-  <link rel="stylesheet" href="assets/styles.css?v=3.7.10">
+  <link rel="stylesheet" href="assets/styles.css?v=3.7.11">
 
   <style>
     .tech-metric,
@@ -258,8 +257,8 @@
           <p class="hero-subtitle">A remote ESP32 tool built for Canadian Nuclear Laboratories (CNL) to extract and weigh 30&ndash;80&nbsp;mg metal samples inside 4-inch, 15-foot CANDU pressure&nbsp;tubes.</p>
           <div class="hero-team-credits">
             <span class="team-label">// TEAM &amp; ACADEMIC CONTEXT</span>
-            <p>Built with <strong>Isaac Pinarski (Civil Eng Student)</strong>, <strong>Radhe Pandey (Civil Eng Student)</strong>, and <strong>Eden Irwin (Chem Eng)</strong> in Professor David Knox's class. I was group lead, wrote all of the firmware, and did almost all of the&nbsp;CAD.</p>
-            <p><strong>Design &rarr; Engineering:</strong> a pneumatic crawler scored highest unweighted, but needed custom airtight bladders and valves. Factoring manufacturability selected the electromechanical build delivered for CAD&nbsp;$96.19.</p>
+            <p>Built with <strong>Isaac Pinarski (Civil Eng)</strong>, <strong>Radhe Pandey (Civil Eng)</strong>, and <strong>Eden Irwin (Chem Eng)</strong> in Professor David Knox's class. I was group lead, wrote all of the firmware, and did almost all of the&nbsp;CAD.</p>
+            <p><strong>Design &rarr; Engineering:</strong> a pneumatic crawler scored highest unweighted, but needed custom airtight bladders and valves. Once we weighted for what we could actually build, we picked the electromechanical design and delivered it for CAD&nbsp;$96.19.</p>
           </div>
           <div class="hero-actions">
             <a href="#details" class="btn primary"><span class="btn-text">View Details</span></a>
@@ -327,7 +326,7 @@
 
             <h3 class="subhead-mono subhead-mono--accent" style="margin-top: 1.5rem;">// HARD CONSTRAINTS</h3>
             <p>
-              We had a <strong>$100 CAD budget</strong>, a 10-minute cycle limit, and strict rules: one technician had to run it with zero radiation contact, in horizontal or vertical tubes, on battery power, with a mechanical tether that guaranteed&nbsp;retrieval.
+              We had a <strong>$100 CAD budget</strong> and a 10-minute cycle limit. One technician had to run it self-powered in horizontal or vertical tubes, with zero radiation contact. A mechanical tether also had to guarantee&nbsp;retrieval.
             </p>
           </div>
 
@@ -522,7 +521,7 @@
                   <td><strong>Scraping Armature</strong></td>
                   <td>Focused Hi-Fi<br><span style="color: var(--muted); font-size: 0.78rem;">JGB37 + Lathe Bit</span></td>
                   <td>Extract 30–80 mg shavings without binding or stalling.</td>
-                  <td>Validated cutting arc at ~65 mg yield within motor current limits.</td>
+                  <td>Hit ~65 mg per cut without stalling the motor.</td>
                 </tr>
                 <tr>
                   <td><strong style="color: var(--text-bright);">Prototype III</strong></td>
@@ -589,7 +588,7 @@
             <h3>Needs Prioritization</h3>
             <p>What CNL cared about most, ranked from our client&nbsp;interviews:</p>
             <ol style="padding-left: 1.25rem; margin: 0; line-height: 1.65; font-size: 0.9rem; color: var(--muted);">
-              <li><strong style="color: var(--ink);">Containment:</strong> a self-sealing sample cup so nobody touches irradiated&nbsp;metal.</li>
+              <li><strong style="color: var(--ink);">Containment:</strong> a self-sealing sample container so nobody touches irradiated&nbsp;metal.</li>
               <li><strong style="color: var(--ink);">Solo Operation:</strong> one technician can set up and retrieve it&nbsp;alone.</li>
               <li><strong style="color: var(--ink);">Budget:</strong> total prototype BOM under <span class="tech-metric">[ $100&nbsp;CAD ]</span>.</li>
               <li><strong style="color: var(--ink);">Failsafe:</strong> a physical tether so the tool always comes back&nbsp;out.</li>
@@ -620,7 +619,7 @@
           <span class="eng-card-badge">CONCEPT COMPARISON</span>
           <h3>Trade-off Analysis</h3>
           <p>
-            We sketched four concepts&mdash;<em>Sample Subway</em>, <em>Pipe Worm</em>, <em>Pneumatic Tool</em>, and <em>Flywheel Flinger</em>&mdash;and scored them against CNL's criteria and what we could actually build for&nbsp;$100.
+            We sketched four concepts: <em>Sample Subway</em>, <em>Pipe Worm</em>, <em>Pneumatic Tool</em>, and <em>Flywheel Flinger</em>. Then we scored them against CNL's criteria and our $100&nbsp;cap.
           </p>
 
           <h4 class="subhead-mono">// TABLE 01: CONCEPT SUBSYSTEM ARCHITECTURE</h4>
@@ -764,7 +763,7 @@
           <div class="engineering-card">
             <span class="eng-card-badge">SUBSYSTEM 02 // CONTAINMENT</span>
             <h3>Self-Sealing Sample Vessel</h3>
-            <p>A 3D-printed sliding cup catches against a lip under the cutter during scraping. Once you pull the cup out, dual compression springs snap the lid shut so the technician never touches the&nbsp;shavings.</p>
+            <p>A 3D-printed sliding container catches against a lip under the cutter during scraping. Once the container pulls out, dual compression springs snap the lid shut so the technician never touches the&nbsp;shavings.</p>
           </div>
 
           <div class="engineering-card">
@@ -776,7 +775,7 @@
           <div class="engineering-card">
             <span class="eng-card-badge">SUBSYSTEM 04 // RECOVERY</span>
             <h3>550 Paracord Tether Failsafe</h3>
-            <p>A rear eyelet ties to a spooled 550 paracord line, so an operator can always pull the tool and sealed sample back out by hand if the battery cuts out or a motor&nbsp;stalls.</p>
+            <p>A rear eyelet ties to a spooled 550 paracord line. If the battery cuts out or a motor stalls, the operator can still pull the tool and sealed sample back out by&nbsp;hand.</p>
           </div>
         </div>
 
@@ -841,7 +840,7 @@
               <span class="arch-tag">ANALOG INSTRUMENTATION</span>
               <h3>Load Cell &amp; 24-Bit ADC</h3>
             </div>
-            <p>We ran twisted-pair leads from the 100g load cell to the HX711 24-bit ADC to keep DC motor noise out of the signal inside the 4-inch&nbsp;shell.</p>
+            <p>We ran twisted-pair leads from the 100g load cell to the HX711 24-bit ADC. That kept DC motor noise out of the signal inside the 4-inch&nbsp;shell.</p>
             <div class="callout-box callout-box--mono">
               <div style="color: var(--accent-lime); font-weight: bold;">[ 100g Strain Gauge Wheatstone Bridge ]</div>
               <div>└── Twisted-Pair Differential Wiring (EMI Rejection)</div>
@@ -860,11 +859,11 @@
           <h2 class="section-title">Arduino firmware</h2>
         </div>
         <p class="section-lead">
-          I wrote the firmware in the Arduino framework on the ESP32, using its libraries for the HX711 load cell and Bluetooth serial, plus a short Python script that logged the readings on a laptop. Sending data over Bluetooth meant no cable running down the tube, which kept the build under&nbsp;budget.
+          I wrote the firmware in the Arduino framework on the ESP32, using standard HX711 and Bluetooth serial libraries. A short Python script logged readings on a laptop. Sending data over Bluetooth meant no cable running down the tube, which kept the build under&nbsp;budget.
         </p>
         <ul class="feature-list">
-          <li><strong>Load cell filtering:</strong> a 100-sample moving average cut raw jitter from &plusmn;100&nbsp;mg to &plusmn;9.5&nbsp;mg, with automatic re-zeroing when the reading drifted less than 10&nbsp;mg over 30&nbsp;s.</li>
-          <li><strong>Scraper control:</strong> PWM through the BTS7960 H-bridge, at 50% duty for cutting and 75% in reverse to clear, sized to stay under the BMS current&nbsp;limit.</li>
+          <li><strong>Load cell filtering:</strong> a 100-sample moving average cut raw jitter from &plusmn;100&nbsp;mg to &plusmn;9.5&nbsp;mg. It auto-zeroed when drift stayed under 10&nbsp;mg for 30&nbsp;s.</li>
+          <li><strong>Scraper control:</strong> PWM via the BTS7960 H-bridge at 50% duty for cutting and 75% in reverse, sized under the BMS current&nbsp;limit.</li>
           <li><strong>Drive:</strong> timed forward and reverse runs of the two N20 motors along the 15&nbsp;ft&nbsp;tube.</li>
           <li><strong>Telemetry:</strong> timestamped mass readings streamed over Bluetooth serial and saved to CSV by the Python&nbsp;logger.</li>
         </ul>
@@ -905,7 +904,7 @@
               </div>
               <div class="lifecycle-step step-contain">
                 <span class="step-num">03</span>
-                <div class="step-text"><strong class="step-label">Contained:</strong> the retention lip releases and springs seal the <span class="tech-metric">[ 65&nbsp;mg ]</span>&nbsp;cup.</div>
+                <div class="step-text"><strong class="step-label">Contained:</strong> the retention lip releases and springs seal the <span class="tech-metric">[ 65&nbsp;mg ]</span>&nbsp;container.</div>
               </div>
               <div class="lifecycle-step step-retract">
                 <span class="step-num">04</span>
@@ -1249,7 +1248,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="assets/main.js?v=3.3.1" defer></script>
+  <script src="assets/main.js?v=3.3.2" defer></script>
 
   <!-- Three.js and dependencies for 3D Viewer -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.136.0/build/three.min.js" integrity="sha384-yvR45tmPowQ1FLQQUBSEJBbAviprmwd4G79SKwLkHjuBWWxbdxplUpRpwDM6rMIz" crossorigin="anonymous" defer></script>

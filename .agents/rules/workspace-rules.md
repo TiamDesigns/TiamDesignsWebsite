@@ -16,3 +16,7 @@
 - **Font Optimization**: Preconnect to Google Fonts with asynchronous print/preload stylesheet swaps and system font fallbacks.
 - **Images**: Responsive, high-resolution WebP/PNG assets with explicit aspect ratios to avoid Cumulative Layout Shift (CLS).
 - **SEO & Meta**: Rich Open Graph meta tags, structured Schema.org markup (`Person`, `CreativeWork`, `VisualArtwork`), and descriptive alt text for industrial design renders.
+
+## 4. Voice & Copy Standards
+- **Source of Truth**: Follow `.agents/rules/portfolio-voice-guidelines.md` whenever writing, editing, or reviewing portfolio copy.
+- **Required Check**: Run `npm run check:voice` (included in `npm run check`) after copy changes to verify zero banned words/AI clichés, proper voice perspective, and mechanics compliance.

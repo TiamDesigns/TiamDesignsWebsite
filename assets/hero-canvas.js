@@ -67,14 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
         light: { node: '18, 22, 31', link: '18, 22, 31', accent: '228, 90, 30' },
         dark: { node: '230, 234, 240', link: '230, 234, 240', accent: '228, 90, 30' }
     };
-    const colorSchemeMedia = typeof window.matchMedia === 'function'
-        ? window.matchMedia('(prefers-color-scheme: dark)')
-        : null;
-
     function currentPalette() {
-        const forced = document.documentElement.getAttribute('data-theme');
-        if (forced === 'dark' || forced === 'light') return PALETTES[forced];
-        return colorSchemeMedia && colorSchemeMedia.matches ? PALETTES.dark : PALETTES.light;
+        return document.documentElement.getAttribute('data-theme') === 'dark'
+            ? PALETTES.dark
+            : PALETTES.light;
     }
 
     let palette = currentPalette();
@@ -311,13 +307,6 @@ document.addEventListener('DOMContentLoaded', () => {
         palette = currentPalette();
         if (reduceMotion) render();
     });
-
-    if (colorSchemeMedia && typeof colorSchemeMedia.addEventListener === 'function') {
-        colorSchemeMedia.addEventListener('change', () => {
-            palette = currentPalette();
-            if (reduceMotion) render();
-        });
-    }
 
     // Initialize particles synchronously (lightweight math) and schedule first paint via rAF
     initParticles();
