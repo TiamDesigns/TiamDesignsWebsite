@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ebedf0">
+  <script>
+    /* Apply a saved theme choice before first paint */
+    try { var t = localStorage.getItem('td-theme'); if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); if (t === 'dark') { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#12161f'); } } } catch (e) {}
+  </script>
+  <title>Computer Architecture II Summative &mdash; STM32 Firmware | Tiam Designs</title>
+  <meta name="description" content="My CEG 3136 summative project at uOttawa: register-level STM32L552 drivers, ARM assembly routines, and six concurrent apps running on one 1 ms loop." />
+  <link rel="canonical" href="https://tiamdesigns.com/ceg3136-summative.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="ard" href="/.well-known/ard.json" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Tiam Designs" />
+  <meta property="og:title" content="Computer Architecture II Summative | Tiam Bennett" />
+  <meta property="og:description" content="My CEG 3136 summative project at uOttawa: register-level STM32L552 drivers, ARM assembly routines, and six concurrent apps running on one 1 ms loop." />
+  <meta property="og:url" content="https://tiamdesigns.com/ceg3136-summative.html" />
+  <meta property="og:image" content="https://tiamdesigns.com/assets/og/ceg3136-summative.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Computer Architecture II Summative",
+      "description": "My CEG 3136 summative project at uOttawa: register-level STM32L552 drivers, ARM assembly routines, and six concurrent apps running on one 1 ms loop.",
+      "url": "https://tiamdesigns.com/ceg3136-summative.html",
+      "image": "https://tiamdesigns.com/assets/og/ceg3136-summative.jpg",
+      "author": { "@type": "Person", "name": "Tiam Bennett", "url": "https://tiamdesigns.com/" }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiamdesigns.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://tiamdesigns.com/#projects" },
+        { "@type": "ListItem", "position": 3, "name": "Computer Architecture II Summative", "item": "https://tiamdesigns.com/ceg3136-summative.html" }
+      ]
+    }
+  ]
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="td-fonts" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap"
+    media="print">
+  <script>
+    var f = document.getElementById('td-fonts');
+    if (f) { if (f.sheet) f.media = 'all'; else f.addEventListener('load', function () { this.media = 'all'; }); }
+  </script>
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=JetBrains+Mono:wght@400;700;800&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="assets/styles.css?v=3.7.11">
+</head>
+
+<body id="top">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo" aria-label="Tiam Designs, home">
+        <span class="td-wordmark" aria-hidden="true"><svg class="td-wordmark__mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="td-mark-bg" d="M18 4H78L92 18V78Q92 92 78 92H18L4 78V18Q4 4 18 4Z"/><path class="td-mark-t" d="M18 26H46V36H37V70H27V36H18Z"/><path class="td-mark-slash" d="M48 70H56L66 26H58Z M60 70H68L78 26H70Z"/></svg><span class="td-wordmark__tiam">TIAM</span><span class="td-wordmark__slash">//</span><span class="td-wordmark__designs">DESIGNS</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#coursework">Coursework</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero hero--ceg3136">
+      <svg class="hero-bg-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <path d="M70 610 H410 L530 490 H850 L960 380 H1370" class="bg-line" stroke-width="1"/>
+        <path d="M70 636 H422 L542 516 H862 L972 406 H1370" class="bg-line" stroke-width="1"/>
+        <path d="M190 210 H560 L680 330 H960" class="bg-line" stroke-width="0.9"/>
+        <path d="M190 236 H548 L668 356 H960" class="bg-line" stroke-width="0.9"/>
+        <path d="M310 120 V420 L430 540 H780" class="bg-line" stroke-width="0.8" stroke-dasharray="6 6"/>
+        <path d="M70 610 H410 L530 490 H850 L960 380 H1370" pathLength="100" class="bg-flow bg-flow-line" stroke-width="1.8"/>
+        <path d="M70 636 H422 L542 516 H862 L972 406 H1370" pathLength="100" class="bg-flow bg-flow-line-d1" stroke-width="1.6"/>
+        <path d="M190 210 H560 L680 330 H960" pathLength="100" class="bg-flow bg-flow-line-d2" stroke-width="1.7"/>
+        <circle cx="530" cy="490" r="6" class="bg-line" stroke-width="1.1"/>
+        <circle cx="850" cy="490" r="6" class="bg-line" stroke-width="1.1"/>
+        <circle cx="680" cy="330" r="6" class="bg-line" stroke-width="1.1"/>
+        <circle cx="960" cy="380" r="7" class="bg-accent bg-pulse" stroke-width="1.5"/>
+        <circle cx="680" cy="356" r="7" class="bg-accent bg-pulse" stroke-width="1.5"/>
+        <g transform="translate(1110 270)">
+          <g class="bg-spin bg-spin-cw-slow">
+            <circle cx="0" cy="0" r="140" class="bg-line" stroke-width="1.05" stroke-dasharray="6 10"/>
+            <path d="M -16 0 H 16 M 0 -16 V 16" class="bg-accent" stroke-width="1.4"/>
+          </g>
+          <g class="bg-spin bg-spin-ccw-slow">
+            <circle cx="0" cy="0" r="196" class="bg-line" stroke-width="0.95" stroke-dasharray="18 10"/>
+          </g>
+          <g class="bg-swing bg-swing-encoder">
+            <path d="M 0 -196 A 196 196 0 0 1 196 0" class="bg-flow" stroke-width="2.1"/>
+            <line x1="0" y1="-174" x2="0" y2="-196" class="bg-flow" stroke-width="1.8"/>
+          </g>
+        </g>
+      </svg>
+      <div class="container hero-grid">
+        <div class="hero-content hero-text">
+          <p class="hero-kicker">EMBEDDED C · ARM ASSEMBLY · uOTTAWA CEG 3136</p>
+          <h1>Computer Architecture II&nbsp;Summative</h1>
+          <p class="hero-subtitle">Across four labs with my partner Trevor Choi, we wrote register-level STM32L552 drivers and six concurrent apps in C and ARM assembly. Every task runs on one 1&nbsp;ms cooperative&nbsp;loop.</p>
+          <div class="hero-actions">
+            <a href="#demo" class="btn primary"><span class="btn-text">Watch Video</span></a>
+            <a href="#architecture" class="btn ghost"><span class="btn-text">System Architecture</span></a>
+          </div>
+        </div>
+        <div class="hero-visual hero-visual-stack">
+          <div class="project-hero-media">
+            <picture>
+              <source srcset="assets/CEG3136/hero-board-mobile.webp" media="(max-width: 768px)" type="image/webp">
+              <source srcset="assets/CEG3136/hero-board.webp" type="image/webp">
+              <img src="assets/CEG3136/hero-board.jpg" alt="STM32L552 Nucleo mounted on the uOttawa Leafy baseboard with the orange LCD showing closed-loop PI tuning at 193 RPM against a 196 RPM target" width="1600" height="900" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="highlight-card">
+            <div class="card-header">
+              <span class="card-tag">PROJECT SPECIFICATIONS</span>
+              <h2>CEG 3136 &mdash; Group 124</h2>
+            </div>
+            <ul class="tech-list">
+              <li>
+                <strong class="tech-title">MCU</strong>
+                <span class="tech-desc">STM32L552ZETxQ Cortex-M33 at 48&nbsp;MHz with hardware FPU on the Leafy&nbsp;baseboard</span>
+              </li>
+              <li>
+                <strong class="tech-title">Context</strong>
+                <span class="tech-desc">CEG 3136 Computer Architecture II, University of Ottawa, Fall&nbsp;2026</span>
+              </li>
+              <li>
+                <strong class="tech-title">Team &amp; Role</strong>
+                <span class="tech-desc">Group of two with Trevor Choi. We wrote the drivers, firmware state machines, and hardware&nbsp;tests</span>
+              </li>
+              <li>
+                <strong class="tech-title">Interfaces</strong>
+                <span class="tech-desc">Register GPIO &amp; EXTI, queued I2C2 and SPI1, ADC1, TIM1 PWM, 32.768&nbsp;kHz LSE&nbsp;RTC</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <a class="hero-scroll-cue" href="#demo" aria-label="Scroll to the project video">
+        <span class="hero-scroll-cue-label" aria-hidden="true">Scroll</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M12 4v15M5 12l7 7 7-7"/></svg>
+      </a>
+    </section>
+
+    <!-- 01: Project walkthrough video -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-num">01</span> <span class="eyebrow-slash">//</span> 06</span>
+          <h2>Project&nbsp;walkthrough</h2>
+        </div>
+        <p class="section-lead">
+          This summative video walks through all six concurrent apps running live on the STM32L552 and Leafy&nbsp;baseboard.
+        </p>
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/QOJlCtobocU?rel=0" title="Computer Architecture II Summative Demo Video"
+            loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: System architecture -->
+    <section class="section section-alt" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-num">02</span> <span class="eyebrow-slash">//</span> 06</span>
+          <h2>System&nbsp;architecture</h2>
+        </div>
+        <div class="section-grid">
+          <div class="content">
+            <p>
+              Instead of an RTOS or blocking delays, everything shares a single cooperative loop in <code>main.c</code>. SysTick boosts the clock to 48&nbsp;MHz via MSI and PLL, then ticks every 1&nbsp;ms (<code>LOAD = 47999</code>).
+            </p>
+            <p>
+              Each tick runs six non-blocking <code>Task_*</code> state machines and five housekeeping calls. Once those finish, <code>WaitForSysTick()</code> puts the CPU to sleep with <code>wfi</code> until the next&nbsp;interrupt.
+            </p>
+            <p>
+              Slow serial buses never stall the loop. Both <code>i2c.c</code> and <code>SPI.c</code> queue transfers in linked lists and advance one byte at a time as hardware flags&nbsp;clear.
+            </p>
+          </div>
+          <div class="content">
+            <h3 class="subhead-mono">// CONCURRENT APPS &amp; PAGING</h3>
+            <ul class="feature-list">
+              <li><strong>5 LCD pages:</strong> <code>PB5</code> cycles through Alarm, Calculator, Enviro, Motor, and Clock using a 50&nbsp;ms&nbsp;debounce.</li>
+              <li><strong>Always-on game:</strong> the Memory game runs on the 8 I2C expander LEDs and buttons in&nbsp;parallel.</li>
+              <li><strong>Direct register I/O:</strong> we skipped ST HAL and wrote directly to CMSIS peripheral&nbsp;registers.</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top: 2.5rem;">
+          <figure class="tech-figure diagram-figure">
+            <picture class="img-matte">
+              <img src="assets/CEG3136/module-dependency-diagram.svg" alt="Module dependency diagram showing main.c dispatching alarm, calc, game, clock, enviro, and motor across display, touchpad, gpio, systick, i2c, SPI, rtc, adc, and timer drivers" class="feature-image" width="1200" height="680" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Module dependency graph for the final Lab 4 build, showing all six apps and shared bus&nbsp;queues.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Alarm and calculator -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 06</span>
+          <h2>Alarm and&nbsp;calculator</h2>
+        </div>
+        <div class="two-col-grid">
+          <div class="col-media-card">
+            <h3 class="subhead-mono">Lab 1 // Motion Alarm &amp; Register GPIO</h3>
+            <p>
+              We started by writing the generic GPIO driver in <code>gpio.c</code> against <code>RCC-&gt;AHB2ENR</code>, <code>MODER</code>, <code>IDR</code>, <code>BSRR</code>, and <code>ODR</code>. Interrupt callbacks hook into EXTI lines on rising and falling&nbsp;edges.
+            </p>
+            <p>
+              My <code>alarm.c</code> state machine tracks three states: <code>DISARMED</code>, <code>ARMED</code>, and <code>TRIGGERED</code>. Pressing E-STOP (<code>PB2</code>) under 2&nbsp;seconds arms or clears the alarm, while holding it past 3&nbsp;seconds disarms before&nbsp;release.
+            </p>
+            <p>
+              In <code>ARMED</code>, Green and Blue LEDs alternate every second while watching the PIR sensor (<code>PB9</code>). Triggering lights the Red LED and pulses the buzzer (<code>PA0</code>) at a 10% software duty&nbsp;cycle.
+            </p>
+            <figure class="tech-figure tech-figure--spaced">
+              <picture>
+                <img src="assets/CEG3136/lab1-alarm.webp" alt="Leafy board showing the alarm system in the ARMED state on the LCD with the PIR motion sensor powered on the right" class="feature-image" width="1200" height="675" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Lab 1 alarm app in the <code>ARMED</code> state, watching the PIR sensor on&nbsp;<code>PB9</code>.</figcaption>
+            </figure>
+          </div>
+          <div class="col-media-card">
+            <h3 class="subhead-mono">Lab 2 // I2C UI &amp; ARM Assembly Calculator</h3>
+            <p>
+              Lab 2 added <code>GPIO_Config()</code> and <code>GPIO_AltFunc()</code> so <code>i2c.c</code> could run <code>I2C2</code> in open-drain mode at 100&nbsp;kHz. We completed the register initialization for the 16&times;2 LCD (<code>0x7C</code>), RGB backlight (<code>0x5A</code>), and 12-pad touch sensor&nbsp;(<code>0xB4</code>).
+            </p>
+            <p>
+              In <code>calc.c</code>, a 9-state menu calls Thumb-2 assembly routines in <code>maths.s</code>. It supports 4-function math, Euclidean GCD, recursive Factorial, iterative Fibonacci, 10-item insertion Sort, and 1-decimal fixed-point&nbsp;Average.
+            </p>
+            <p>
+              Following the Lab 2 Scavenger Hunt rules, we adapted Factorial from Tutorial 4 and SortArray from Group 317. We wrote the remaining routines ourselves in GNU&nbsp;assembly.
+            </p>
+            <figure class="tech-figure tech-figure--spaced">
+              <picture>
+                <img src="assets/CEG3136/lab2-calculator.webp" alt="Leafy board with cyan-backlit LCD displaying Calculator app 1:INC 2:DEC menu while tapping the capacitive touchpad" class="feature-image" width="1200" height="675" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Lab 2 calculator menu running on the cyan-backlit LCD and 12-pad capacitive&nbsp;touchpad.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Expanders, game and clock -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 06</span>
+          <h2>Expanders, game and&nbsp;clock</h2>
+        </div>
+        <div class="section-grid">
+          <div class="content">
+            <h3 class="subhead-mono">// VIRTUAL GPIOX &amp; MEMORY GAME</h3>
+            <p>
+              The Leafy board adds 8 LEDs (<code>0x70</code>) and 8 push-buttons (<code>0x73</code>) over I2C expanders. We abstracted both chips behind a virtual <code>GPIOX</code> struct in <code>gpio.c</code> so apps read and write them like native&nbsp;pins.
+            </p>
+            <p>
+              Because the expander hardware is active-low, <code>UpdateIOExpanders()</code> inverts bits before copying <code>GPIOX-&gt;ODR</code> out and <code>IOX_rxData</code> into <code>GPIOX-&gt;IDR</code>. Trevor wrote <code>game.c</code> on top of that layer as a 5-state Memory&nbsp;game.
+            </p>
+            <p>
+              Each round appends a random LED index (up to 20 steps) and flashes the sequence at 800&nbsp;ms on, 200&nbsp;ms off. Button releases debounce at 50&nbsp;ms, and a wrong press shows the score in binary across the 8&nbsp;LEDs.
+            </p>
+
+            <h3 class="subhead-mono">// REAL-TIME CLOCK (RTC)</h3>
+            <p>
+              I completed <code>rtc.c</code> to unlock backup-domain writes, start the 32.768&nbsp;kHz LSE crystal, and set pre-scalers (<code>PDA = 127</code>, <code>PDS = 255</code>) for a 1&nbsp;Hz tick. The hardware clock keeps running through MCU&nbsp;resets.
+            </p>
+            <p>
+              In <code>clock.c</code>, the green page shows <code>HH:MM:SS</code> and <code>YYYY-MM-DD</code> from BCD registers. Pads 1 and 2 open 6-digit touchpad entry to set time or&nbsp;date.
+            </p>
+          </div>
+          <div class="media">
+            <figure class="tech-figure">
+              <picture>
+                <img src="assets/CEG3136/lab3-game-clock.webp" alt="Leafy board with green LCD displaying RTC time 10:30:34 and date 2026:12:07 while red LED R3 glows in the concurrent Memory game" class="feature-image" width="1200" height="675" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Lab 3 running concurrently: the green RTC page displays live time while Memory flashes LED&nbsp;<code>R3</code>.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: Enviro and motor -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-num">05</span> <span class="eyebrow-slash">//</span> 06</span>
+          <h2>Enviro and&nbsp;motor</h2>
+        </div>
+        <div class="section-grid">
+          <div class="content">
+            <h3 class="subhead-mono">// SPI1 BME680 ENVIRONMENTAL MONITOR</h3>
+            <p>
+              For the Bosch BME680, I completed <code>SPI.c</code> on <code>SPI1</code> (<code>PA5</code>, <code>PA6</code>, <code>PA7</code>, AF5) with manual GPIO chip-select on <code>PD14</code>. The queued driver sends command bytes and reads multi-byte replies without blocking other&nbsp;tasks.
+            </p>
+            <p>
+              At startup, <code>enviro.c</code> enables the Cortex-M33 FPU, resets the sensor, verifies chip ID <code>0x61</code>, and fetches factory calibration constants across pages 0 and 1. It then triggers forced reads and prints compensated temperature and humidity to one decimal&nbsp;place.
+            </p>
+
+            <h3 class="subhead-mono">// CLOSED-LOOP PI MOTOR CONTROLLER</h3>
+            <p>
+              I completed <code>adc.c</code> (<code>ADC1</code> channel 1 on <code>PC0</code>) to read the slide potentiometer and <code>timer.c</code> to drive <code>TIM1</code> channel 1 on <code>PE9</code>. With <code>PSC = 99</code>, <code>ARR = 239</code>, and <code>RCR = 49</code>, the timer outputs 2&nbsp;kHz PWM and fires a 40&nbsp;Hz update&nbsp;interrupt.
+            </p>
+            <p>
+              Dual optical encoders (<code>PB0</code>, <code>PB1</code>) count rising edges via GPIO interrupts. Dividing the 40&nbsp;Hz update rate by 748 pulses per revolution (<code>11 &times; 34 &times; 2</code>) and multiplying by 60 gives <code>rpmScalingFactor = 3.2086</code> up to 350&nbsp;RPM.
+            </p>
+            <p>
+              Touchpad keys switch between Open Loop (<code>OL</code>), Closed Loop PI (<code>CL</code>), and live tuning (<code>CLT</code>). By doubling proportional gain until oscillation and adding integral action on the bench, we settled on <code>Kp = 0.8</code> and <code>Ki = 0.011</code>.
+            </p>
+          </div>
+          <div class="media">
+            <figure class="tech-figure">
+              <picture>
+                <img src="assets/CEG3136/lab4-enviro-motor.webp" alt="Leafy board with magenta LCD displaying Bosch BME680 temperature 27.7 degrees C and relative humidity 34.4 percent" class="feature-image" width="1200" height="675" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>BME680 sensor fusion reading <code>27.7&apos;C</code> and <code>34.4 %</code> RH over <code>SPI1</code>; the hero photo shows the <code>CLT</code> motor tuning&nbsp;page.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: Problems & next steps -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-num">06</span> <span class="eyebrow-slash">//</span> 06</span>
+          <h2>Problems &amp; next&nbsp;steps</h2>
+        </div>
+        <div class="two-col-grid">
+          <div class="highlight-card">
+            <h3 class="subhead-mono">What Worked Well</h3>
+            <ul class="tech-list">
+              <li>
+                <strong class="tech-title">Non-Blocking Bus Queues</strong>
+                <span class="tech-desc">Linked-list I2C and SPI queues kept all six tasks responsive inside 1&nbsp;ms ticks with no RTOS&nbsp;overhead.</span>
+              </li>
+              <li>
+                <strong class="tech-title">Virtual GPIOX Port</strong>
+                <span class="tech-desc">Emulating GPIO registers over I2C let <code>game.c</code> use standard port calls without touching bus&nbsp;code.</span>
+              </li>
+              <li>
+                <strong class="tech-title">Live Touchpad PI Tuning</strong>
+                <span class="tech-desc">Tuning <code>Kp</code> and <code>Ki</code> in <code>CLT</code> mode let us hear oscillations and dial in steady-state speed before hardcoding&nbsp;defaults.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="highlight-card">
+            <h3 class="subhead-mono subhead-mono--accent">Rough Edges &amp; Next Fixes</h3>
+            <ul class="tech-list">
+              <li>
+                <strong class="tech-title">Polled ADC Conversion</strong>
+                <span class="tech-desc"><code>ADC_Read()</code> waits on <code>EOC</code> in a short busy loop every tick. Moving to an interrupt or DMA read would remove that&nbsp;wait.</span>
+              </li>
+              <li>
+                <strong class="tech-title">Unsigned Gain Wrap &amp; Windup</strong>
+                <span class="tech-desc">In <code>motor.c</code>, decrementing <code>Np</code> or <code>Ni</code> has no zero clamp, and <code>errorRpmSum</code> has no integral anti-windup&nbsp;limit.</span>
+              </li>
+              <li>
+                <strong class="tech-title">Date Entry Separator</strong>
+                <span class="tech-desc"><code>TimeDateEntry()</code> writes colons during date entry until the next RTC read draws dashes, so passing a separator parameter would clean that&nbsp;up.</span>
+              </li>
+              <li>
+                <strong class="tech-title">No Coin-Cell Backup</strong>
+                <span class="tech-desc">The Leafy platform has no battery on <code>VBAT</code>, so the RTC survives MCU reset while powered but resets on full power&nbsp;loss.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section project-pager-section">
+      <div class="container">
+        <nav class="project-pager" aria-label="Case study navigation">
+          <a href="thesis-project.html" class="project-pager-card">
+            <span class="project-pager-eyebrow">&larr; Previous Project</span>
+            <span class="project-pager-title">Augmented Dance Education</span>
+          </a>
+          <a href="index.html#projects" class="project-pager-card project-pager-card--center">
+            <span class="project-pager-eyebrow">Index</span>
+            <span class="project-pager-title">All Selected Projects</span>
+          </a>
+          <a href="sample-subway.html" class="project-pager-card project-pager-card--next">
+            <span class="project-pager-eyebrow">Next Project &rarr;</span>
+            <span class="project-pager-title">Sample Subway &ndash; Nuclear Tube Sampler</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <p>&copy; <span id="year">2026</span> Tiam Bennett. All rights reserved.</p>
+      </div>
+      <div class="footer-socials">
+        <a href="mailto:tiambennett@gmail.com">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          Email
+        </a>
+        <a href="https://github.com/TiamDesigns" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path
+              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+            </path>
+          </svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/tiam-morrow-rogers-40aa9212b" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          LinkedIn
+        </a>
+      </div>
+      <a href="#top" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/main.js?v=3.3.2" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">CEG 3136 STM32L552 Module Dependency Diagram</title>
+  <desc id="diagram-desc">Layered firmware architecture showing main.c dispatching six concurrent tasks across display, touchpad, and GPIO abstraction layers to peripheral drivers and Leafy baseboard hardware.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f4f5f7; }
+      .grid-line { stroke: #d7dce3; stroke-width: 1; }
+      .band-bg { fill: #ebedf0; stroke: #cfd5df; stroke-width: 1; }
+      .band-label { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; fill: #4e5564; letter-spacing: 0.08em; }
+      .header-title { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 800; fill: #12161f; letter-spacing: 0.06em; }
+      .legend-text { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 600; fill: #4e5564; }
+      .node-box { fill: #ffffff; stroke: #12161f; stroke-width: 1.75; }
+      .node-box-accent { fill: #ffffff; stroke: #e45a1e; stroke-width: 2.25; }
+      .node-box-sub { fill: #e1e5eb; stroke: #12161f; stroke-width: 1.5; }
+      .node-box-hw { fill: #12161f; stroke: #12161f; stroke-width: 1.5; }
+      .node-title { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 800; fill: #12161f; }
+      .node-title-hw { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .node-sub { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 500; fill: #4e5564; }
+      .node-sub-hw { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 500; fill: #cfd5df; }
+      .badge-text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; fill: #e45a1e; letter-spacing: 0.06em; }
+      .badge-muted { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; fill: #196e80; letter-spacing: 0.05em; }
+      .wire { fill: none; stroke: #4e5564; stroke-width: 1.4; stroke-linejoin: round; }
+      .wire-accent { fill: none; stroke: #e45a1e; stroke-width: 1.75; stroke-linejoin: round; }
+      .wire-bus { fill: none; stroke: #196e80; stroke-width: 1.5; stroke-dasharray: 5 4; stroke-linejoin: round; }
+      .wire-hw { fill: none; stroke: #12161f; stroke-width: 1.5; stroke-linejoin: round; }
+      .dot { fill: #12161f; }
+      .dot-accent { fill: #e45a1e; }
+    </style>
+    <marker id="arrow-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#4e5564"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#e45a1e"/>
+    </marker>
+    <marker id="arrow-hw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#12161f"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas & Subtle Grid -->
+  <rect class="bg" x="0" y="0" width="1200" height="680"/>
+  <g opacity="0.45">
+    <line class="grid-line" x1="0" y1="150" x2="1200" y2="150"/>
+    <line class="grid-line" x1="0" y1="306" x2="1200" y2="306"/>
+    <line class="grid-line" x1="0" y1="416" x2="1200" y2="416"/>
+    <line class="grid-line" x1="0" y1="540" x2="1200" y2="540"/>
+  </g>
+
+  <!-- Header & Legend -->
+  <text class="header-title" x="38" y="34">CEG 3136 // STM32L552ZETxQ MODULE DEPENDENCY ARCHITECTURE</text>
+  <g transform="translate(705, 22)">
+    <line class="wire-accent" x1="0" y1="8" x2="26" y2="8"/>
+    <text class="legend-text" x="32" y="12">1 ms task dispatch</text>
+    <line class="wire" x1="158" y1="8" x2="184" y2="8"/>
+    <text class="legend-text" x="190" y="12">Driver call / API</text>
+    <line class="wire-bus" x1="308" y1="8" x2="334" y2="8"/>
+    <text class="legend-text" x="340" y="12">Queued bus / IRQ</text>
+  </g>
+
+  <!-- Layer Labels -->
+  <text class="band-label" x="38" y="64">01 // COOPERATIVE DISPATCHER</text>
+  <text class="band-label" x="38" y="164">02 // CONCURRENT APPLICATIONS</text>
+  <text class="band-label" x="38" y="316">03 // HUMAN INTERFACE &amp; VIRTUAL I/O LAYER</text>
+  <text class="band-label" x="38" y="432">04 // PERIPHERAL &amp; BUS DRIVERS</text>
+  <text class="band-label" x="38" y="556">05 // STM32L552 &amp; LEAFY BASEBOARD HARDWARE</text>
+
+  <!-- Wiring: Layer 1 -> Layer 2 -->
+  <g>
+    <line class="wire-accent" x1="600" y1="134" x2="600" y2="152"/>
+    <line class="wire-accent" x1="125" y1="152" x2="1075" y2="152"/>
+    <line class="wire-accent" x1="125" y1="152" x2="125" y2="173" marker-end="url(#arrow-accent)"/>
+    <line class="wire-accent" x1="315" y1="152" x2="315" y2="173" marker-end="url(#arrow-accent)"/>
+    <line class="wire-accent" x1="505" y1="152" x2="505" y2="173" marker-end="url(#arrow-accent)"/>
+    <line class="wire-accent" x1="695" y1="152" x2="695" y2="173" marker-end="url(#arrow-accent)"/>
+    <line class="wire-accent" x1="885" y1="152" x2="885" y2="173" marker-end="url(#arrow-accent)"/>
+    <line class="wire-accent" x1="1075" y1="152" x2="1075" y2="173" marker-end="url(#arrow-accent)"/>
+    <!-- Housekeeping trunk down right margin to UI & Bus layer -->
+    <path class="wire-bus" d="M 790,104 L 1180,104 L 1180,360 L 1122,360"/>
+    <path class="wire-bus" d="M 1180,360 L 1180,478 L 1162,478"/>
+    <text class="badge-muted" x="854" y="98">HOUSEKEEPING: IOX, DISPLAY, TOUCHPAD, I2C2, SPI1</text>
+  </g>
+
+  <!-- Wiring: Layer 2 -> Layer 3 & Layer 4 -->
+  <g>
+    <!-- alarm.c -> systick, display, gpio -->
+    <path class="wire" d="M 76,246 L 76,438" marker-end="url(#arrow-ink)"/>
+    <path class="wire" d="M 125,246 L 125,286 L 210,286 L 210,324" marker-end="url(#arrow-ink)"/>
+    <path class="wire" d="M 164,246 L 164,274 L 840,274 L 840,324" marker-end="url(#arrow-ink)"/>
+
+    <!-- calc.c -> maths.s, display, touchpad -->
+    <line class="wire" x1="315" y1="246" x2="315" y2="258"/>
+    <path class="wire" d="M 258,246 L 258,324" marker-end="url(#arrow-ink)"/>
+    <path class="wire" d="M 380,246 L 380,298 L 510,298 L 510,324" marker-end="url(#arrow-ink)"/>
+
+    <!-- game.c -> systick, gpio -->
+    <path class="wire" d="M 465,246 L 465,266 L 106,266 L 106,438" marker-end="url(#arrow-ink)"/>
+    <path class="wire" d="M 545,246 L 545,282 L 885,282 L 885,324" marker-end="url(#arrow-ink)"/>
+
+    <!-- clock.c -> display, touchpad, rtc -->
+    <path class="wire" d="M 650,246 L 650,292 L 320,292 L 320,324" marker-end="url(#arrow-ink)"/>
+    <path class="wire" d="M 676,246 L 676,302 L 600,302 L 600,324" marker-end="url(#arrow-ink)"/>
+    <path class="wire" d="M 762,246 L 762,438" marker-end="url(#arrow-ink)"/>
+
+    <!-- enviro.c -> display, SPI.c -->
+    <path class="wire" d="M 838,246 L 838,308 L 365,308 L 365,324" marker-end="url(#arrow-ink)"/>
+    <path class="wire" d="M 946,246 L 946,412 L 505,412 L 505,438" marker-end="url(#arrow-ink)"/>
+
+    <!-- motor.c -> display, touchpad, gpio, adc, timer -->
+    <path class="wire" d="M 1012,246 L 1012,312 L 395,312 L 395,324" marker-end="url(#arrow-ink)"/>
+    <path class="wire" d="M 1036,246 L 1036,304 L 680,304 L 680,324" marker-end="url(#arrow-ink)"/>
+    <path class="wire" d="M 1062,246 L 1062,324" marker-end="url(#arrow-ink)"/>
+    <path class="wire" d="M 1106,246 L 1106,418 L 885,418 L 885,438" marker-end="url(#arrow-ink)"/>
+    <path class="wire" d="M 1138,246 L 1138,438" marker-end="url(#arrow-ink)"/>
+  </g>
+
+  <!-- Wiring: Layer 3 -> Layer 4 -->
+  <g>
+    <!-- display.c -> i2c.c & gpio.c & touchpad.c -->
+    <path class="wire" d="M 265,394 L 265,438" marker-end="url(#arrow-ink)"/>
+    <line class="wire-bus" x1="420" y1="358" x2="458" y2="358"/>
+    <!-- touchpad.c -> i2c.c -->
+    <path class="wire" d="M 550,394 L 550,418 L 325,418 L 325,438" marker-end="url(#arrow-ink)"/>
+    <!-- gpio.c -> i2c.c (virtual GPIOX expanders) -->
+    <path class="wire-bus" d="M 850,394 L 850,425 L 365,425 L 365,438"/>
+    <!-- gpio.c -> timer & adc via pin init -->
+    <path class="wire" d="M 950,394 L 950,438" marker-end="url(#arrow-ink)"/>
+    <path class="wire" d="M 1035,394 L 1035,438" marker-end="url(#arrow-ink)"/>
+  </g>
+
+  <!-- Wiring: Layer 4 -> Layer 5 Hardware -->
+  <g>
+    <path class="wire-hw" d="M 125,516 L 125,564" marker-end="url(#arrow-hw)"/>
+    <path class="wire-hw" d="M 300,516 L 300,546 L 364,546 L 364,564" marker-end="url(#arrow-hw)"/>
+    <path class="wire-hw" d="M 355,516 L 355,538 L 600,538 L 600,564" marker-end="url(#arrow-hw)"/>
+    <path class="wire-hw" d="M 505,516 L 505,546 L 823,546 L 823,564" marker-end="url(#arrow-hw)"/>
+    <path class="wire-hw" d="M 885,516 L 885,538 L 1010,538 L 1010,564" marker-end="url(#arrow-hw)"/>
+    <path class="wire-hw" d="M 1075,516 L 1075,564" marker-end="url(#arrow-hw)"/>
+  </g>
+
+  <!-- Row 1 Node: main.c -->
+  <g transform="translate(410, 72)">
+    <polygon class="node-box-accent" points="10,0 380,0 380,52 370,62 0,62 0,10"/>
+    <text class="badge-text" x="16" y="18">TASK DISPATCHER // 1 MS TICK</text>
+    <text class="node-title" x="16" y="37">main.c</text>
+    <text class="node-sub" x="78" y="37">ConfigureSysClk() · StartSysTick() · WaitForSysTick()</text>
+    <text class="node-sub" x="16" y="53">Runs 6 concurrent Init_*/Task_* state machines + 5 bus services</text>
+  </g>
+
+  <!-- Row 2 Nodes: 6 Apps -->
+  <g transform="translate(38, 174)">
+    <polygon class="node-box" points="8,0 174,0 174,64 166,72 0,72 0,8"/>
+    <text class="badge-text" x="12" y="16">LAB 1 // ALARM</text>
+    <text class="node-title" x="12" y="35">alarm.c</text>
+    <text class="node-sub" x="12" y="51">3-state PIR + E-STOP</text>
+    <text class="node-sub" x="12" y="64">Debounced IRQs &amp; buzzer</text>
+  </g>
+
+  <g transform="translate(228, 174)">
+    <polygon class="node-box" points="8,0 174,0 174,64 166,72 0,72 0,8"/>
+    <text class="badge-text" x="12" y="16">LAB 2 // CALC</text>
+    <text class="node-title" x="12" y="35">calc.c</text>
+    <text class="node-sub" x="12" y="51">9-state menu &amp; entry</text>
+    <text class="node-sub" x="12" y="64">Calls Thumb-2 routines</text>
+  </g>
+  <g transform="translate(248, 258)">
+    <polygon class="node-box-sub" points="6,0 134,0 134,24 128,30 0,30 0,6"/>
+    <text class="node-title" x="10" y="19" style="font-size:11px;">maths.s</text>
+    <text class="node-sub" x="66" y="19" style="font-size:10px;">ARM ASM</text>
+  </g>
+
+  <g transform="translate(418, 174)">
+    <polygon class="node-box" points="8,0 174,0 174,64 166,72 0,72 0,8"/>
+    <text class="badge-text" x="12" y="16">LAB 3 // GAME</text>
+    <text class="node-title" x="12" y="35">game.c</text>
+    <text class="node-sub" x="12" y="51">5-state Memory game</text>
+    <text class="node-sub" x="12" y="64">Uses virtual GPIOX port</text>
+  </g>
+
+  <g transform="translate(608, 174)">
+    <polygon class="node-box" points="8,0 174,0 174,64 166,72 0,72 0,8"/>
+    <text class="badge-text" x="12" y="16">LAB 3 // CLOCK</text>
+    <text class="node-title" x="12" y="35">clock.c</text>
+    <text class="node-sub" x="12" y="51">24h time &amp; ISO date</text>
+    <text class="node-sub" x="12" y="64">Touchpad numeric entry</text>
+  </g>
+
+  <g transform="translate(798, 174)">
+    <polygon class="node-box" points="8,0 174,0 174,64 166,72 0,72 0,8"/>
+    <text class="badge-text" x="12" y="16">LAB 4 // ENVIRO</text>
+    <text class="node-title" x="12" y="35">enviro.c</text>
+    <text class="node-sub" x="12" y="51">BME680 sensor fusion</text>
+    <text class="node-sub" x="12" y="64">Hardware FPU temp/RH</text>
+  </g>
+
+  <g transform="translate(988, 174)">
+    <polygon class="node-box" points="8,0 174,0 174,64 166,72 0,72 0,8"/>
+    <text class="badge-text" x="12" y="16">LAB 4 // MOTOR</text>
+    <text class="node-title" x="12" y="35">motor.c</text>
+    <text class="node-sub" x="12" y="51">OL / CL / CLT PI loop</text>
+    <text class="node-sub" x="12" y="64">Dual encoder speed IRQ</text>
+  </g>
+
+  <!-- Row 3 Nodes: UI & GPIO Abstraction -->
+  <g transform="translate(110, 324)">
+    <polygon class="node-box" points="8,0 310,0 310,62 302,70 0,70 0,8"/>
+    <text class="badge-muted" x="14" y="17">UI DRIVER // 5 PAGES</text>
+    <text class="node-title" x="14" y="36">display.c</text>
+    <text class="node-sub" x="14" y="52">16x2 LCD + RGB backlight, PB5 page switcher</text>
+  </g>
+
+  <g transform="translate(458, 324)">
+    <polygon class="node-box" points="8,0 282,0 282,62 274,70 0,70 0,8"/>
+    <text class="badge-muted" x="14" y="17">INPUT DRIVER // 12 PADS</text>
+    <text class="node-title" x="14" y="36">touchpad.c</text>
+    <text class="node-sub" x="14" y="52">One-shot press &amp; multi-digit numeric entry</text>
+  </g>
+
+  <g transform="translate(778, 324)">
+    <polygon class="node-box" points="8,0 344,0 344,62 336,70 0,70 0,8"/>
+    <text class="badge-muted" x="14" y="17">PIN ABSTRACTION // NATIVE + EXTI + GPIOX</text>
+    <text class="node-title" x="14" y="36">gpio.c</text>
+    <text class="node-sub" x="14" y="52">Register GPIO, edge callbacks, emulated I2C expander port</text>
+  </g>
+
+  <!-- Row 4 Nodes: Peripheral & Bus Drivers -->
+  <g transform="translate(38, 438)">
+    <polygon class="node-box" points="8,0 174,0 174,70 166,78 0,78 0,8"/>
+    <text class="badge-muted" x="12" y="16">SYSTEM TIME</text>
+    <text class="node-title" x="12" y="36">systick.c</text>
+    <text class="node-sub" x="12" y="53">48 MHz MSI + PLL</text>
+    <text class="node-sub" x="12" y="67">1 ms tick &amp; WFI sleep</text>
+  </g>
+
+  <g transform="translate(228, 438)">
+    <polygon class="node-box-accent" points="8,0 174,0 174,70 166,78 0,78 0,8"/>
+    <text class="badge-text" x="12" y="16">QUEUED BUS</text>
+    <text class="node-title" x="12" y="36">i2c.c</text>
+    <text class="node-sub" x="12" y="53">I2C2 @ 100 kHz (PF0/1)</text>
+    <text class="node-sub" x="12" y="67">Linked-list TX/RX queue</text>
+  </g>
+
+  <g transform="translate(418, 438)">
+    <polygon class="node-box-accent" points="8,0 174,0 174,70 166,78 0,78 0,8"/>
+    <text class="badge-text" x="12" y="16">QUEUED BUS</text>
+    <text class="node-title" x="12" y="36">SPI.c</text>
+    <text class="node-sub" x="12" y="53">SPI1 (PA5-7) + CS PD14</text>
+    <text class="node-sub" x="12" y="67">Linked-list TX/RX queue</text>
+  </g>
+
+  <g transform="translate(608, 438)">
+    <polygon class="node-box" points="8,0 174,0 174,70 166,78 0,78 0,8"/>
+    <text class="badge-muted" x="12" y="16">BACKUP CLOCK</text>
+    <text class="node-title" x="12" y="36">rtc.c</text>
+    <text class="node-sub" x="12" y="53">32.768 kHz LSE osc.</text>
+    <text class="node-sub" x="12" y="67">BCD time/date registers</text>
+  </g>
+
+  <g transform="translate(798, 438)">
+    <polygon class="node-box" points="8,0 174,0 174,70 166,78 0,78 0,8"/>
+    <text class="badge-muted" x="12" y="16">ANALOG INPUT</text>
+    <text class="node-title" x="12" y="36">adc.c</text>
+    <text class="node-sub" x="12" y="53">ADC1 Chan 1 (PC0)</text>
+    <text class="node-sub" x="12" y="67">12-bit discontinuous</text>
+  </g>
+
+  <g transform="translate(988, 438)">
+    <polygon class="node-box" points="8,0 174,0 174,70 166,78 0,78 0,8"/>
+    <text class="badge-muted" x="12" y="16">PWM &amp; UPDATE</text>
+    <text class="node-title" x="12" y="36">timer.c</text>
+    <text class="node-sub" x="12" y="53">TIM1 Ch1 PWM (PE9)</text>
+    <text class="node-sub" x="12" y="67">2 kHz PWM, 40 Hz IRQ</text>
+  </g>
+
+  <!-- Row 5 Nodes: Hardware Endpoints -->
+  <g transform="translate(38, 566)">
+    <polygon class="node-box-hw" points="8,0 198,0 198,66 190,74 0,74 0,8"/>
+    <text class="node-title-hw" x="12" y="24">Alarm Hardware</text>
+    <text class="node-sub-hw" x="12" y="43">PIR PB9 · E-STOP PB2</text>
+    <text class="node-sub-hw" x="12" y="59">RGB LEDs · Buzzer PA0</text>
+  </g>
+
+  <g transform="translate(254, 566)">
+    <polygon class="node-box-hw" points="8,0 220,0 220,66 212,74 0,74 0,8"/>
+    <text class="node-title-hw" x="12" y="24">LCD &amp; Touchpad</text>
+    <text class="node-sub-hw" x="12" y="43">AIP31068L 0x7C · STM8 0x5A</text>
+    <text class="node-sub-hw" x="12" y="59">MPR121 Keypad 0xB4/0xB5</text>
+  </g>
+
+  <g transform="translate(492, 566)">
+    <polygon class="node-box-hw" points="8,0 216,0 216,66 208,74 0,74 0,8"/>
+    <text class="node-title-hw" x="12" y="24">I2C I/O Expanders</text>
+    <text class="node-sub-hw" x="12" y="43">IC3 LEDs (0x70) · R1-4, Y1-4</text>
+    <text class="node-sub-hw" x="12" y="59">IC4 Switches (0x73) · SW1-8</text>
+  </g>
+
+  <g transform="translate(726, 566)">
+    <polygon class="node-box-hw" points="8,0 194,0 194,66 186,74 0,74 0,8"/>
+    <text class="node-title-hw" x="12" y="24">Bosch BME680</text>
+    <text class="node-sub-hw" x="12" y="43">SPI1 (PA5, PA6, PA7)</text>
+    <text class="node-sub-hw" x="12" y="59">NSS PD14 · Temp &amp; RH</text>
+  </g>
+
+  <g transform="translate(938, 566)">
+    <polygon class="node-box-hw" points="8,0 224,0 224,66 216,74 0,74 0,8"/>
+    <text class="node-title-hw" x="12" y="24">12 V Motor &amp; Encoders</text>
+    <text class="node-sub-hw" x="12" y="43">TB6612FNG · PB10/11, PE15</text>
+    <text class="node-sub-hw" x="12" y="59">EncA/B PB0/1 · Pot PC0</text>
+  </g>
+</svg>

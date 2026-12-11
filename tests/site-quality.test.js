@@ -135,7 +135,7 @@ describe('Site quality guards', () => {
     const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     document.documentElement.innerHTML = indexHtml;
     const cards = document.querySelectorAll('.project-card');
-    expect(cards.length).toBe(5);
+    expect(cards.length).toBe(6);
     cards.forEach((card) => {
       expect(card.querySelector('.project-card-spec')).not.toBeNull();
       expect(card.querySelector('.project-card-arrow')).toBeNull();
@@ -157,7 +157,8 @@ describe('Site quality guards', () => {
       ['Titan65.html', 'hero--titan65'],
       ['lockable.html', 'hero--lockable'],
       ['dachshund70.html', 'hero--dachshund70'],
-      ['thesis-project.html', 'hero--thesis']
+      ['thesis-project.html', 'hero--thesis'],
+      ['ceg3136-summative.html', 'hero--ceg3136']
     ];
     projectHeroClasses.forEach(([file, cls]) => {
       const html = fs.readFileSync(path.join(root, file), 'utf8');

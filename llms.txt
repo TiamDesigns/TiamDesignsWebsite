@@ -10,6 +10,7 @@
 - [LockAble Wheelchair Screen Lock](https://tiamdesigns.com/lockable.html): Clamp-on lock that keeps a power wheelchair's control screen still when pressed and releases by hand for transfers. uOttawa client project, 2026; Tiam led the team and did most of the CAD and printing.
 - [Dachshund70: Testing AI on Hardware Development](https://tiamdesigns.com/dachshund70.html): Tri-mode (USB, BLE, 2.4 GHz) keyboard designed with AI doing the legwork, covering Tiam's design decisions and the physical and manufacturing issues Tiam caught in the AI's work. KiCad PCBs, Zephyr firmware, WebHID configurator and a Fusion 360 CNC case (rev 3).
 - [Augmented Dance Education (Thesis)](https://tiamdesigns.com/thesis-project.html): Humber College Industrial Design thesis combining wearable haptic compression leggings, modular pressure-sensing floor tiles, and a mobile biofeedback UI.
+- [Computer Architecture II Summative](https://tiamdesigns.com/ceg3136-summative.html): University of Ottawa CEG 3136 four-lab STM32L552 embedded firmware summative built with lab partner Trevor Choi, combining register-level GPIO, queued I2C2/SPI1, Thumb-2 assembly math, 32.768 kHz RTC, Bosch BME680 sensor fusion, and closed-loop PI motor control on a 1 ms cooperative loop.
 
 ## Resumes
 
