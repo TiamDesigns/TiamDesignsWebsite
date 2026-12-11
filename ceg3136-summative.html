@@ -136,7 +136,7 @@
             <picture>
               <source srcset="assets/CEG3136/hero-board-mobile.webp" media="(max-width: 768px)" type="image/webp">
               <source srcset="assets/CEG3136/hero-board.webp" type="image/webp">
-              <img src="assets/CEG3136/hero-board.jpg" alt="STM32L552 Nucleo mounted on the uOttawa Leafy baseboard with the orange LCD showing closed-loop PI tuning at 193 RPM against a 196 RPM target" width="1600" height="900" fetchpriority="high">
+              <img src="assets/CEG3136/hero-board.jpg" alt="Meet Leafy: STM32L552 Nucleo and Leafy baseboard angled on a dark background with orange LCD and Computer Architecture II Summative title" width="1600" height="900" fetchpriority="high">
             </picture>
           </div>
           <div class="highlight-card">
@@ -175,7 +175,7 @@
     <section class="section" id="demo">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">01</span> <span class="eyebrow-slash">//</span> 06</span>
+          <span class="eyebrow"><span class="eyebrow-num">01</span> <span class="eyebrow-slash">//</span> 05</span>
           <h2>Project&nbsp;walkthrough</h2>
         </div>
         <p class="section-lead">
@@ -194,7 +194,7 @@
     <section class="section section-alt" id="architecture">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">02</span> <span class="eyebrow-slash">//</span> 06</span>
+          <span class="eyebrow"><span class="eyebrow-num">02</span> <span class="eyebrow-slash">//</span> 05</span>
           <h2>System&nbsp;architecture</h2>
         </div>
         <div class="section-grid">
@@ -221,7 +221,7 @@
         <div style="margin-top: 2.5rem;">
           <figure class="tech-figure diagram-figure">
             <picture class="img-matte">
-              <img src="assets/CEG3136/module-dependency-diagram.svg" alt="Module dependency diagram showing main.c dispatching alarm, calc, game, clock, enviro, and motor across display, touchpad, gpio, systick, i2c, SPI, rtc, adc, and timer drivers" class="feature-image" width="1200" height="680" loading="lazy" decoding="async">
+              <img src="assets/CEG3136/module-dependency-diagram.svg" alt="Module dependency diagram showing main.c dispatching alarm, calc, game, clock, enviro, and motor across display, touchpad, gpio, systick, i2c, SPI, rtc, adc, and timer drivers" class="feature-image" width="1200" height="760" loading="lazy" decoding="async">
             </picture>
             <figcaption>Module dependency graph for the final Lab 4 build, showing all six apps and shared bus&nbsp;queues.</figcaption>
           </figure>
@@ -233,7 +233,7 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 06</span>
+          <span class="eyebrow"><span class="eyebrow-num">03</span> <span class="eyebrow-slash">//</span> 05</span>
           <h2>Alarm and&nbsp;calculator</h2>
         </div>
         <div class="two-col-grid">
@@ -281,7 +281,7 @@
     <section class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 06</span>
+          <span class="eyebrow"><span class="eyebrow-num">04</span> <span class="eyebrow-slash">//</span> 05</span>
           <h2>Expanders, game and&nbsp;clock</h2>
         </div>
         <div class="section-grid">
@@ -321,7 +321,7 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">05</span> <span class="eyebrow-slash">//</span> 06</span>
+          <span class="eyebrow"><span class="eyebrow-num">05</span> <span class="eyebrow-slash">//</span> 05</span>
           <h2>Enviro and&nbsp;motor</h2>
         </div>
         <div class="section-grid">
@@ -352,56 +352,6 @@
               </picture>
               <figcaption>BME680 sensor fusion reading <code>27.7&apos;C</code> and <code>34.4 %</code> RH over <code>SPI1</code>; the hero photo shows the <code>CLT</code> motor tuning&nbsp;page.</figcaption>
             </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06: Problems & next steps -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow"><span class="eyebrow-num">06</span> <span class="eyebrow-slash">//</span> 06</span>
-          <h2>Problems &amp; next&nbsp;steps</h2>
-        </div>
-        <div class="two-col-grid">
-          <div class="highlight-card">
-            <h3 class="subhead-mono">What Worked Well</h3>
-            <ul class="tech-list">
-              <li>
-                <strong class="tech-title">Non-Blocking Bus Queues</strong>
-                <span class="tech-desc">Linked-list I2C and SPI queues kept all six tasks responsive inside 1&nbsp;ms ticks with no RTOS&nbsp;overhead.</span>
-              </li>
-              <li>
-                <strong class="tech-title">Virtual GPIOX Port</strong>
-                <span class="tech-desc">Emulating GPIO registers over I2C let <code>game.c</code> use standard port calls without touching bus&nbsp;code.</span>
-              </li>
-              <li>
-                <strong class="tech-title">Live Touchpad PI Tuning</strong>
-                <span class="tech-desc">Tuning <code>Kp</code> and <code>Ki</code> in <code>CLT</code> mode let us hear oscillations and dial in steady-state speed before hardcoding&nbsp;defaults.</span>
-              </li>
-            </ul>
-          </div>
-          <div class="highlight-card">
-            <h3 class="subhead-mono subhead-mono--accent">Rough Edges &amp; Next Fixes</h3>
-            <ul class="tech-list">
-              <li>
-                <strong class="tech-title">Polled ADC Conversion</strong>
-                <span class="tech-desc"><code>ADC_Read()</code> waits on <code>EOC</code> in a short busy loop every tick. Moving to an interrupt or DMA read would remove that&nbsp;wait.</span>
-              </li>
-              <li>
-                <strong class="tech-title">Unsigned Gain Wrap &amp; Windup</strong>
-                <span class="tech-desc">In <code>motor.c</code>, decrementing <code>Np</code> or <code>Ni</code> has no zero clamp, and <code>errorRpmSum</code> has no integral anti-windup&nbsp;limit.</span>
-              </li>
-              <li>
-                <strong class="tech-title">Date Entry Separator</strong>
-                <span class="tech-desc"><code>TimeDateEntry()</code> writes colons during date entry until the next RTC read draws dashes, so passing a separator parameter would clean that&nbsp;up.</span>
-              </li>
-              <li>
-                <strong class="tech-title">No Coin-Cell Backup</strong>
-                <span class="tech-desc">The Leafy platform has no battery on <code>VBAT</code>, so the RTC survives MCU reset while powered but resets on full power&nbsp;loss.</span>
-              </li>
-            </ul>
           </div>
         </div>
       </div>
